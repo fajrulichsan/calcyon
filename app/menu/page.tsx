@@ -87,6 +87,7 @@ const CalcyonChatbotMenu: React.FC = () => {
     
     setTimeout(() => {
       setIsAnimating(false);
+      window.location.href = `/chatbot`;
     }, 300);
   };
 

@@ -16,7 +16,7 @@ const CalcyonLogin: React.FC = () => {
     // Simulate login process
     setTimeout(() => {
       setIsLoading(false);
-      alert('Login berhasil! Selamat datang di Calcyon.');
+      window.location.href = '/menu'; 
     }, 2000);
   };
 
