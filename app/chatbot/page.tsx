@@ -208,7 +208,7 @@ const CalcyonLearningChatbot: React.FC = () => {
               <BookOpen className="w-5 h-5 text-gray-500 mr-2" />
               <span className="text-gray-600 text-sm">
                 {currentStep < learningContent.length - 1 
-                  ? "Klik 'Lanjut' untuk melanjutkan pembelajaran..." 
+                  ? "Klik 'Next' untuk lanjut .." 
                   : "Pembelajaran selesai! Siap untuk latihan soal?"
                 }
               </span>
@@ -222,7 +222,7 @@ const CalcyonLearningChatbot: React.FC = () => {
               className="bg-gradient-to-r from-blue-500 to-indigo-600 text-white px-6 py-3 rounded-full hover:from-blue-600 hover:to-indigo-700 transition-all duration-200 flex items-center space-x-2 shadow-lg hover:shadow-xl transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
             >
               <span className="font-medium">
-                {currentStep < learningContent.length - 1 ? 'Lanjut' : 'Selesai'}
+                {currentStep < learningContent.length - 1 ? 'Next' : 'Selesai'}
               </span>
               <ChevronRight className="w-4 h-4" />
             </button>
