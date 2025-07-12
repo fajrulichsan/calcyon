@@ -3,14 +3,13 @@
 import React, { useState } from 'react';
 import { Eye, EyeOff, User, Lock, Bot, BookOpen, Calculator } from 'lucide-react';
 
-const CalcyonLogin: React.FC = () => {
-  const [showPassword, setShowPassword] = useState<boolean>(false);
-  const [username, setUsername] = useState<string>('');
-  const [password, setPassword] = useState<string>('');
-  const [isLoading, setIsLoading] = useState<boolean>(false);
+const CalcyonLogin = () => {
+  const [showPassword, setShowPassword] = useState(false);
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
 
-  const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const handleLogin = async () => {
     setIsLoading(true);
     
     // Simulate login process
@@ -60,7 +59,7 @@ const CalcyonLogin: React.FC = () => {
         </div>
 
         {/* Login Form */}
-        <form onSubmit={handleLogin} className="space-y-6">
+        <div className="space-y-6">
           {/* Username Field */}
           <div className="relative">
             <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
@@ -71,7 +70,7 @@ const CalcyonLogin: React.FC = () => {
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               placeholder="Username"
-              className="w-full pl-12 pr-4 py-4 bg-gray-50 border border-gray-200 rounded-2xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 text-gray-700 placeholder-gray-400"
+              className="w-full pl-12 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-2xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 text-gray-700 placeholder-gray-400"
               required
             />
           </div>
@@ -86,7 +85,7 @@ const CalcyonLogin: React.FC = () => {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Password"
-              className="w-full pl-12 pr-12 py-4 bg-gray-50 border border-gray-200 rounded-2xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 text-gray-700 placeholder-gray-400"
+              className="w-full pl-12 pr-12 py-2.5 bg-gray-50 border border-gray-200 rounded-2xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 text-gray-700 placeholder-gray-400"
               required
             />
             <button
@@ -102,18 +101,13 @@ const CalcyonLogin: React.FC = () => {
             </button>
           </div>
 
-          {/* Forgot Password */}
-          <div className="text-right">
-            <a href="#" className="text-sm text-blue-600 hover:text-blue-700 font-medium transition-colors">
-              Forgot Password?
-            </a>
-          </div>
 
           {/* Login Button */}
           <button
-            type="submit"
+            type="button"
+            onClick={handleLogin}
             disabled={isLoading}
-            className="w-full bg-gradient-to-r from-blue-500 to-cyan-500 text-white py-4 rounded-2xl font-semibold text-lg shadow-lg hover:shadow-xl transform hover:scale-[1.02] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full bg-gradient-to-r from-blue-500 to-cyan-500 text-white py-2.5 rounded-2xl font-semibold text-base shadow-lg hover:shadow-xl transform hover:scale-[1.02] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isLoading ? (
               <div className="flex items-center justify-center">
@@ -124,13 +118,13 @@ const CalcyonLogin: React.FC = () => {
               'Login'
             )}
           </button>
-        </form>
+        </div>
 
         {/* Sign Up Link */}
         <div className="text-center mt-8">
           <p className="text-gray-600">
             Don&apos;t have an account?{' '}
-            <a href="#" className="text-blue-600 hover:text-blue-700 font-semibold transition-colors">
+            <a href="signup" className="text-blue-600 hover:text-blue-700 font-semibold transition-colors">
               Sign up
             </a>
           </p>
