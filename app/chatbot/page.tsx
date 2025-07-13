@@ -532,8 +532,8 @@ const CalcyonLearningChatbot: React.FC = () => {
               <BookOpen className="w-5 h-5 text-gray-500 mr-2" />
               <span className="text-gray-600 text-sm">
                 {currentStep < learningContent.length - 1 
-                  ? "Klik 'Next' untuk lanjut pembelajaran..." 
-                  : "Bagian definisi selesai! Siap untuk metode pencarian ekstrem?"
+                  ? "Klik 'Next' untuk lanjut .." 
+                  : "Selesai !!"
                 }
               </span>
             </div>
