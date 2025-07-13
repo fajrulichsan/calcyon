@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import { Send, Bot, User } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -21,16 +21,84 @@ export default function ChatPage() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [streamingContent, setStreamingContent] = useState('');
+  const [streamingMessageId, setStreamingMessageId] = useState<string | null>(null);
+  
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const messagesContainerRef = useRef<HTMLDivElement>(null);
+  const isUserScrollingRef = useRef(false);
+  const scrollTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const lastScrollTopRef = useRef(0);
+  const isStreamingRef = useRef(false);
 
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  };
+  // Fungsi untuk scroll ke bawah
+  const scrollToBottom = useCallback(() => {
+    if (!isUserScrollingRef.current && messagesEndRef.current) {
+      messagesEndRef.current.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, []);
 
+  // Deteksi scroll manual user
+  const handleScroll = useCallback(() => {
+    const container = messagesContainerRef.current;
+    if (!container) return;
+
+    const { scrollTop, scrollHeight, clientHeight } = container;
+    const isAtBottom = scrollHeight - scrollTop - clientHeight < 100;
+
+    // Jika user scroll ke atas, set flag
+    if (scrollTop < lastScrollTopRef.current && !isAtBottom) {
+      isUserScrollingRef.current = true;
+    }
+
+    lastScrollTopRef.current = scrollTop;
+
+    // Reset auto-scroll jika user sudah di bottom
+    if (isAtBottom && isUserScrollingRef.current) {
+      if (scrollTimeoutRef.current) {
+        clearTimeout(scrollTimeoutRef.current);
+      }
+      scrollTimeoutRef.current = setTimeout(() => {
+        isUserScrollingRef.current = false;
+      }, 1000);
+    }
+  }, []);
+
+  // Setup scroll listener
   useEffect(() => {
-    scrollToBottom();
-  }, [messages]);
+    const container = messagesContainerRef.current;
+    if (!container) return;
+
+    container.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      container.removeEventListener('scroll', handleScroll);
+      if (scrollTimeoutRef.current) {
+        clearTimeout(scrollTimeoutRef.current);
+      }
+    };
+  }, [handleScroll]);
+
+  // Auto-scroll hanya untuk pesan baru (bukan saat streaming)
+  useEffect(() => {
+    if (!isStreamingRef.current) {
+      setTimeout(() => scrollToBottom(), 50);
+    }
+  }, [messages, scrollToBottom]);
+
+  // Scroll khusus untuk streaming (lebih jarang)
+  useEffect(() => {
+    if (isStreamingRef.current && streamingContent && !isUserScrollingRef.current) {
+      // Hanya scroll setiap 200ms untuk mengurangi jank
+      const scrollInterval = setInterval(() => {
+        if (messagesEndRef.current && !isUserScrollingRef.current) {
+          messagesEndRef.current.scrollIntoView({ behavior: 'auto' });
+        }
+      }, 200);
+
+      return () => clearInterval(scrollInterval);
+    }
+  }, [streamingContent]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -46,7 +114,8 @@ export default function ChatPage() {
     setMessages(prev => [...prev, userMessage]);
     setInput('');
     setIsLoading(true);
-
+    isUserScrollingRef.current = false; // Reset untuk pesan baru
+    
     // Assistant placeholder
     const assistantMessage: Message = {
       id: (Date.now() + 1).toString(),
@@ -56,6 +125,9 @@ export default function ChatPage() {
     };
 
     setMessages(prev => [...prev, assistantMessage]);
+    setStreamingMessageId(assistantMessage.id);
+    setStreamingContent('');
+    isStreamingRef.current = true;
 
     try {
       const response = await fetch('/api/chat', {
@@ -81,7 +153,8 @@ export default function ChatPage() {
       const decoder = new TextDecoder();
 
       if (reader) {
-        let content = '';
+        let accumulatedContent = '';
+        let chunkCount = 0;
 
         while (true) {
           const { done, value } = await reader.read();
@@ -98,33 +171,55 @@ export default function ChatPage() {
               try {
                 const parsed = JSON.parse(data);
                 const delta = parsed.choices?.[0]?.delta?.content || '';
-                content += delta;
-
-                setMessages(prev =>
-                  prev.map(msg =>
-                    msg.id === assistantMessage.id
-                      ? { ...msg, content }
-                      : msg
-                  )
-                );
+                accumulatedContent += delta;
+                chunkCount++;
+                
+                // Batasi update frequency untuk mengurangi re-render
+                if (chunkCount % 3 === 0 || delta.length > 10) {
+                  setStreamingContent(accumulatedContent);
+                }
               } catch (error) {
                 console.error('Error parsing JSON:', error);
               }
             }
           }
         }
+
+        // Final update
+        setStreamingContent(accumulatedContent);
+
+        // Setelah streaming selesai, update message final
+        setMessages(prev =>
+          prev.map(msg =>
+            msg.id === assistantMessage.id
+              ? { ...msg, content: accumulatedContent }
+              : msg
+          )
+        );
       }
     } catch (error) {
       console.error('Error:', error);
+      const errorMessage = 'Maaf, terjadi kesalahan. Silakan coba lagi.';
       setMessages(prev =>
         prev.map(msg =>
           msg.id === assistantMessage.id
-            ? { ...msg, content: 'Maaf, terjadi kesalahan. Silakan coba lagi.' }
+            ? { ...msg, content: errorMessage }
             : msg
         )
       );
+      setStreamingContent(errorMessage);
     } finally {
+      isStreamingRef.current = false;
       setIsLoading(false);
+      setStreamingMessageId(null);
+      setStreamingContent('');
+      
+      // Final scroll setelah streaming selesai
+      setTimeout(() => {
+        if (!isUserScrollingRef.current) {
+          scrollToBottom();
+        }
+      }, 100);
     }
   };
 
@@ -135,44 +230,67 @@ export default function ChatPage() {
     }
   };
 
-const renderMessageContent = (content: string) => (
-    <ReactMarkdown
-      remarkPlugins={[remarkGfm, remarkMath]}
-      rehypePlugins={[rehypeKatex]}
-      components={{
-        code(props) {
-          const { className, children } = props as { className?: string; children: React.ReactNode };
-          // code block jika ada className "language-..."
-          const match = /language-(\w+)/.exec(className || '');
-          if (match) {
+  const renderMessageContent = (content: string, isStreaming = false) => (
+    <div className="message-content">
+      <ReactMarkdown
+        remarkPlugins={[remarkGfm, remarkMath]}
+        rehypePlugins={[rehypeKatex]}
+        components={{
+          code(props) {
+            const { className, children } = props as { className?: string; children: React.ReactNode };
+            const match = /language-(\w+)/.exec(className || '');
+            if (match) {
+              return (
+                <SyntaxHighlighter
+                  style={vscDarkPlus}
+                  language={match[1]}
+                  PreTag="div"
+                  customStyle={{ borderRadius: 8, fontSize: 14, margin: 0 }}
+                >
+                  {String(children).replace(/\n$/, '')}
+                </SyntaxHighlighter>
+              );
+            }
             return (
-              <SyntaxHighlighter
-                style={vscDarkPlus}
-                language={match[1]}
-                PreTag="div"
-                customStyle={{ borderRadius: 8, fontSize: 14, margin: 0 }}
-              >
-                {String(children).replace(/\n$/, '')}
-              </SyntaxHighlighter>
+              <code className="bg-gray-100 px-1 py-0.5 rounded text-sm font-mono">
+                {children}
+              </code>
             );
           }
-          // code inline
-          return (
-            <code className="bg-gray-100 px-1 py-0.5 rounded text-sm font-mono">
-              {children}
-            </code>
-          );
-        }
-      }}
-      // className="prose prose-sm max-w-none"
-    >
-      {content}
-    </ReactMarkdown>
+        }}
+      >
+        {content}
+      </ReactMarkdown>
+      {isStreaming && (
+        <span className="typing-cursor">|</span>
+      )}
+    </div>
   );
-  
 
   return (
     <div className="flex flex-col h-screen bg-gray-50">
+      <style jsx>{`
+        .typing-cursor {
+          display: inline-block;
+          animation: blink 1s infinite;
+          font-weight: bold;
+          margin-left: 2px;
+        }
+        
+        @keyframes blink {
+          0%, 50% { opacity: 1; }
+          51%, 100% { opacity: 0; }
+        }
+        
+        .message-content {
+          min-height: 1.5rem;
+        }
+        
+        .scroll-container {
+          scroll-behavior: smooth;
+        }
+      `}</style>
+
       {/* Header */}
       <header className="bg-white border-b border-gray-200 px-4 py-3">
         <div className="max-w-4xl mx-auto">
@@ -181,7 +299,10 @@ const renderMessageContent = (content: string) => (
       </header>
 
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto">
+      <div 
+        ref={messagesContainerRef}
+        className="flex-1 overflow-y-auto scroll-container"
+      >
         <div className="max-w-4xl mx-auto px-4 py-4">
           {messages.length === 0 ? (
             <div className="text-center text-gray-500 mt-20">
@@ -206,7 +327,20 @@ const renderMessageContent = (content: string) => (
                       : 'bg-white text-gray-800 border border-gray-200'
                   }`}>
                     <div className="whitespace-pre-wrap">
-                      {renderMessageContent(message.content || (isLoading && message.role === 'assistant' ? 'Mengetik...' : ''))}
+                      {message.role === 'assistant' && streamingMessageId === message.id ? (
+                        streamingContent ? 
+                          renderMessageContent(streamingContent, true) : 
+                          <div className="flex items-center space-x-2">
+                            <span>Mengetik</span>
+                            <div className="flex space-x-1">
+                              <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
+                              <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
+                              <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+                            </div>
+                          </div>
+                      ) : (
+                        renderMessageContent(message.content)
+                      )}
                     </div>
                   </div>
                 </div>
@@ -252,4 +386,3 @@ const renderMessageContent = (content: string) => (
     </div>
   );
 }
-
