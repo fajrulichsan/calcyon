@@ -51,6 +51,12 @@ const CalcyonLearningChatbot: React.FC = () => {
     },
     {
       type: 'bot',
+      message: 'Misalnya:\n• Petani mencari kombinasi tanaman yang menghasilkan **keuntungan maksimum**\n• Pabrik ingin meminimalkan **harga produksi**\n• Dokter ingin menentukan **dosis minimum** obat yang tetap efektif',
+      icon: Target,
+      delay: 1200
+    },
+    {
+      type: 'bot',
       message: 'Untuk itu, kita perlu mengetahui **kapan dan di mana suatu fungsi mencapai nilai maksimum atau minimum**.',
       icon: TrendingUp,
       delay: 1200
@@ -165,12 +171,6 @@ const CalcyonLearningChatbot: React.FC = () => {
     },
     {
       type: 'bot',
-      message: 'Bagus! Kita telah memahami **definisi dasar** nilai maksimum dan minimum. Konsep ini sangat penting dalam **optimasi** dan akan kita gunakan untuk menyelesaikan berbagai masalah praktis.\n\nSiap untuk melanjutkan ke pembahasan **metode pencarian nilai ekstrem**? 🚀',
-      icon: CheckCircle,
-      delay: 2500
-    },
-    {
-      type: 'bot',
       message: 'Bagus! Kita telah memahami **definisi dasar** nilai maksimum dan minimum. Sekarang mari kita lanjutkan ke **Teorema Keberadaan Maks-Min**! 📊',
       icon: CheckCircle,
       delay: 2500
@@ -259,7 +259,135 @@ const CalcyonLearningChatbot: React.FC = () => {
     },
     {
       type: 'bot',
-      message: 'Luar biasa! Sekarang kita sudah memahami **teorema fundamental** tentang keberadaan nilai maksimum dan minimum, serta **konsep titik kritis**. \n\nDengan pemahaman ini, kita siap untuk menyelesaikan **masalah optimasi** yang lebih kompleks! 🚀',
+      message: 'Luar biasa! Sekarang kita sudah memahami **teorema fundamental** tentang keberadaan nilai maksimum dan minimum, serta **konsep titik kritis**. \n\nMari kita lihat **contoh soal** untuk menerapkan konsep-konsep ini! 📝',
+      icon: CheckCircle,
+      delay: 2500
+    },
+    {
+      type: 'bot',
+      message: '**CONTOH SOAL DAN PEMBAHASAN** 🧮\n\n**Soal:** Fungsi f(x) = -2x³ + 3x² pada interval [-½, 2]. Hitung titik kritis, nilai maksimum, dan nilai minimum.',
+      icon: Calculator,
+      delay: 1800,
+      hasMath: true,
+      mathContent: `
+        <div class="bg-yellow-50 p-4 rounded-lg border-l-4 border-yellow-500">
+          <div class="text-center">
+            <div class="text-xl font-mono text-yellow-700">
+              f(x) = -2x³ + 3x² pada interval [-½, 2]
+            </div>
+            <div class="text-sm text-yellow-600 mt-2">
+              Tentukan titik kritis, nilai maksimum, dan nilai minimum
+            </div>
+          </div>
+        </div>
+      `
+    },
+    {
+      type: 'bot',
+      message: '**PENYELESAIAN:**\n\n**Langkah 1: Identifikasi Titik Ujung**\n• Titik ujung: x = -½, x = 2',
+      icon: Target,
+      delay: 1500
+    },
+    {
+      type: 'bot',
+      message: '**Langkah 2: Cari Titik Stasioner**\n\nTurunan: f\'(x) = -6x² + 6x = 0',
+      icon: Calculator,
+      delay: 1200,
+      hasMath: true,
+      mathContent: `
+        <div class="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-500">
+          <div class="text-center">
+            <div class="text-lg font-mono text-blue-700">
+              f'(x) = -6x² + 6x = 0
+            </div>
+            <div class="text-sm text-blue-600 mt-2">
+              Faktorkan: x(-6x + 6) = 0
+            </div>
+          </div>
+        </div>
+      `
+    },
+    {
+      type: 'bot',
+      message: '**Penyelesaian persamaan:**\n\nx(-6x + 6) = 0\n\n**Solusi:** x = 0, x = 1',
+      icon: Zap,
+      delay: 1500,
+      hasMath: true,
+      mathContent: `
+        <div class="bg-green-50 p-4 rounded-lg border-l-4 border-green-500">
+          <div class="text-center">
+            <div class="text-lg font-semibold text-green-700">
+              Titik Stasioner: x = 0 dan x = 1
+            </div>
+          </div>
+        </div>
+      `
+    },
+    {
+      type: 'bot',
+      message: '**Langkah 3: Evaluasi Fungsi**\n\nHitung f(x) di semua titik kritis:',
+      icon: Calculator,
+      delay: 1200,
+      hasMath: true,
+      mathContent: `
+        <div class="bg-purple-50 p-4 rounded-lg border-l-4 border-purple-500">
+          <div class="space-y-2">
+            <div class="text-lg font-mono text-purple-700">
+              f(-½) = -2(-½)³ + 3(-½)² = ¼ + ¾ = 1
+            </div>
+            <div class="text-lg font-mono text-purple-700">
+              f(0) = -2(0)³ + 3(0)² = 0
+            </div>
+            <div class="text-lg font-mono text-purple-700">
+              f(1) = -2(1)³ + 3(1)² = -2 + 3 = 1
+            </div>
+            <div class="text-lg font-mono text-purple-700">
+              f(2) = -2(2)³ + 3(2)² = -16 + 12 = -4
+            </div>
+          </div>
+        </div>
+      `
+    },
+    {
+      type: 'bot',
+      message: '**Langkah 4: Bandingkan Nilai**\n\nDari evaluasi di atas:',
+      icon: TrendingUp,
+      delay: 1500,
+      hasMath: true,
+      mathContent: `
+        <div class="bg-gradient-to-r from-red-50 to-green-50 p-4 rounded-lg border-2 border-gray-300">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="text-center">
+              <div class="text-2xl font-bold text-red-600">MAKSIMUM</div>
+              <div class="text-lg font-mono text-red-700">f(-½) = f(1) = 1</div>
+              <div class="text-sm text-red-600">Terjadi di x = -½ dan x = 1</div>
+            </div>
+            <div class="text-center">
+              <div class="text-2xl font-bold text-green-600">MINIMUM</div>
+              <div class="text-lg font-mono text-green-700">f(2) = -4</div>
+              <div class="text-sm text-green-600">Terjadi di x = 2</div>
+            </div>
+          </div>
+        </div>
+      `
+    },
+    {
+      type: 'bot',
+      message: 'Mari kita lihat visualisasi grafik fungsi ini:',
+      icon: Image,
+      delay: 1000,
+      hasImage: true,
+      imageUrl: '/contoh-soal-grafik.png'
+    },
+    {
+      type: 'bot',
+      message: '**KESIMPULAN:**\n\n✅ **Nilai maksimum** adalah **1** (di x = -½ dan x = 1)\n✅ **Nilai minimum** adalah **-4** (di x = 2)\n✅ **Titik kritis** yang ditemukan: ujung interval dan titik stasioner\n✅ **Metode** evaluasi di semua titik kritis berhasil diterapkan',
+      icon: CheckCircle,
+      delay: 2500
+    },
+    {
+      type: 'bot',
+      message: 'Sempurna! Kita telah berhasil menerapkan **teorema dan metode** yang dipelajari untuk menyelesaikan masalah optimasi konkret. \n\nSekarang Anda sudah siap untuk menghadapi **berbagai masalah optimasi** dalam kalkulus! 🎯🚀',
       icon: CheckCircle,
       delay: 2500
     }
