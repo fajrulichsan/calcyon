@@ -11,9 +11,11 @@ import {
   CheckCircle,
   Calculator,
   TrendingUp,
-  Factory,
-  Stethoscope,
-  Sprout
+  Target,
+  Image,
+  FileText,
+  HelpCircle,
+  Zap
 } from 'lucide-react';
 
 interface LearningContent {
@@ -21,6 +23,10 @@ interface LearningContent {
   message: string;
   icon: React.ComponentType<any>;
   delay: number;
+  hasImage?: boolean;
+  imageUrl?: string;
+  hasMath?: boolean;
+  mathContent?: string;
 }
 
 const CalcyonLearningChatbot: React.FC = () => {
@@ -33,61 +39,227 @@ const CalcyonLearningChatbot: React.FC = () => {
   const learningContent: LearningContent[] = [
     {
       type: 'bot',
-      message: 'Hai! Saya Calcyon, asisten AI untuk belajar kalkulus. Hari ini kita akan membahas topik yang sangat menarik dan berguna: **Nilai Maksimum dan Minimum**! 🎯',
+      message: 'Hai! Saya Calcyon, asisten AI untuk belajar kalkulus. Hari ini kita akan membahas topik yang sangat penting: **Maksimum dan Minimum**! 🎯',
       icon: Bot,
       delay: 1000
     },
     {
       type: 'bot',
-      message: 'Tahukah kamu bahwa dalam kehidupan sehari-hari, kita sering mencari **nilai terbaik** dalam situasi tertentu? Mari kita lihat beberapa contohnya!',
+      message: '**Pengantar** 📚\n\nDalam kehidupan sehari-hari, kita sering mencari **nilai terbaik** dalam situasi tertentu.',
       icon: Lightbulb,
       delay: 1500
     },
     {
       type: 'bot',
-      message: 'Contoh pertama: **Petani** 🌱\n\nSeorang petani mencari kombinasi tanaman yang menghasilkan **keuntungan maksimum**. Misalnya, berapa banyak padi dan berapa banyak jagung yang harus ditanam untuk mendapatkan profit terbesar?',
-      icon: Sprout,
-      delay: 2000
-    },
-    {
-      type: 'bot',
-      message: 'Contoh kedua: **Pabrik** 🏭\n\nPabrik ingin meminimalkan **biaya produksi**. Mereka perlu menentukan jumlah optimal bahan baku, tenaga kerja, dan mesin untuk menghasilkan produk dengan biaya terendah.',
-      icon: Factory,
-      delay: 2000
-    },
-    {
-      type: 'bot',
-      message: 'Contoh ketiga: **Dokter** 👩‍⚕️\n\nDokter ingin menentukan **dosis minimum obat** yang tetap efektif. Terlalu sedikit tidak akan menyembuhkan, terlalu banyak bisa berbahaya.',
-      icon: Stethoscope,
-      delay: 2000
-    },
-    {
-      type: 'bot',
-      message: 'Nah, untuk menyelesaikan masalah-masalah seperti ini, kita perlu mengetahui **kapan dan di mana suatu fungsi mencapai nilai maksimum atau minimum**. 📊',
+      message: 'Untuk itu, kita perlu mengetahui **kapan dan di mana suatu fungsi mencapai nilai maksimum atau minimum**.',
       icon: TrendingUp,
+      delay: 1200
+    },
+    {
+      type: 'bot',
+      message: 'Mari kita lihat visualisasi grafik fungsi yang menunjukkan nilai maksimum dan minimum:',
+      icon: Image,
+      delay: 1000,
+      hasImage: true,
+      imageUrl: '/path/to/your/graph-image.png' // Ganti dengan path gambar Anda
+    },
+    {
+      type: 'bot',
+      message: 'Misalkan kita diberikan suatu fungsi **f(x)** dan daerah asal **S** (lihat Gambar 1). Sekarang kita memiliki **3 pertanyaan**:',
+      icon: HelpCircle,
       delay: 1500
     },
     {
       type: 'bot',
-      message: 'Sekarang, bayangkan kita diberikan suatu fungsi f(x) dan daerah asal S. Kita memiliki 3 pertanyaan penting:\n\n1️⃣ **Apakah** f(x) memiliki nilai maksimum dan minimum?\n2️⃣ **Jika ya**, di mana nilai-nilai tersebut dicapai?\n3️⃣ **Bagaimana** cara menemukannya?',
-      icon: BookOpen,
-      delay: 2500
+      message: '**1️⃣ Apakah** f(x) memiliki nilai maksimum dan minimum?\n\n**2️⃣ Jika ya**, di mana nilai-nilai tersebut dicapai?\n\n**3️⃣ Bagaimana** cara menemukannya?',
+      icon: Target,
+      delay: 2000
     },
     {
       type: 'bot',
-      message: 'Mari kita mulai dengan **definisi** yang tepat! 📚',
-      icon: Calculator,
+      message: 'Menjawab ketiga pertanyaan tersebut merupakan **sasaran utama** subbab ini. Kita mulai dengan memperkenalkan **kosakata yang tepat**.',
+      icon: BookOpen,
+      delay: 1800
+    },
+    {
+      type: 'bot',
+      message: '**DEFINISI** 📖\n\nMisalkan **S** adalah daerah asal dari fungsi **f**, dan **c ∈ S**.',
+      icon: FileText,
       delay: 1000
     },
     {
       type: 'bot',
-      message: '**DEFINISI** 📖\n\nMisalkan S adalah daerah asal dari fungsi f, dan c ∈ S.\n\n🔸 **f(c) adalah nilai maksimum** di S jika:\n   f(c) ≥ f(x) untuk semua x ∈ S\n\n🔸 **f(c) adalah nilai minimum** di S jika:\n   f(c) ≤ f(x) untuk semua x ∈ S',
-      icon: BookOpen,
-      delay: 3000
+      message: '**f(c)** adalah **nilai maksimum** di S jika:',
+      icon: Calculator,
+      delay: 1200,
+      hasMath: true,
+      mathContent: `
+        <div class="bg-red-50 p-4 rounded-lg border-l-4 border-red-500">
+          <div class="text-center">
+            <div class="text-xl font-mono text-red-700">
+              f(c) ≥ f(x) untuk semua x ∈ S
+            </div>
+          </div>
+        </div>
+      `
     },
     {
       type: 'bot',
-      message: '🔸 **Jika memenuhi salah satu**, maka f(c) disebut **nilai ekstrem**.\n\n🔸 **Fungsi yang ingin kita maksimumkan atau minimumkan** adalah **fungsi objektif**.\n\nSudah paham sampai sini? Mari kita lanjut ke pembahasan yang lebih dalam! 🚀',
+      message: '**f(c)** adalah **nilai minimum** di S jika:',
+      icon: Calculator,
+      delay: 1200,
+      hasMath: true,
+      mathContent: `
+        <div class="bg-green-50 p-4 rounded-lg border-l-4 border-green-500">
+          <div class="text-center">
+            <div class="text-xl font-mono text-green-700">
+              f(c) ≤ f(x) untuk semua x ∈ S
+            </div>
+          </div>
+        </div>
+      `
+    },
+    {
+      type: 'bot',
+      message: '**Jika memenuhi salah satu**, maka **f(c)** disebut **nilai ekstrem**.',
+      icon: Zap,
+      delay: 1500,
+      hasMath: true,
+      mathContent: `
+        <div class="bg-purple-50 p-4 rounded-lg border-l-4 border-purple-500">
+          <div class="text-center">
+            <div class="text-lg font-semibold text-purple-700">
+              f(c) = nilai ekstrem
+            </div>
+            <div class="text-sm text-purple-600 mt-2">
+              (maksimum atau minimum)
+            </div>
+          </div>
+        </div>
+      `
+    },
+    {
+      type: 'bot',
+      message: '**Fungsi yang ingin kita maksimumkan atau minimumkan** adalah **fungsi objektif**.',
+      icon: Target,
+      delay: 1800,
+      hasMath: true,
+      mathContent: `
+        <div class="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-500">
+          <div class="text-center">
+            <div class="text-lg font-semibold text-blue-700">
+              Fungsi Objektif
+            </div>
+            <div class="text-sm text-blue-600 mt-2">
+              Fungsi yang akan dioptimalkan (dimaksimumkan atau diminimumkan)
+            </div>
+          </div>
+        </div>
+      `
+    },
+    {
+      type: 'bot',
+      message: '**Ringkasan Konsep** 📝\n\n✅ **Nilai maksimum**: f(c) ≥ f(x) untuk semua x ∈ S\n✅ **Nilai minimum**: f(c) ≤ f(x) untuk semua x ∈ S\n✅ **Nilai ekstrem**: maksimum atau minimum\n✅ **Fungsi objektif**: fungsi yang dioptimalkan',
+      icon: CheckCircle,
+      delay: 2500
+    },
+    {
+      type: 'bot',
+      message: 'Bagus! Kita telah memahami **definisi dasar** nilai maksimum dan minimum. Konsep ini sangat penting dalam **optimasi** dan akan kita gunakan untuk menyelesaikan berbagai masalah praktis.\n\nSiap untuk melanjutkan ke pembahasan **metode pencarian nilai ekstrem**? 🚀',
+      icon: CheckCircle,
+      delay: 2500
+    },
+    {
+      type: 'bot',
+      message: 'Bagus! Kita telah memahami **definisi dasar** nilai maksimum dan minimum. Sekarang mari kita lanjutkan ke **Teorema Keberadaan Maks-Min**! 📊',
+      icon: CheckCircle,
+      delay: 2500
+    },
+    {
+      type: 'bot',
+      message: '**TEOREMA A** 🔢\n\n**Jika f kontinu pada interval tertutup [a, b], maka f memiliki nilai maksimum dan nilai minimum di sana.**',
+      icon: BookOpen,
+      delay: 1800,
+      hasMath: true,
+      mathContent: `
+        <div class="bg-amber-50 p-4 rounded-lg border-l-4 border-amber-500">
+          <div class="text-center">
+            <div class="text-lg font-semibold text-amber-700">
+              Teorema Keberadaan Maks-Min
+            </div>
+            <div class="text-sm text-amber-600 mt-2">
+              Fungsi kontinu pada interval tertutup [a, b] selalu memiliki nilai maksimum dan minimum
+            </div>
+          </div>
+        </div>
+      `
+    },
+    {
+      type: 'bot',
+      message: '**Perhatikan kata-kata kunci dalam teorema A:**\n\n🔑 **f** harus **kontinu**\n🔑 **Himpunan S** harus berupa **interval tertutup**',
+      icon: Lightbulb,
+      delay: 1500
+    },
+    {
+      type: 'bot',
+      message: '**Pertanyaan penting:** Di mana terjadinya nilai-nilai ekstrim? **Titik Kritis**!',
+      icon: HelpCircle,
+      delay: 1200
+    },
+    {
+      type: 'bot',
+      message: '**Nilai maksimum atau minimum sering terjadi di:**\n\n1️⃣ **Titik ujung interval**\n2️⃣ **Titik stasioner**: f\'(c) = 0\n3️⃣ **Titik singular**: turunan tidak ada di titik itu',
+      icon: Target,
+      delay: 2000
+    },
+    {
+      type: 'bot',
+      message: 'Mari kita lihat visualisasi dari ketiga jenis titik ini:',
+      icon: Image,
+      delay: 1000,
+      hasImage: true,
+      imageUrl: '/teorema-keberadaan-maks-min.png'
+    },
+    {
+      type: 'bot',
+      message: '**TEOREMA B - TITIK KRITIS** 🎯\n\n**Misalkan f didefinisikan pada interval I yang memuat titik c. Jika f(c) adalah nilai ekstrim, maka c haruslah berupa suatu titik kritis.**',
+      icon: Calculator,
+      delay: 2000,
+      hasMath: true,
+      mathContent: `
+        <div class="bg-red-50 p-4 rounded-lg border-l-4 border-red-500">
+          <div class="text-center">
+            <div class="text-lg font-semibold text-red-700">
+              Teorema Titik Kritis
+            </div>
+            <div class="text-sm text-red-600 mt-2">
+              Setiap nilai ekstrim terjadi di titik kritis
+            </div>
+          </div>
+        </div>
+      `
+    },
+    {
+      type: 'bot',
+      message: '**Dengan kata lain, c adalah salah satu dari:**\n\n• **Titik ujung** dari I\n• **Titik stasioner** dari f; yakni titik di mana f\'(c) = 0, atau\n• **Titik singular** dari f; yakni titik di mana f\'(c) tidak ada',
+      icon: Zap,
+      delay: 2000
+    },
+    {
+      type: 'bot',
+      message: '**Langkah-langkah Mencari Nilai Ekstrim:**\n\n1️⃣ Tentukan **domain** fungsi\n2️⃣ Cari **titik kritis** (stasioner dan singular)\n3️⃣ Evaluasi fungsi di **titik kritis** dan **titik ujung**\n4️⃣ Bandingkan semua nilai untuk menentukan **maksimum** dan **minimum**',
+      icon: CheckCircle,
+      delay: 2500
+    },
+    {
+      type: 'bot',
+      message: '**Ringkasan Konsep Lanjutan** 📝\n\n✅ **Teorema A**: Fungsi kontinu pada [a,b] memiliki maks-min\n✅ **Titik Kritis**: Ujung interval, stasioner (f\'=0), atau singular\n✅ **Teorema B**: Nilai ekstrim selalu terjadi di titik kritis\n✅ **Metode**: Evaluasi fungsi di semua titik kritis',
+      icon: CheckCircle,
+      delay: 2500
+    },
+    {
+      type: 'bot',
+      message: 'Luar biasa! Sekarang kita sudah memahami **teorema fundamental** tentang keberadaan nilai maksimum dan minimum, serta **konsep titik kritis**. \n\nDengan pemahaman ini, kita siap untuk menyelesaikan **masalah optimasi** yang lebih kompleks! 🚀',
       icon: CheckCircle,
       delay: 2500
     }
@@ -141,7 +313,7 @@ const CalcyonLearningChatbot: React.FC = () => {
           </div>
           <div>
             <h1 className="text-xl font-bold text-gray-800">Calcyon AI</h1>
-            <p className="text-sm text-gray-600">Pembelajaran Kalkulus Interactive</p>
+            <p className="text-sm text-gray-600">Pembelajaran Kalkulus: Maksimum dan Minimum</p>
           </div>
           <div className="ml-auto">
             <div className="flex items-center space-x-2">
@@ -167,6 +339,30 @@ const CalcyonLearningChatbot: React.FC = () => {
                     className="text-gray-800 leading-relaxed"
                     dangerouslySetInnerHTML={{ __html: formatMessage(item.message) }}
                   />
+                  
+                  {/* Image Content */}
+                  {item.hasImage && item.imageUrl && (
+                    <div className="mt-4">
+                      <div className="bg-gray-100 p-4 rounded-lg border-2 border-dashed border-gray-300">
+                        <div className="text-center">
+                          <Image className="w-12 h-12 text-gray-400 mx-auto mb-2" />
+                          <p className="text-sm text-gray-600">
+                            Gambar 1: Grafik fungsi f(x) dengan nilai maksimum dan minimum
+                          </p>
+                          <p className="text-xs text-gray-500 mt-1">
+                            Path: {item.imageUrl}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                  
+                  {/* Math Content */}
+                  {item.hasMath && item.mathContent && (
+                    <div className="mt-4">
+                      <div dangerouslySetInnerHTML={{ __html: item.mathContent }} />
+                    </div>
+                  )}
                 </div>
                 <div className="text-xs text-gray-500 mt-1 ml-2">
                   Calcyon • Baru saja
@@ -208,8 +404,8 @@ const CalcyonLearningChatbot: React.FC = () => {
               <BookOpen className="w-5 h-5 text-gray-500 mr-2" />
               <span className="text-gray-600 text-sm">
                 {currentStep < learningContent.length - 1 
-                  ? "Klik 'Next' untuk lanjut .." 
-                  : "Pembelajaran selesai! Siap untuk latihan soal?"
+                  ? "Klik 'Next' untuk lanjut pembelajaran..." 
+                  : "Bagian definisi selesai! Siap untuk metode pencarian ekstrem?"
                 }
               </span>
             </div>
