@@ -291,17 +291,10 @@ export default function ChatPage() {
         }
       `}</style>
 
-      {/* Header */}
-      <header className="bg-white border-b border-gray-200 px-4 py-3">
-        <div className="max-w-4xl mx-auto">
-          <h1 className="text-xl font-semibold text-gray-800">Calcyon GPT</h1>
-        </div>
-      </header>
-
       {/* Messages */}
       <div 
         ref={messagesContainerRef}
-        className="flex-1 overflow-y-auto scroll-container"
+        className="flex-1 overflow-y-auto scroll-container mt-20"
       >
         <div className="max-w-4xl mx-auto px-4 py-4">
           {messages.length === 0 ? (
@@ -313,8 +306,8 @@ export default function ChatPage() {
           ) : (
             messages.map((message) => (
               <div key={message.id} className={`mb-6 ${message.role === 'user' ? 'text-right' : 'text-left'}`}>
-                <div className={`inline-flex items-start max-w-[80%] ${message.role === 'user' ? 'flex-row-reverse' : 'flex-row'}`}>
-                  <div className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center ${
+                <div className={`inline-flex items-start max-w-[95%] ${message.role === 'user' ? 'flex-row-reverse' : 'flex-row'}`}>
+                  <div className={`flex-shrink-0 w-8 h-8 rounded-full items-center justify-center hidden sm:flex ${
                     message.role === 'user' 
                       ? 'bg-blue-500 text-white ml-3' 
                       : 'bg-green-500 text-white mr-3'
@@ -344,7 +337,7 @@ export default function ChatPage() {
                     </div>
                   </div>
                 </div>
-                <div className={`text-xs text-gray-500 mt-1 ${message.role === 'user' ? 'text-right mr-11' : 'text-left ml-11'}`}>
+                <div className={`text-xs text-gray-500 mt-1 ${message.role === 'user' ? 'text-right mr-0' : 'text-left ml-0'}`}>
                   {message.timestamp.toLocaleTimeString()}
                 </div>
               </div>
@@ -356,7 +349,7 @@ export default function ChatPage() {
 
       {/* Input */}
       <div className="border-t border-gray-200 bg-white">
-        <div className="max-w-4xl mx-auto px-4 py-4">
+        <div className="max-w-4xl mx-auto px-4 py-3">
           <form onSubmit={handleSubmit} className="flex items-end space-x-2">
             <div className="flex-1 relative">
               <textarea
@@ -373,7 +366,7 @@ export default function ChatPage() {
             <button
               type="submit"
               disabled={!input.trim() || isLoading}
-              className="bg-blue-500 text-white p-3 rounded-lg hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              className="bg-blue-500 text-white p-3 rounded-lg self-start hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
             >
               <Send className="w-5 h-5" />
             </button>

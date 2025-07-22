@@ -1,6 +1,9 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
+import ChatComponent from '../chat/page'; // Ganti sesuai path file kamu
+import maxmin1 from '../../public/max-min-1.jpg'; // Ganti dengan path gambar kamu
+
 import { 
   Bot, 
   User, 
@@ -35,6 +38,7 @@ const CalcyonLearningChatbot: React.FC = () => {
   const [showNextButton, setShowNextButton] = useState<boolean>(false);
   const [chatHistory, setChatHistory] = useState<LearningContent[]>([]);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const [showGPTModal, setShowGPTModal] = useState(false);
 
   const learningContent: LearningContent[] = [
     {
@@ -67,7 +71,7 @@ const CalcyonLearningChatbot: React.FC = () => {
       icon: Image,
       delay: 1000,
       hasImage: true,
-      imageUrl: '/path/to/your/graph-image.png' // Ganti dengan path gambar Anda
+      imageUrl: '/max-min-1.jpg' 
     },
     {
       type: 'bot',
@@ -218,7 +222,7 @@ const CalcyonLearningChatbot: React.FC = () => {
       icon: Image,
       delay: 1000,
       hasImage: true,
-      imageUrl: '/teorema-keberadaan-maks-min.png'
+      imageUrl: '/max-min-2.jpg' 
     },
     {
       type: 'bot',
@@ -377,7 +381,7 @@ const CalcyonLearningChatbot: React.FC = () => {
       icon: Image,
       delay: 1000,
       hasImage: true,
-      imageUrl: '/contoh-soal-grafik.png'
+      imageUrl: '/max-min-3.jpg'
     },
     {
       type: 'bot',
@@ -431,6 +435,36 @@ const CalcyonLearningChatbot: React.FC = () => {
       .replace(/\n/g, '<br>');
   };
 
+  // Modal sederhana (bisa ganti dengan komponen lain)
+  const ChatWithGPTModal = ({ onClose }: { onClose: () => void }) => (
+    <div className="fixed inset-0 z-50 bg-gray-400  flex items-center justify-center">
+      <div className="w-full h-full p-2 flex items-center justify-center">
+        <div className="bg-white rounded-2xl shadow-2xl w-full h-full max-w-[100vw] max-h-[100vh] flex flex-col">
+          {/* Modal Header */}
+          <div className="flex justify-between items-center px-4 py-2 border-b">
+            <div className="text-base font-bold text-blue-700 flex items-center space-x-2">
+              <Bot className="w-5 h-5 text-green-500" />
+              <span>Calcyon GPT</span>
+            </div>
+            <button
+              onClick={onClose}
+              className="rounded-full p-1 hover:bg-gray-100 transition"
+            >
+              <span className="text-xl font-bold">&times;</span>
+            </button>
+          </div>
+          {/* Isi: ChatComponent */}
+          <div className="flex-1 overflow-hidden">
+            <ChatComponent />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+  
+  
+
+
   return (
     <div className="flex flex-col h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
       {/* Header */}
@@ -444,10 +478,7 @@ const CalcyonLearningChatbot: React.FC = () => {
             <p className="text-sm text-gray-600">Pembelajaran Kalkulus: Maksimum dan Minimum</p>
           </div>
           <div className="ml-auto">
-            <div className="flex items-center space-x-2">
-              <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
-              <span className="text-sm text-gray-600">Online</span>
-            </div>
+            
           </div>
         </div>
       </div>
@@ -458,8 +489,8 @@ const CalcyonLearningChatbot: React.FC = () => {
           const IconComponent = item.icon;
           return (
             <div key={index} className="flex items-start space-x-3 animate-fade-in">
-              <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-full flex items-center justify-center flex-shrink-0">
-                <IconComponent className="w-5 h-5 text-white" />
+              <div className="w-7 h-7 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-full flex items-center justify-center flex-shrink-0">
+                <IconComponent className="w-4 h-4 text-white" />
               </div>
               <div className="flex-1">
                 <div className="bg-white rounded-2xl rounded-tl-sm shadow-lg p-4 max-w-4xl">
@@ -473,13 +504,12 @@ const CalcyonLearningChatbot: React.FC = () => {
                     <div className="mt-4">
                       <div className="bg-gray-100 p-4 rounded-lg border-2 border-dashed border-gray-300">
                         <div className="text-center">
-                          <Image className="w-12 h-12 text-gray-400 mx-auto mb-2" />
-                          <p className="text-sm text-gray-600">
-                            Gambar 1: Grafik fungsi f(x) dengan nilai maksimum dan minimum
-                          </p>
-                          <p className="text-xs text-gray-500 mt-1">
-                            Path: {item.imageUrl}
-                          </p>
+                        <img
+                            src={item.imageUrl}
+                            alt="Gambar: Grafik fungsi f(x) maksimum dan minimum"
+                            className="max-w-full h-auto mx-auto mb-2 rounded-xl shadow"
+                            style={{ maxHeight: 240 }}
+                          />
                         </div>
                       </div>
                     </div>
@@ -503,8 +533,8 @@ const CalcyonLearningChatbot: React.FC = () => {
         {/* Typing Indicator */}
         {isTyping && (
           <div className="flex items-start space-x-3 animate-fade-in">
-            <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-full flex items-center justify-center">
-              <Bot className="w-5 h-5 text-white" />
+            <div className="w-7 h-7 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-full flex items-center justify-center">
+              <Bot className="w-4 h-4 text-white" />
             </div>
             <div className="flex-1">
               <div className="bg-white rounded-2xl rounded-tl-sm shadow-lg p-4 max-w-md">
@@ -566,7 +596,26 @@ const CalcyonLearningChatbot: React.FC = () => {
           </div>
         </div>
       </div>
+
+      <>
+        {/* Floating Chat GPT Button */}
+        <button
+          onClick={() => setShowGPTModal(true)}
+          className="fixed top-2 right-2 bg-gradient-to-br from-green-500 to-blue-500 text-white p-3 rounded-full shadow-xl hover:scale-110 transition-all z-50 flex items-center space-x-2"
+          aria-label="Chat with GPT"
+        >
+          <Zap className="w-6 h-6" />
+          <span className="hidden md:inline font-semibold">Chat GPT</span>
+        </button>
+
+        {/* Popup Modal */}
+        {showGPTModal && (
+          <ChatWithGPTModal onClose={() => setShowGPTModal(false)} />
+        )}
+      </>
     </div>
+
+    
   );
 };
 
