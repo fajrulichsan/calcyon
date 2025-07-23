@@ -1,0 +1,521 @@
+'use client';
+
+import { useState, useRef, useEffect, useCallback } from 'react';
+import { Send, Bot, User, ImageIcon, X } from 'lucide-react';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
+import 'katex/dist/katex.min.css';
+import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
+import { vscDarkPlus } from 'react-syntax-highlighter/dist/cjs/styles/prism';
+
+interface ImageFile {
+  file: File;
+  preview: string;
+  id: string;
+}
+
+interface Message {
+  id: string;
+  role: 'user' | 'assistant';
+  content: string;
+  images?: ImageFile[];
+  timestamp: Date;
+}
+
+export default function ChatPage() {
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [input, setInput] = useState('');
+  const [images, setImages] = useState<ImageFile[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [streamingContent, setStreamingContent] = useState('');
+  const [streamingMessageId, setStreamingMessageId] = useState<string | null>(null);
+  
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const messagesContainerRef = useRef<HTMLDivElement>(null);
+  const isUserScrollingRef = useRef(false);
+  const scrollTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const lastScrollTopRef = useRef(0);
+  const isStreamingRef = useRef(false);
+
+  // Fungsi untuk scroll ke bawah
+  const scrollToBottom = useCallback(() => {
+    if (!isUserScrollingRef.current && messagesEndRef.current) {
+      messagesEndRef.current.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, []);
+
+  // Deteksi scroll manual user
+  const handleScroll = useCallback(() => {
+    const container = messagesContainerRef.current;
+    if (!container) return;
+
+    const { scrollTop, scrollHeight, clientHeight } = container;
+    const isAtBottom = scrollHeight - scrollTop - clientHeight < 100;
+
+    // Jika user scroll ke atas, set flag
+    if (scrollTop < lastScrollTopRef.current && !isAtBottom) {
+      isUserScrollingRef.current = true;
+    }
+
+    lastScrollTopRef.current = scrollTop;
+
+    // Reset auto-scroll jika user sudah di bottom
+    if (isAtBottom && isUserScrollingRef.current) {
+      if (scrollTimeoutRef.current) {
+        clearTimeout(scrollTimeoutRef.current);
+      }
+      scrollTimeoutRef.current = setTimeout(() => {
+        isUserScrollingRef.current = false;
+      }, 1000);
+    }
+  }, []);
+
+  // Setup scroll listener
+  useEffect(() => {
+    const container = messagesContainerRef.current;
+    if (!container) return;
+
+    container.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      container.removeEventListener('scroll', handleScroll);
+      if (scrollTimeoutRef.current) {
+        clearTimeout(scrollTimeoutRef.current);
+      }
+    };
+  }, [handleScroll]);
+
+  // Auto-scroll hanya untuk pesan baru (bukan saat streaming)
+  useEffect(() => {
+    if (!isStreamingRef.current) {
+      setTimeout(() => scrollToBottom(), 50);
+    }
+  }, [messages, scrollToBottom]);
+
+  // Scroll khusus untuk streaming (lebih jarang)
+  useEffect(() => {
+    if (isStreamingRef.current && streamingContent && !isUserScrollingRef.current) {
+      // Hanya scroll setiap 200ms untuk mengurangi jank
+      const scrollInterval = setInterval(() => {
+        if (messagesEndRef.current && !isUserScrollingRef.current) {
+          messagesEndRef.current.scrollIntoView({ behavior: 'auto' });
+        }
+      }, 200);
+
+      return () => clearInterval(scrollInterval);
+    }
+  }, [streamingContent]);
+
+  // Handle file selection
+  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || []);
+    const imageFiles = files.filter(file => file.type.startsWith('image/'));
+    
+    imageFiles.forEach(file => {
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const newImage: ImageFile = {
+          file,
+          preview: event.target?.result as string,
+          id: Date.now().toString() + Math.random().toString(36).substr(2, 9)
+        };
+        setImages(prev => [...prev, newImage]);
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Reset input
+    if (fileInputRef.current) {
+      fileInputRef.current.value = '';
+    }
+  };
+
+  // Remove image
+  const removeImage = (imageId: string) => {
+    setImages(prev => prev.filter(img => img.id !== imageId));
+  };
+
+  // Convert file to base64
+  const fileToBase64 = (file: File): Promise<string> => {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.onload = () => {
+        const result = reader.result as string;
+        // Remove data:image/jpeg;base64, prefix
+        const base64 = result.split(',')[1];
+        resolve(base64);
+      };
+      reader.onerror = error => reject(error);
+    });
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if ((!input.trim() && images.length === 0) || isLoading) return;
+
+    const userMessage: Message = {
+      id: Date.now().toString(),
+      role: 'user',
+      content: input,
+      images: images.length > 0 ? [...images] : undefined,
+      timestamp: new Date(),
+    };
+
+    setMessages(prev => [...prev, userMessage]);
+    setInput('');
+    setImages([]); // Clear images after sending
+    setIsLoading(true);
+    isUserScrollingRef.current = false; // Reset untuk pesan baru
+    
+    // Assistant placeholder
+    const assistantMessage: Message = {
+      id: (Date.now() + 1).toString(),
+      role: 'assistant',
+      content: '',
+      timestamp: new Date(),
+    };
+
+    setMessages(prev => [...prev, assistantMessage]);
+    setStreamingMessageId(assistantMessage.id);
+    setStreamingContent('');
+    isStreamingRef.current = true;
+
+    try {
+      // Prepare message data
+      const messageData: any = {
+        messages: [...messages, userMessage].map(msg => ({
+          role: msg.role,
+          content: msg.content
+        }))
+      };
+
+      // Add images if present
+      if (userMessage.images && userMessage.images.length > 0) {
+        const imageBase64Array = await Promise.all(
+          userMessage.images.map(async (img) => ({
+            type: img.file.type,
+            data: await fileToBase64(img.file)
+          }))
+        );
+        messageData.images = imageBase64Array;
+      }
+
+      const response = await fetch('/api/koreksi', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(messageData),
+      });
+
+      console.log('Response status:', response);
+
+      if (!response.ok) {
+        throw new Error('Failed to get response');
+      }
+
+      const reader = response.body?.getReader();
+      const decoder = new TextDecoder();
+
+      if (reader) {
+        let accumulatedContent = '';
+        let chunkCount = 0;
+
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+
+          const chunk = decoder.decode(value);
+          const lines = chunk.split('\n');
+
+          for (const line of lines) {
+            if (line.startsWith('data: ')) {
+              const data = line.slice(6);
+              if (data === '[DONE]') break;
+
+              try {
+                const parsed = JSON.parse(data);
+                const delta = parsed.choices?.[0]?.delta?.content || '';
+                accumulatedContent += delta;
+                chunkCount++;
+                
+                // Batasi update frequency untuk mengurangi re-render
+                if (chunkCount % 3 === 0 || delta.length > 10) {
+                  setStreamingContent(accumulatedContent);
+                }
+              } catch (error) {
+                console.error('Error parsing JSON:', error);
+              }
+            }
+          }
+        }
+
+        // Final update
+        setStreamingContent(accumulatedContent);
+
+        // Setelah streaming selesai, update message final
+        setMessages(prev =>
+          prev.map(msg =>
+            msg.id === assistantMessage.id
+              ? { ...msg, content: accumulatedContent }
+              : msg
+          )
+        );
+      }
+    } catch (error) {
+      console.error('Error:', error);
+      const errorMessage = 'Maaf, terjadi kesalahan. Silakan coba lagi.';
+      setMessages(prev =>
+        prev.map(msg =>
+          msg.id === assistantMessage.id
+            ? { ...msg, content: errorMessage }
+            : msg
+        )
+      );
+      setStreamingContent(errorMessage);
+    } finally {
+      isStreamingRef.current = false;
+      setIsLoading(false);
+      setStreamingMessageId(null);
+      setStreamingContent('');
+      
+      // Final scroll setelah streaming selesai
+      setTimeout(() => {
+        if (!isUserScrollingRef.current) {
+          scrollToBottom();
+        }
+      }, 100);
+    }
+  };
+
+  const handleKeyPress = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      handleSubmit(e);
+    }
+  };
+
+  const renderMessageContent = (content: string, isStreaming = false) => (
+    <div className="message-content">
+      <ReactMarkdown
+        remarkPlugins={[remarkGfm, remarkMath]}
+        rehypePlugins={[rehypeKatex]}
+        components={{
+          code(props) {
+            const { className, children } = props as { className?: string; children: React.ReactNode };
+            const match = /language-(\w+)/.exec(className || '');
+            if (match) {
+              return (
+                <SyntaxHighlighter
+                  style={vscDarkPlus}
+                  language={match[1]}
+                  PreTag="div"
+                  customStyle={{ borderRadius: 8, fontSize: 14, margin: 0 }}
+                >
+                  {String(children).replace(/\n$/, '')}
+                </SyntaxHighlighter>
+              );
+            }
+            return (
+              <code className="bg-gray-100 px-1 py-0.5 rounded text-sm font-mono">
+                {children}
+              </code>
+            );
+          }
+        }}
+      >
+        {content}
+      </ReactMarkdown>
+      {isStreaming && (
+        <span className="typing-cursor">|</span>
+      )}
+    </div>
+  );
+
+  return (
+    <div className="flex flex-col h-screen bg-gray-50">
+      <style jsx>{`
+        .typing-cursor {
+          display: inline-block;
+          animation: blink 1s infinite;
+          font-weight: bold;
+          margin-left: 2px;
+        }
+        
+        @keyframes blink {
+          0%, 50% { opacity: 1; }
+          51%, 100% { opacity: 0; }
+        }
+        
+        .message-content {
+          min-height: 1.5rem;
+        }
+        
+        .scroll-container {
+          scroll-behavior: smooth;
+        }
+      `}</style>
+
+      {/* Hidden file input */}
+      <input
+        type="file"
+        ref={fileInputRef}
+        onChange={handleFileSelect}
+        accept="image/*"
+        multiple
+        className="hidden"
+      />
+
+      {/* Messages */}
+      <div 
+        ref={messagesContainerRef}
+        className="flex-1 overflow-y-auto scroll-container mt-20"
+      >
+        <div className="max-w-4xl mx-auto px-4 py-4">
+          {messages.length === 0 ? (
+            <div className="text-center text-gray-500 mt-20">
+              <Bot className="w-12 h-12 mx-auto mb-4 text-gray-400" />
+              <p className="text-lg">Mulai percakapan dengan AI</p>
+              <p className="text-sm mt-2">Tanya apa saja - matematika, coding, atau pertanyaan umum</p>
+              <p className="text-sm text-blue-500 mt-1">✨ Sekarang bisa upload gambar!</p>
+            </div>
+          ) : (
+            messages.map((message) => (
+              <div key={message.id} className={`mb-6 ${message.role === 'user' ? 'text-right' : 'text-left'}`}>
+                <div className={`inline-flex items-start max-w-[95%] ${message.role === 'user' ? 'flex-row-reverse' : 'flex-row'}`}>
+                  <div className={`flex-shrink-0 w-8 h-8 rounded-full items-center justify-center hidden sm:flex ${
+                    message.role === 'user' 
+                      ? 'bg-blue-500 text-white ml-3' 
+                      : 'bg-green-500 text-white mr-3'
+                  }`}>
+                    {message.role === 'user' ? <User className="w-5 h-5" /> : <Bot className="w-5 h-5" />}
+                  </div>
+                  <div className={`rounded-lg px-4 py-2 ${
+                    message.role === 'user' 
+                      ? 'bg-blue-500 text-white' 
+                      : 'bg-white text-gray-800 border border-gray-200'
+                  }`}>
+                    {/* Images */}
+                    {message.images && message.images.length > 0 && (
+                      <div className="mb-3">
+                        <div className="grid grid-cols-2 gap-2 max-w-md">
+                          {message.images.map((img) => (
+                            <div key={img.id} className="relative">
+                              <img
+                                src={img.preview}
+                                alt="Uploaded"
+                                className="w-full h-32 object-cover rounded-lg"
+                              />
+                              <div className="absolute bottom-1 right-1 bg-black bg-opacity-50 text-white text-xs px-1 py-0.5 rounded">
+                                {img.file.name.length > 15 
+                                  ? img.file.name.substring(0, 15) + '...' 
+                                  : img.file.name}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                    
+                    {/* Text content */}
+                    <div className="whitespace-pre-wrap">
+                      {message.role === 'assistant' && streamingMessageId === message.id ? (
+                        streamingContent ? 
+                          renderMessageContent(streamingContent, true) : 
+                          <div className="flex items-center space-x-2">
+                            <span>Mengetik</span>
+                            <div className="flex space-x-1">
+                              <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
+                              <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
+                              <div className="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
+                            </div>
+                          </div>
+                      ) : (
+                        renderMessageContent(message.content)
+                      )}
+                    </div>
+                  </div>
+                </div>
+                <div className={`text-xs text-gray-500 mt-1 ${message.role === 'user' ? 'text-right mr-0' : 'text-left ml-0'}`}>
+                  {message.timestamp.toLocaleTimeString()}
+                </div>
+              </div>
+            ))
+          )}
+          <div ref={messagesEndRef} />
+        </div>
+      </div>
+
+      {/* Input */}
+      <div className="border-t border-gray-200 bg-white">
+        <div className="max-w-4xl mx-auto px-4 py-3">
+          {/* Image preview */}
+          {images.length > 0 && (
+            <div className="mb-3">
+              <div className="flex flex-wrap gap-2">
+                {images.map((img) => (
+                  <div key={img.id} className="relative">
+                    <img
+                      src={img.preview}
+                      alt="Preview"
+                      className="w-16 h-16 object-cover rounded border"
+                    />
+                    <button
+                      onClick={() => removeImage(img.id)}
+                      className="absolute -top-1 -right-1 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs hover:bg-red-600"
+                    >
+                      <X className="w-3 h-3" />
+                    </button>
+                    <div className="absolute bottom-0 left-0 right-0 bg-black bg-opacity-50 text-white text-xs px-1 truncate rounded-b">
+                      {img.file.name}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} className="flex items-end space-x-2">
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              className="bg-gray-100 text-gray-600 p-3 rounded-lg hover:bg-gray-200 transition-colors self-start"
+              disabled={isLoading}
+            >
+              <ImageIcon className="w-5 h-5" />
+            </button>
+            
+            <div className="flex-1 relative">
+              <textarea
+                ref={textareaRef}
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                onKeyPress={handleKeyPress}
+                placeholder="Ketik pesan Anda di sini..."
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none max-h-32"
+                rows={1}
+                disabled={isLoading}
+              />
+            </div>
+            
+            <button
+              type="submit"
+              disabled={(!input.trim() && images.length === 0) || isLoading}
+              className="bg-blue-500 text-white p-3 rounded-lg self-start hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            >
+              <Send className="w-5 h-5" />
+            </button>
+          </form>
+          
+          <div className="text-xs text-gray-500 mt-2 text-center">
+            Tekan Enter untuk kirim, Shift+Enter untuk baris baru • Klik ikon gambar untuk upload
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
