@@ -614,8 +614,6 @@ const CalcyonLearningChatbot: React.FC = () => {
         )}
       </>
     </div>
-
-    
   );
 };
 

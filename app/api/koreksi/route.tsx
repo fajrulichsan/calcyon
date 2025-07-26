@@ -2,8 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import OpenAI from 'openai';
 const fs = require('fs');
 const path = require('path');
-const keyImagePath = path.resolve('./public/keys/soal-1.png'); 
-const keyImageBase64 = fs.readFileSync(keyImagePath, { encoding: 'base64' });
+
 
 const openai = new OpenAI({
   apiKey: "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",
@@ -11,7 +10,13 @@ const openai = new OpenAI({
 
 export async function POST(request: NextRequest) {
   try {
-    const { messages, images } = await request.json();
+    const modelToUse = 'gpt-4o';
+
+    const { messages, images, correlation } = await request.json();
+    console.log('Received messages:', correlation);
+
+    // const keyImagePath = path.resolve(correction.kunciJawabanFile); 
+    const keyImageBase64 = fs.readFileSync(correlation.kunciJawabanFile, { encoding: 'base64' });
 
     // Prepare messages for OpenAI
     const openaiMessages: any[] = [
@@ -26,7 +31,7 @@ export async function POST(request: NextRequest) {
           ### Data yang Anda terima:
 
           1. **Soal**:  
-            Carilah nilai maksimum dan minimum dari $f(x) = x^2 - 4x + 4$ pada interval $[0, 5]$ dengan step 1.
+            ${correlation?.soal || ''}
 
             Pertanyaan lanjutan:
             - Apa saja komponen penting dari fungsi yang harus dianalisis?
@@ -34,6 +39,9 @@ export async function POST(request: NextRequest) {
 
           2. **Kunci Jawaban**:  
             Berasal dari gambar lokal. Gunakan OCR untuk membaca dan pahami langkah-langkah ideal dari dosen.
+            Berasal dari gambar lokal. Gunakan OCR untuk membaca dan pahami langkah-langkah ideal dari dosen.
+            ${correlation?.kunciJawabanFile ? `File kunci jawaban: ${correlation.kunciJawabanFile}` : ''}
+
 
           3. **Jawaban Mahasiswa**:  
             Diberikan secara bertahap, bisa berupa teks atau gambar tulisan tangan.
@@ -52,7 +60,7 @@ export async function POST(request: NextRequest) {
 
           ### Format Output (Gunakan format markdown):
 
-          - **Tahap:** Apa saja komponen penting dari fungsi yang harus dianalisis? Informasi apa yang kamu perlukan dari turunan fungsi?
+          - **Tahap:** (ini yang di tulis di respon AI lagi) Apa saja komponen penting dari fungsi yang harus dianalisis? Informasi apa yang kamu perlukan dari turunan fungsi?
           **Skor:** 0/10  
           - **Skor:** x/10
           - **Komentar Penilaian:** Penjelasan tentang kekuatan/kelemahan atau kesalahan langkah ini.
@@ -86,18 +94,23 @@ export async function POST(request: NextRequest) {
         }
     ];
 
-    openaiMessages.push({
-      role: 'user',
-      content: [
-        {
-          type: 'image_url',
-          image_url: {
-            url: `data:image/png;base64,${keyImageBase64}`,
-            detail: 'high'
+   
+    if (correlation?.kunciJawabanFile) {
+      openaiMessages.push({
+        role: 'user',
+        content: [
+          { type: "text", text: "Berikut adalah kunci jawaban dari dosen:" },
+          {
+            type: 'image_url',
+            image_url: {
+              url: `data:image/png;base64,${keyImageBase64}`,
+              detail: 'high'
+            }
           }
-        }
-      ]
-    });
+        ]
+      });
+    }
+
 
     // Process messages
     for (const message of messages) {
@@ -149,7 +162,6 @@ export async function POST(request: NextRequest) {
     }
 
     // Use gpt-4o or gpt-4-vision-preview for image analysis
-    const modelToUse = 'gpt-4o';
 
     const stream = await openai.chat.completions.create({
       model: modelToUse,
@@ -159,6 +171,7 @@ export async function POST(request: NextRequest) {
       temperature: 0.7,
     });
 
+    //check max_tokens
     const encoder = new TextEncoder();
     
     const readableStream = new ReadableStream({
@@ -203,7 +216,9 @@ export async function POST(request: NextRequest) {
     }
     
     return NextResponse.json(
-      { error: 'Internal server error', message: error.message },
+      { error: 'Internal server error', 
+        message: error instanceof Error ? error.message : 'Unknown error',
+      },
       { status: 500 }
     );
   }

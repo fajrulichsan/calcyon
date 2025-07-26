@@ -11,6 +11,7 @@ export async function POST(request: NextRequest) {
 
     const stream = await openai.chat.completions.create({
       model: 'gpt-4o-mini', // Atau gpt-4 jika Anda punya akses
+      // model: 'gpt-4o-mini', // Atau gpt-4 jika Anda punya akses
       messages: [
         {
             role: 'system',
