@@ -15,7 +15,7 @@ const PopoverModal: React.FC<PopoverModalProps> = ({
       onClick={onChatGPT}
       className="w-full bg-blue-500 text-white font-semibold py-2 rounded-xl hover:bg-blue-600 transition"
     >
-      Chat GPT
+      Tanya Calcyon
     </button>
     <button
       onClick={onGeoGebra}

@@ -10,11 +10,10 @@ import HelpButton from "../component/HelpButton";
 import CalcyonHeader from "../component/CalcyonHeader";
 import BottomActionBar from "../component/BottomActionBar";
 import learningContent from '../data/learningContent';
-import ChatPage from '../../koreksi/page'; 
 
 import {
   CheckCircle,
-  CloudSnow,
+  Lightbulb
 } from "lucide-react";
 import CorrectionAnswer from '../component/CorrectionAnswer';
 

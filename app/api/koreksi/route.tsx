@@ -1,7 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
 import OpenAI from 'openai';
-const fs = require('fs');
-const path = require('path');
 
 
 const openai = new OpenAI({
@@ -14,9 +12,6 @@ export async function POST(request: NextRequest) {
 
     const { messages, images, correlation } = await request.json();
     console.log('Received messages:', correlation);
-
-    // const keyImagePath = path.resolve(correction.kunciJawabanFile); 
-    const keyImageBase64 = fs.readFileSync(correlation.kunciJawabanFile, { encoding: 'base64' });
 
     // Prepare messages for OpenAI
     const openaiMessages: any[] = [
@@ -38,7 +33,6 @@ export async function POST(request: NextRequest) {
             - Informasi apa yang kamu perlukan dari turunan fungsi?
 
           2. **Kunci Jawaban**:  
-            Berasal dari gambar lokal. Gunakan OCR untuk membaca dan pahami langkah-langkah ideal dari dosen.
             Berasal dari gambar lokal. Gunakan OCR untuk membaca dan pahami langkah-langkah ideal dari dosen.
             ${correlation?.kunciJawabanFile ? `File kunci jawaban: ${correlation.kunciJawabanFile}` : ''}
 
@@ -103,7 +97,7 @@ export async function POST(request: NextRequest) {
           {
             type: 'image_url',
             image_url: {
-              url: `data:image/png;base64,${keyImageBase64}`,
+              url: correlation?.kunciJawabanFile,
               detail: 'high'
             }
           }

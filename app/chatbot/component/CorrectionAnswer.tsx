@@ -1,7 +1,7 @@
 
 import React from "react";
 import { Bot } from "lucide-react";
-import Correction from "../../koreksi/page"; 
+import Correction from "../component/Correction"; 
 
 const CorrectionAnswer = ({ onClose, correctionData }: { 
     onClose: () => void; 
