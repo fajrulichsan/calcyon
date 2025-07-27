@@ -29,7 +29,7 @@ const BottomActionBar: React.FC<BottomActionBarProps> = ({
       {showNextButton && (
         <button
           onClick={onNext}
-          disabled={currentStep >= totalSteps - 1}
+          // disabled={currentStep >= totalSteps - 1}
           className="bg-gradient-to-r from-blue-500 to-indigo-600 text-white px-6 py-3 rounded-full hover:from-blue-600 hover:to-indigo-700 transition-all duration-200 flex items-center space-x-2 shadow-lg hover:shadow-xl transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
         >
           <span className="font-medium">

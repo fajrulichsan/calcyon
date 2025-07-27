@@ -28,6 +28,7 @@ interface MaterialItem {
   isCompleted: boolean;
   icon: any;
   color: string;
+  link?: string; 
 }
 
 const CalcyonMaterialSelection: React.FC = () => {
@@ -41,10 +42,11 @@ const CalcyonMaterialSelection: React.FC = () => {
       description: 'Pelajari cara mencari nilai maksimum dan minimum fungsi menggunakan turunan',
       difficulty: 'Dasar',
       duration: '45 menit',
-      progress: 100,
-      isCompleted: true,
+      progress: 0,
+      isCompleted: false,
       icon: TrendingUp,
-      color: 'bg-gradient-to-br from-green-400 to-teal-500'
+      color: 'bg-gradient-to-br from-green-400 to-teal-500',
+      link : '/chatbot/maxmin'
     },
     {
       id: 'kemonotonan',
@@ -52,7 +54,7 @@ const CalcyonMaterialSelection: React.FC = () => {
       description: 'Memahami sifat naik-turun dan kecekungan fungsi dengan turunan',
       difficulty: 'Menengah',
       duration: '60 menit',
-      progress: 75,
+      progress: 0,
       isCompleted: false,
       icon: TrendingDown,
       color: 'bg-gradient-to-br from-blue-400 to-cyan-500'
@@ -63,7 +65,7 @@ const CalcyonMaterialSelection: React.FC = () => {
       description: 'Konsep ekstrim lokal dan global serta cara menentukannya',
       difficulty: 'Menengah',
       duration: '50 menit',
-      progress: 30,
+      progress: 0,
       isCompleted: false,
       icon: Activity,
       color: 'bg-gradient-to-br from-purple-400 to-indigo-500'
@@ -81,13 +83,15 @@ const CalcyonMaterialSelection: React.FC = () => {
     }
   ];
 
-  const handleMaterialClick = (materialId: string) => {
+  const handleMaterialClick = (materialId: string, link: string) => {
     setIsAnimating(true);
     setSelectedMaterial(materialId);
     
     setTimeout(() => {
       setIsAnimating(false);
-      window.location.href = `/${materialId}`;
+      if (materialId === 'chatbot') {
+          window.location.href = `${link}`;
+      }
     }, 300);
   };
 
@@ -165,7 +169,7 @@ const CalcyonMaterialSelection: React.FC = () => {
                 key={item.id}
                 className={`transform transition-all duration-300 ${
                   isAnimating && isSelected ? 'scale-105' : 'scale-100'
-                } ${isSelected ? 'ring-4 ring-green-300' : ''}`}
+                } ${isSelected ? '' : ''}`}
                 style={{ animationDelay: `${index * 100}ms` }}
               >
                 <div className="bg-white rounded-2xl p-4 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.02] border border-gray-100">
@@ -198,7 +202,7 @@ const CalcyonMaterialSelection: React.FC = () => {
                       </div>
                       
                       {/* Progress Bar */}
-                      <div className="mb-3">
+                      {/* <div className="mb-3">
                         <div className="flex items-center justify-between mb-1">
                           <span className="text-xs text-gray-500">Progress</span>
                           <span className="text-xs font-medium text-gray-700">{item.progress}%</span>
@@ -209,11 +213,11 @@ const CalcyonMaterialSelection: React.FC = () => {
                             style={{ width: `${item.progress}%` }}
                           ></div>
                         </div>
-                      </div>
+                      </div> */}
                       
                       {/* Action Button */}
                       <button
-                        onClick={() => handleMaterialClick(item.id)}
+                        onClick={() => handleMaterialClick(item.id, item.link || '')}
                         className="w-full bg-gradient-to-r from-green-500 to-teal-500 text-white py-2.5 rounded-xl font-semibold text-sm shadow-lg hover:shadow-xl transform hover:scale-[1.02] transition-all duration-200 flex items-center justify-center"
                       >
                         <Play className="w-4 h-4 mr-2" />

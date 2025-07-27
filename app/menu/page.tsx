@@ -1,6 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+import GeoGebraModal from '../chatbot/component/GeoGebraModal';
 import { 
   MessageCircle, 
   BookOpen, 
@@ -25,11 +27,36 @@ interface MenuItem {
   icon: any;
   color: string;
   description: string;
+  directLink?: string;
 }
 
+type UserData = {
+  id: number;
+  fullName: string;
+  email: string;
+  username: string;
+};
+
 const CalcyonChatbotMenu: React.FC = () => {
+  const router = useRouter(); 
   const [selectedMenu, setSelectedMenu] = useState<string | null>(null);
   const [isAnimating, setIsAnimating] = useState<boolean>(false);
+  const [showGeoGebraModal, setShowGeoGebraModal] = useState(false);
+
+  const [user, setUser] = useState<UserData | null>(null);
+
+  useEffect(() => {
+    const storedUser = localStorage.getItem('calcyon_user');
+    if (storedUser) {
+      try {
+        const parsed = JSON.parse(storedUser);
+        setUser(parsed);
+      } catch (err) {
+        console.error('Failed to parse calcyon_user from localStorage:', err);
+      }
+    }
+  }, []);
+
 
   const menuItems: MenuItem[] = [
     {
@@ -38,7 +65,8 @@ const CalcyonChatbotMenu: React.FC = () => {
       subtitle: 'Aplikasi Turunan',
       icon: MessageCircle,
       color: 'bg-gradient-to-br from-blue-400 to-cyan-500',
-      description: 'Tanya jawab interaktif dengan AI untuk memahami konsep kalkulus'
+      description: 'Tanya jawab interaktif dengan AI untuk memahami konsep kalkulus',
+      directLink: 'materi'
     },
     {
       id: 'materi',
@@ -54,7 +82,8 @@ const CalcyonChatbotMenu: React.FC = () => {
       subtitle: 'Praktik Mandiri',
       icon: FileText,
       color: 'bg-gradient-to-br from-purple-400 to-indigo-500',
-      description: 'Kumpulan soal latihan dengan pembahasan detail'
+      description: 'Kumpulan soal latihan dengan pembahasan detail',
+      directLink: 'latihan'
     },
     {
       id: 'kuis',
@@ -70,7 +99,7 @@ const CalcyonChatbotMenu: React.FC = () => {
       subtitle: 'Visualisasi Konsep',
       icon: BarChart3,
       color: 'bg-gradient-to-br from-red-400 to-pink-500',
-      description: 'Eksplorasi grafik fungsi secara interaktif'
+      description: 'Eksplorasi grafik fungsi secara interaktif',
     },
     {
       id: 'diskusi',
@@ -78,19 +107,48 @@ const CalcyonChatbotMenu: React.FC = () => {
       subtitle: 'Bantuan Personal',
       icon: MessageSquare,
       color: 'bg-gradient-to-br from-indigo-400 to-purple-500',
-      description: 'Diskusi langsung dengan asisten AI Calcyon'
+      description: 'Diskusi langsung dengan asisten AI Calcyon',
+      directLink: 'chat'
     }
   ];
 
-  const handleMenuClick = (menuId: string) => {
+  // const handleMenuClick = (item: any) => {
+  //   setIsAnimating(true);
+  //   setSelectedMenu(item.menuId);
+  
+  //   setTimeout(() => {
+  //     setIsAnimating(false);
+  
+  //     if (item.directLink) {
+  //       router.push('/' + item.directLink);
+  //     }
+  //   }, 1000);
+  // };
+
+  const handleMenuClick = (item: any) => {
     setIsAnimating(true);
-    setSelectedMenu(menuId);
-    
-    setTimeout(() => {
-      setIsAnimating(false);
-      window.location.href = `/materi`;
-    }, 300);
+    setSelectedMenu(item.id);
+  
+    switch (item.id) {
+      case 'simulasi':
+        setShowGeoGebraModal(true);
+        break;
+  
+      default:
+        if (item.directLink) {
+          router.push('/' + item.directLink);
+        }
+        break;
+    }
+  
+    setIsAnimating(false); 
   };
+
+  const handleSimulasi = () => {
+    
+  };
+  
+  
 
   const resetSelection = () => {
     setSelectedMenu(null);
@@ -147,8 +205,8 @@ const CalcyonChatbotMenu: React.FC = () => {
                   <User className="w-5 h-5 text-white" />
                 </div>
                 <div>
-                  <p className="text-gray-800 font-medium text-sm">John Doe</p>
-                  <p className="text-gray-500 text-xs">Student</p>
+                  <p className="text-gray-800 font-medium text-sm">{user?.fullName || 'Guest'}</p>
+                  <p className="text-gray-500 text-xs">{user?.email || ''}</p>
                 </div>
               </div>
               <button className="p-2 hover:bg-gray-200 rounded-full transition-colors">
@@ -169,11 +227,11 @@ const CalcyonChatbotMenu: React.FC = () => {
                 key={item.id}
                 className={`transform transition-all duration-300 ${
                   isAnimating && isSelected ? 'scale-105' : 'scale-100'
-                } ${isSelected ? 'ring-4 ring-blue-300' : ''}`}
+                } ${isSelected ? '' : ''}`}
                 style={{ animationDelay: `${index * 100}ms` }}
               >
                 <div
-                  onClick={() => handleMenuClick(item.id)}
+                  onClick={() => handleMenuClick(item)}
                   className={`${item.color} rounded-2xl p-4 shadow-lg cursor-pointer hover:shadow-xl transition-all duration-300 hover:scale-[1.02] group relative overflow-hidden border border-white/20`}
                 >
                   {/* Background Pattern */}
@@ -238,7 +296,14 @@ const CalcyonChatbotMenu: React.FC = () => {
         {/* Spacing for fixed bottom nav */}
         <div className="h-20"></div>
       </div>
+
+
+      {showGeoGebraModal && (
+          <GeoGebraModal onClose={() => setShowGeoGebraModal(false)} />
+      )}
+
     </div>
+    
   );
 };
 
