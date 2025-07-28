@@ -50,7 +50,7 @@ const CalcyonPracticeSelection: React.FC = () => {
       isCompleted: false,
       icon: TrendingUp,
       color: 'bg-gradient-to-br from-green-400 to-teal-500',
-      link: '/practice/maxmin',
+      link: '/latihan/maxmin',
       questionsCount: 15,
       bestScore: 85
     },

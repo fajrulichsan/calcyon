@@ -60,21 +60,13 @@ const CalcyonChatbotMenu: React.FC = () => {
 
   const menuItems: MenuItem[] = [
     {
-      id: 'chatbot',
-      title: 'Chatbot AI untuk Belajar',
-      subtitle: 'Aplikasi Turunan',
-      icon: MessageCircle,
-      color: 'bg-gradient-to-br from-blue-400 to-cyan-500',
-      description: 'Tanya jawab interaktif dengan AI untuk memahami konsep kalkulus',
-      directLink: 'materi'
-    },
-    {
       id: 'materi',
       title: 'Materi Pembelajaran',
       subtitle: 'Konten Lengkap',
       icon: BookOpen,
       color: 'bg-gradient-to-br from-green-400 to-teal-500',
-      description: 'Akses semua materi kalkulus dari dasar hingga lanjutan'
+      description: 'Akses semua materi kalkulus dari dasar hingga lanjutan',
+      directLink: 'materi'
     },
     {
       id: 'soal',
@@ -111,19 +103,6 @@ const CalcyonChatbotMenu: React.FC = () => {
       directLink: 'chat'
     }
   ];
-
-  // const handleMenuClick = (item: any) => {
-  //   setIsAnimating(true);
-  //   setSelectedMenu(item.menuId);
-  
-  //   setTimeout(() => {
-  //     setIsAnimating(false);
-  
-  //     if (item.directLink) {
-  //       router.push('/' + item.directLink);
-  //     }
-  //   }, 1000);
-  // };
 
   const handleMenuClick = (item: any) => {
     setIsAnimating(true);
@@ -190,7 +169,7 @@ const CalcyonChatbotMenu: React.FC = () => {
                 </div>
                 <div className="flex-1">
                   <p className="text-white font-semibold">Calcyon AI</p>
-                  <p className="text-blue-100 text-xs">Siap membantu belajar kalkulus!</p>
+                  <p className="text-blue-100 text-xs">Siap membantu belajar aplikasi kalkulus!</p>
                 </div>
                 <Sparkles className="w-5 h-5 text-yellow-300 animate-pulse" />
               </div>

@@ -79,8 +79,14 @@ const CalcyonLearningChatbot: React.FC = () => {
   }, [currentStep]);
 
   const handleNext = (): void => {
-    window.location.href = "/latihan";
+    if (currentStep < learningContent.length - 1) {
+      setCurrentStep(currentStep + 1);
+      setShowNextButton(false);
+    }else{
+      window.location.href = '/latihan';
+    }
   };
+  
 
   const formatMessage = (message: string): string => {
     return message

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useRef, useEffect, useCallback } from 'react';
-import { Send, Bot, User } from 'lucide-react';
+import { Send, Bot, User, Home } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
@@ -351,6 +351,12 @@ export default function ChatPage() {
       <div className="border-t border-gray-200 bg-white">
         <div className="max-w-4xl mx-auto px-4 py-3">
           <form onSubmit={handleSubmit} className="flex items-end space-x-2">
+          <button
+              onClick={() => { window.location.href = '/menu' }}
+              className="flex items-center justify-center w-12 h-12 bg-gray-100 rounded-2xl self-start hover:bg-gray-200 transition-colors border border-gray-200"
+            >
+              <Home className="w-6 h-6 text-gray-600" />
+            </button>
             <div className="flex-1 relative">
               <textarea
                 ref={textareaRef}
