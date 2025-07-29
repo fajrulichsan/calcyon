@@ -9,6 +9,7 @@ import rehypeKatex from 'rehype-katex';
 import 'katex/dist/katex.min.css';
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
 import { vscDarkPlus } from 'react-syntax-highlighter/dist/cjs/styles/prism';
+import { useUser } from '../../context/UserContext';
 
 interface ImageFile {
   file: File;
@@ -30,6 +31,7 @@ interface ChatComponentProps {
 }
 
 export default function ChatPage({ correctionData, onClose }: ChatComponentProps) {
+  const { user, setUser } = useUser();
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [images, setImages] = useState<ImageFile[]>([]);
@@ -47,6 +49,9 @@ export default function ChatPage({ correctionData, onClose }: ChatComponentProps
   const scrollTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const lastScrollTopRef = useRef(0);
   const isStreamingRef = useRef(false);
+  const [submitStatus, setSubmitStatus] = useState<'idle' | 'loading' | 'success'>('idle');
+
+
 
   // Fungsi untuk scroll ke bawah
   const scrollToBottom = useCallback(() => {
@@ -322,12 +327,69 @@ export default function ChatPage({ correctionData, onClose }: ChatComponentProps
     }
   };
 
-  const handleFinalSubmit = () => {
-    // Handle final submission logic here
-    console.log('Final submission triggered');
-    // You can add your submission logic here
-    alert('Final submission completed!');
+  const extractScoreFromMarkdown = (content: string): number | null => {
+    const match = content.match(/\*\*Skor:\*\*\s*(\d+)\s*\/\s*\d+/i);
+    if (match && match[1]) {
+      return parseInt(match[1], 10);
+    }
+    return null;
   };
+  
+  
+
+  const handleFinalSubmit = async () => {
+    setSubmitStatus('loading');
+    try {
+      const userMsg = messages[messages.length - 2]; 
+      const assistantMsg = messages[messages.length - 1];
+  
+      const uploadedUrls = await Promise.all(
+        userMsg?.images?.map(async (img) => {
+          const base64 = await fileToBase64(img.file);
+  
+          const response = await fetch('/api/upload-image', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              base64,
+              contentType: img.file.type,
+            }),
+          });
+  
+          if (!response.ok) throw new Error('Upload failed');
+  
+          const data = await response.json();
+          return data.url;
+        }) || []
+      );
+  
+      const finalAnswer = {
+        image: uploadedUrls,
+        message: userMsg?.content || '',
+      };
+
+      const score = extractScoreFromMarkdown(assistantMsg?.content || '');
+  
+  
+      await fetch('/api/exercise-submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          userId: user?.id, 
+          materiName: correctionData?.materi || 'Materi Umum',
+          no: correctionData?.no || 1,
+          userAnswer: finalAnswer,
+          point: score || 0, 
+        }),
+      });
+  
+      setSubmitStatus('success');
+    } catch (error) {
+      console.error('Error final submit:', error);
+      setSubmitStatus('idle');
+    }
+  };
+  
 
   const renderMessageContent = (content: string, isStreaming = false) => (
     <div className="message-content">
@@ -488,21 +550,43 @@ export default function ChatPage({ correctionData, onClose }: ChatComponentProps
           {showSubmitFinal ? (
             // Show final submit button after AI has responded
             <div className="text-center">
-              <div className="mb-3 p-3 bg-green-50 rounded-lg border border-green-200">
-                <div className="flex items-center justify-center text-green-700 mb-2">
-                  <CheckCircle className="w-5 h-5 mr-2" />
-                  <span className="font-medium">AI telah memberikan respons</span>
-                </div>
-                <p className="text-sm text-green-600">
-                  Silakan klik tombol di bawah untuk menyelesaikan sesi
-                </p>
-              </div>
-              <button
-                onClick={onClose}
+              {/* <button
+                onClick={handleFinalSubmit}
                 className="bg-green-500 text-white px-8 py-3 rounded-lg hover:bg-green-600 transition-colors font-medium"
               >
                 Submit
-              </button>
+              </button> */}
+
+<button
+  onClick={handleFinalSubmit}
+  disabled={submitStatus !== 'idle'}
+  className={`px-8 py-3 rounded-lg font-medium transition-colors ${
+    submitStatus === 'success'
+      ? 'bg-green-600 text-white cursor-default'
+      : submitStatus === 'loading'
+      ? 'bg-green-500 text-white opacity-60 cursor-not-allowed'
+      : 'bg-green-500 text-white hover:bg-green-600'
+  }`}
+>
+  {submitStatus === 'loading' ? (
+    <div className="flex items-center justify-center space-x-2">
+      <svg className="animate-spin h-5 w-5 text-white" viewBox="0 0 24 24">
+        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
+        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
+      </svg>
+      <span>Mengirim...</span>
+    </div>
+  ) : submitStatus === 'success' ? (
+    <div className="flex items-center justify-center space-x-2">
+      <CheckCircle className="w-5 h-5 text-white" />
+      <span>Berhasil</span>
+    </div>
+  ) : (
+    'Submit'
+  )}
+</button>
+
+
             </div>
           ) : (
             // Show normal input if AI hasn't responded yet

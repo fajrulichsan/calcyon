@@ -47,7 +47,7 @@ const CalcyonLogin = () => {
         setSuccess('Login berhasil! Mengalihkan...');
         
         // Simpan data user di localStorage
-        localStorage.setItem('calcyon_user', JSON.stringify({
+        localStorage.setItem('user', JSON.stringify({
           id: data.id,
           fullName: data.full_name,
           email: data.email,

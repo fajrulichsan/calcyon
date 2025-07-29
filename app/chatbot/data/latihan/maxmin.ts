@@ -54,6 +54,8 @@ const latihanMaxMin: LearningContent[] = [
         delay: 1500,
         hasAnswerButton: true,
         correctionData: {
+          no: 1,
+          materi: "Maksimum dan Minimum",
           soal: "Carilah nilai maksimum dan minimum dari $f(x) = x^2 - 4x + 4$ pada interval $[0, 5]$ dengan step 1.",
           tahap: "Apa saja komponen penting dari fungsi yang harus dianalisis? Informasi apa yang kamu perlukan dari turunan fungsi?",
           kunciJawabanFile: "https://is3.cloudhost.id/calcyon/soal-1.png"
@@ -66,6 +68,8 @@ const latihanMaxMin: LearningContent[] = [
         delay: 1500,
         hasAnswerButton: true,
         correctionData: {
+          no: 2,
+          materi: "Maksimum dan Minimum",
           soal: "Carilah nilai maksimum dan minimum dari $f(x) = x^2 - 4x + 4$ pada interval $[0, 5]$ dengan step 1.",
           tahap: "Apa pola umum dalam menemukan nilai maksimum dan minimum? Di titik manakah nilai ekstrem biasanya terjadi?",
           kunciJawabanFile: "https://is3.cloudhost.id/calcyon/soal-2.png"
@@ -78,6 +82,8 @@ const latihanMaxMin: LearningContent[] = [
         delay: 1800,
         hasAnswerButton: true,
         correctionData: {
+          no: 3,
+          materi: "Maksimum dan Minimum",
           soal: "Carilah nilai maksimum dan minimum dari $f(x) = x^2 - 4x + 4$ pada interval $[0, 5]$ dengan step 1.",
           tahap: "Turunkan fungsi f(x) menjadi f'(x). Selesaikan f'(x)=0 untuk menemukan titik kritis. Hitung nilai fungsi di titik ujung dan titik kritis.",
           kunciJawabanFile: "https://is3.cloudhost.id/calcyon/soal-3.png"
@@ -90,6 +96,8 @@ const latihanMaxMin: LearningContent[] = [
         delay: 2000,
         hasAnswerButton: true,
         correctionData: {
+          no: 4,
+          materi: "Maksimum dan Minimum",
           soal: "Carilah nilai maksimum dan minimum dari $f(x) = x^2 - 4x + 4$ pada interval $[0, 5]$ dengan step 1.",
           tahap: "Susun langkah sistematis untuk menentukan nilai maksimum dan minimum pada interval tertutup. Gunakan hasil evaluasi dari titik kritis dan titik ujung.",
           kunciJawabanFile: "https://is3.cloudhost.id/calcyon/soal-4.png"

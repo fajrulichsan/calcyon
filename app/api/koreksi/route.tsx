@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import OpenAI from 'openai';
+import { uploadToS3 } from '@/lib/s3Uploader';
 
 
 const openai = new OpenAI({

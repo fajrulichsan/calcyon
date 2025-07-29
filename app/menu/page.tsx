@@ -46,7 +46,7 @@ const CalcyonChatbotMenu: React.FC = () => {
   const [user, setUser] = useState<UserData | null>(null);
 
   useEffect(() => {
-    const storedUser = localStorage.getItem('calcyon_user');
+    const storedUser = localStorage.getItem('user');
     if (storedUser) {
       try {
         const parsed = JSON.parse(storedUser);
