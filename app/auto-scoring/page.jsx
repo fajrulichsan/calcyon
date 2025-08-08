@@ -1,19 +1,16 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { Send, User, BookOpen, CheckCircle, AlertCircle, Loader } from 'lucide-react';
+import { Send, BookOpen, Loader } from 'lucide-react';
 
-const CorrectionResponsePage = () => {
+
+
+const CorrectionResponsePage = ({ answerUrl, soalIndex }) => {
   const [response, setResponse] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState('');
-  const [studentInfo, setStudentInfo] = useState({
-    nama: 'Ahmad Rizki',
-    nim: '123456789',
-    kelas: 'MTK-A'
-  });
-  const [additionalInstructions, setAdditionalInstructions] = useState('');
-  const [streamStatus, setStreamStatus] = useState('idle'); // idle, connecting, streaming, completed, error
+  const [streamStatus, setStreamStatus] = useState('idle');
+  const [isCorrectionFinished, setIsCorrectionFinished] = useState(false);
+
   
   const responseRef = useRef(null);
 
@@ -52,7 +49,6 @@ const CorrectionResponsePage = () => {
   // Fungsi untuk memanggil API koreksi
   const handleStartCorrection = async () => {
     setIsLoading(true);
-    setError('');
     setResponse('');
     setStreamStatus('connecting');
 
@@ -63,8 +59,8 @@ const CorrectionResponsePage = () => {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          mahasiswaInfo: studentInfo,
-          additionalInstructions: additionalInstructions || undefined
+          answerUrl: answerUrl || '',
+          soalIndex: soalIndex || 0
         })
       });
 
@@ -103,55 +99,38 @@ const CorrectionResponsePage = () => {
       }
 
       setStreamStatus('completed');
+      setIsCorrectionFinished(true);
       setIsLoading(false);
     } catch (error) {
       console.error('Error:', error);
-      setError(`Error: ${error.message}`);
       setStreamStatus('error');
       setIsLoading(false);
     }
   };
 
   // Fungsi untuk test preview data
-  const handleTestPreview = async () => {
-    try {
-      const response = await fetch('/api/correction?action=preview');
-      const data = await response.json();
-      setResponse(`## 📊 Preview Data Koreksi
-
-**Message:** ${data.message}
-
-**Summary:**
-- Total Soal: ${data.summary.totalSoal} gambar
-- Total Matriks Penilaian: ${data.summary.totalMatriksPenilaian} gambar  
-- Total Jawaban Mahasiswa: ${data.summary.totalJawabanMahasiswa} gambar
-
-**Data URLs:**
-${JSON.stringify(data.data, null, 2)}`);
-    } catch (error) {
-      setError(`Preview Error: ${error.message}`);
+  const handleSubmitCorrection = () => {
+    // Ambil konten dari response (string HTML)
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(response, 'text/html');
+  
+    const rows = [...doc.querySelectorAll('table')][0]?.rows || [];
+    const scores = [];
+  
+    for (let i = 1; i < rows.length; i++) {
+      const cols = rows[i].children;
+      scores.push({
+        subSoal: cols[0]?.textContent?.trim(),
+        wot: parseInt(cols[1]?.textContent),
+        wou: parseInt(cols[2]?.textContent),
+        keterangan: cols[3]?.textContent?.trim()
+      });
     }
+  
+    console.log('📊 Skor yang akan disubmit:', scores);
+  
   };
-
-  const getStatusColor = () => {
-    switch (streamStatus) {
-      case 'connecting': return 'text-yellow-600';
-      case 'streaming': return 'text-blue-600';
-      case 'completed': return 'text-green-600';
-      case 'error': return 'text-red-600';
-      default: return 'text-gray-600';
-    }
-  };
-
-  const getStatusText = () => {
-    switch (streamStatus) {
-      case 'connecting': return 'Menghubungkan ke AI...';
-      case 'streaming': return 'Menganalisis jawaban...';
-      case 'completed': return 'Analisis selesai';
-      case 'error': return 'Terjadi kesalahan';
-      default: return 'Siap untuk koreksi';
-    }
-  };
+  
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-4">
@@ -167,7 +146,7 @@ ${JSON.stringify(data.data, null, 2)}`);
                   Hasil Analisis & Penilaian
                 </h2>
 
-                  <button
+                  {/* <button
                     onClick={handleStartCorrection}
                     disabled={isLoading}
                     className="w-44 bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2"
@@ -178,7 +157,27 @@ ${JSON.stringify(data.data, null, 2)}`);
                       <Send className="w-4 h-4" />
                     )}
                     <span>{isLoading ? 'Menganalisis...' : 'Mulai Koreksi'}</span>
-                  </button>
+                  </button> */}
+
+                  <button
+                      onClick={isCorrectionFinished ? handleSubmitCorrection : handleStartCorrection}
+                      disabled={isLoading}
+                      className="w-44 bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2"
+                    >
+                      {isLoading ? (
+                        <Loader className="w-4 h-4 animate-spin" />
+                      ) : (
+                        <Send className="w-4 h-4" />
+                      )}
+                      <span>
+                        {isLoading
+                          ? 'Menganalisis...'
+                          : isCorrectionFinished
+                          ? 'Submit Penilaian'
+                          : 'Mulai Koreksi'}
+                      </span>
+                    </button>
+
               </div>
 
               <div 

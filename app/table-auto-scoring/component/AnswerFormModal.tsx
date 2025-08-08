@@ -74,17 +74,17 @@ const AnswerFormModal: React.FC<AnswerFormModalProps> = ({
         <Form.Item
         name="images"
         label="Upload Gambar Jawaban (Multiple)"
-        extra="Upload hingga 10 gambar jawaban siswa (max 5MB per file, format: JPG, PNG)"
+        extra="Upload hingga 4 gambar jawaban siswa (max 5MB per file, format: JPG, PNG)"
         >
         <Upload 
         {...uploadProps}
         accept="image/*"
         >
-            {fileList.length >= 10 ? null : (
+            {fileList.length >= 4 ? null : (
             <div>
                 <UploadOutlined style={{ fontSize: 16, color: uploading ? '#1890ff' : '#666' }} />
                 <div style={{ marginTop: 8, color: uploading ? '#1890ff' : '#666' }}>
-                {uploading ? 'Uploading...' : `Upload Gambar (${fileList.length}/10)`}
+                {uploading ? 'Uploading...' : `Upload Gambar (${fileList.length}/4)`}
                 </div>
             </div>
             )}

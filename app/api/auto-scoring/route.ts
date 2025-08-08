@@ -1,4 +1,3 @@
-import { log } from 'console';
 import { NextRequest, NextResponse } from 'next/server';
 import OpenAI from 'openai';
 
@@ -8,62 +7,46 @@ const openai = new OpenAI({
 });
 
 // Data koreksi yang akan dianalisis
-const koreksiData = {
-  soal: [
-    "https://is3.cloudhost.id/calcyon/auto-scoring/soal-koreksi-1.webp", 
-    // "https://is3.cloudhost.id/calcyon/auto-scoring/soal-koreksi-2.webp",
-    // "https://is3.cloudhost.id/calcyon/auto-scoring/soal-koreksi-3.webp",
-    // "https://is3.cloudhost.id/calcyon/auto-scoring/soal-koreksi-4.webp"
-  ],
-  matriksPenilaian: [
-    "https://is3.cloudhost.id/calcyon/ penilaian-1.png",
-    "https://is3.cloudhost.id/calcyon/ penilaian-2.png"
-  ],
-  jawabanMahasiswa: [
-    "https://is3.cloudhost.id/calcyon/auto-scoring/jawaban-1.webp",
-    // "https://is3.cloudhost.id/calcyon/auto-scoring/jawaban-2.webp",
-    // "https://is3.cloudhost.id/calcyon/auto-scoring/jawaban-3.webp",
-    // "https://is3.cloudhost.id/calcyon/auto-scoring/jawaban-4.webp"
-  ]
-};
+// const soal = [
+//     "https://is3.cloudhost.id/calcyon/auto-scoring/soal-koreksi-1.webp", 
+//     "https://is3.cloudhost.id/calcyon/auto-scoring/soal-koreksi-2.webp",
+//     "https://is3.cloudhost.id/calcyon/auto-scoring/soal-koreksi-3.webp",
+//     "https://is3.cloudhost.id/calcyon/auto-scoring/soal-koreksi-4.webp"
+//   ];
 
-interface CorrectionRequest {
-  mahasiswaInfo?: {
-    nama?: string;
-    nim?: string;
-    kelas?: string;
-  };
-  imageJawaban?: string;
+  const soal = [
+    "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/soal%20koreksi%201.webp", 
+    "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/soal%20koreksi%202.webp",
+    "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/soal%20koreksi%203.webp",
+    "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/soal-koreksi-4.webp"
+  ];
+
+  const jawabanMahasiswa = [
+    "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/jawaban-1.webp",
+    "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/jawaban-2.webp",
+    "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/jawaban-3.webp",
+    "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/jawaban-4.webp"
+  ];
+
+interface RequestBody {
+  answerUrl: string; 
+  soalIndex: number; 
 }
 
 export async function POST(request: NextRequest) {
   try {
-    const data: CorrectionRequest = {
-      mahasiswaInfo: {
-        nama: 'Siswa01',
-        nim: '123456789',
-        kelas: 'Matematika Kelas 10'
-      },
-    }
 
-    console.log('Received request:', data);
-    // const { mahasiswaInfo }: CorrectionRequest = await request.json();
-    // // console.log('Received JSON:', await request.json());
+    const body = await request.json(); // ✅ menangkap semua isi body
+    console.log('📥 Request body:', body); // opsional, untuk debug
+    
+    const { answerUrl, soalIndex }: RequestBody = body;
 
-
-    // console.log(mahasiswaInfo);
 
     // Siapkan system message yang komprehensif
     const systemMessage = `Anda adalah asisten AI matematika profesional untuk koreksi jawaban mahasiswa.
 
 **TUGAS UTAMA:**
 Analisis lengkap jawaban mahasiswa berdasarkan soal dan matriks penilaian yang diberikan.
-
-**DATA MAHASISWA:**
-${data.mahasiswaInfo ? `
-- Nama: ${data.mahasiswaInfo.nama || 'Tidak disebutkan'}
-- Kelas: ${data.mahasiswaInfo.kelas || 'Tidak disebutkan'}
-` : '- Data mahasiswa tidak tersedia'}
 
 **INSTRUKSI PENILAIAN:**
 
@@ -121,24 +104,23 @@ Mari mulai analisis!`;
     ];
 
     // Tambahkan gambar soal
-    if (koreksiData.soal.length > 0) {
+    if (soalIndex != null && soalIndex != undefined) {
       const soalContent: any[] = [
         { type: "text", text: "SOAL YANG HARUS DIKERJAKAN:" }
       ];
 
-      koreksiData.soal.forEach((soalUrl, index) => {
+      var urlsoal = soal[soalIndex-1];
         soalContent.push({
           type: 'image_url',
           image_url: {
-            url: soalUrl, // Encode URL untuk menghindari spasi
+            url: urlsoal, 
             detail: 'low'
           }
         });
         soalContent.push({
           type: "text", 
-          text: `*Gambar Soal ${index + 1}*`
+          text: `*Gambar Soal ${soalIndex}*`
         });
-      });
 
       openaiMessages.push({
         role: 'user',
@@ -147,27 +129,25 @@ Mari mulai analisis!`;
     }
 
     // Tambahkan jawaban mahasiswa
-    if (koreksiData.jawabanMahasiswa.length > 0) {
+    if (answerUrl != null && answerUrl != undefined) {
       const jawabanContent: any[] = [
         { 
           type: "text", 
-          text: `JAWABAN MAHASISWA${data.mahasiswaInfo?.nama}:` 
+          text: `JAWABAN MAHASISWA:` 
         }
       ];
 
-      koreksiData.jawabanMahasiswa.forEach((jawabanUrl, index) => {
         jawabanContent.push({
           type: 'image_url',
           image_url: {
-            url: jawabanUrl,
+            url: answerUrl,
             detail: 'low'
           }
         });
         jawabanContent.push({
           type: "text",
-          text: `*Halaman Jawaban ${index + 1}*`
+          text: `*Halaman Jawaban ${soalIndex}*`
         });
-      });
 
       openaiMessages.push({
         role: 'user',
@@ -175,41 +155,40 @@ Mari mulai analisis!`;
       });
     }
 
-openaiMessages.push({
-    role: 'user',
-    content: `EVALUASI BERDASARKAN MATRIKS PENILAIAN BERPIKIR STATISTIS:
+    openaiMessages.push({
+        role: 'user',
+        content: `EVALUASI BERDASARKAN MATRIKS PENILAIAN BERPIKIR STATISTIS:
 
-**WAJIB GUNAKAN 4 LEVEL MATRIKS INI:**
+    **WAJIB GUNAKAN 4 LEVEL MATRIKS INI:**
 
-**Level 4 - Analytical (90-100):** Semua aspek dijawab lengkap, jelas, dan benar
-**Level 3 - Quantitative (50-90):** Hampir seluruh aspek benar, penjelasan kurang lengkap  
-**Level 2 - Transitional (20-50):** Hanya sebagian aspek yang dijawab benar
-**Level 1 - Idiosyncratic (0-20):** Tidak menjawab atau jawaban salah total
+    **Level 4 - Analytical (90-100):** Semua aspek dijawab lengkap, jelas, dan benar
+    **Level 3 - Quantitative (50-90):** Hampir seluruh aspek benar, penjelasan kurang lengkap  
+    **Level 2 - Transitional (20-50):** Hanya sebagian aspek yang dijawab benar
+    **Level 1 - Idiosyncratic (0-20):** Tidak menjawab atau jawaban salah total
 
-**LANGKAH EVALUASI WAJIB:**
-1. **BACA matriks penilaian** dari gambar dengan teliti
-2. **EVALUASI setiap sub-soal** berdasarkan 4 level di atas
-3. **TENTUKAN level** yang sesuai untuk WoT dan WoU  
-4. **BERIKAN skor** sesuai range level (bukan asal-asalan tinggi)
-5. **JUSTIFIKASI** kenapa masuk level tersebut
+    **LANGKAH EVALUASI WAJIB:**
+    1. **BACA matriks penilaian** dari gambar dengan teliti
+    2. **EVALUASI setiap sub-soal** berdasarkan 4 level di atas
+    3. **TENTUKAN level** yang sesuai untuk WoT dan WoU  
+    4. **BERIKAN skor** sesuai range level (bukan asal-asalan tinggi)
+    5. **JUSTIFIKASI** kenapa masuk level tersebut
 
-**CONTOH EVALUASI KETAT:**
-- Jika jawaban kosong/salah → Level 1 (0-20)
-- Jika jawaban sebagian → Level 2 (20-50)  
-- Jika jawaban sebagian besar benar → Level 3 (50-90)
-- Jika jawaban lengkap dan benar → Level 4 (90-100)
+    **CONTOH EVALUASI KETAT:**
+    - Jika jawaban kosong/salah → Level 1 (0-20)
+    - Jika jawaban sebagian → Level 2 (20-50)  
+    - Jika jawaban sebagian besar benar → Level 3 (50-90)
+    - Jika jawaban lengkap dan benar → Level 4 (90-100)
 
-**FOKUS:** Gunakan matriks 4 level ini untuk penilaian yang OBJEKTIF dan AKURAT!`
-  });
+    **FOKUS:** Gunakan matriks 4 level ini untuk penilaian yang OBJEKTIF dan AKURAT!`
+      });
   
-
     // Kirim ke OpenAI dengan streaming
     const stream = await openai.chat.completions.create({
-      model: 'gpt-4o-mini', // Model terbaru untuk analisis gambar
+      model: 'gpt-4o-mini', 
       messages: openaiMessages,
       stream: true,
-      max_tokens: 10000, // Ditingkatkan untuk analisis lengkap
-      temperature: 0.1, // Rendah untuk konsistensi penilaian
+      max_tokens: 10000, 
+      temperature: 0.1, 
     });
 
     // Setup streaming response
@@ -229,7 +208,6 @@ openaiMessages.push({
           }
           
           // Log hasil akhir untuk debugging
-          console.log('Correction completed for:', data.mahasiswaInfo?.nama || 'Unknown student');
           console.log('Response length:', fullResponse.length);
           
           controller.enqueue(encoder.encode('data: [DONE]\n\n'));
@@ -277,66 +255,66 @@ openaiMessages.push({
   }
 }
 
-// GET endpoint untuk melihat data yang akan dikoreksi
-export async function GET(request: NextRequest) {
-  try {
-    const { searchParams } = new URL(request.url);
-    const action = searchParams.get('action');
+// // GET endpoint untuk melihat data yang akan dikoreksi
+// export async function GET(request: NextRequest) {
+//   try {
+//     const { searchParams } = new URL(request.url);
+//     const action = searchParams.get('action');
 
-    switch (action) {
-      case 'preview':
-        // Return preview data koreksi
-        return NextResponse.json({
-          message: 'Data koreksi yang akan dianalisis',
-          data: koreksiData,
-          summary: {
-            totalSoal: koreksiData.soal.length,
-            totalMatriksPenilaian: koreksiData.matriksPenilaian.length,
-            totalJawabanMahasiswa: koreksiData.jawabanMahasiswa.length
-          }
-        });
+//     switch (action) {
+//       case 'preview':
+//         // Return preview data koreksi
+//         return NextResponse.json({
+//           message: 'Data koreksi yang akan dianalisis',
+//           data: koreksiData,
+//           summary: {
+//             totalSoal: koreksiData.soal.length,
+//             totalMatriksPenilaian: koreksiData.matriksPenilaian.length,
+//             totalJawabanMahasiswa: koreksiData.jawabanMahasiswa.length
+//           }
+//         });
 
-      case 'test-images':
-        // Test apakah semua URL gambar dapat diakses
-        const testResults = {
-          soal: [],
-          matriksPenilaian: [],
-          jawabanMahasiswa: []
-        };
+//       case 'test-images':
+//         // Test apakah semua URL gambar dapat diakses
+//         const testResults = {
+//           soal: [],
+//           matriksPenilaian: [],
+//           jawabanMahasiswa: []
+//         };
 
-        // Note: Dalam implementasi nyata, Anda bisa menambahkan
-        // fetch test untuk memverifikasi URL gambar
+//         // Note: Dalam implementasi nyata, Anda bisa menambahkan
+//         // fetch test untuk memverifikasi URL gambar
         
-        return NextResponse.json({
-          message: 'Test hasil URL gambar',
-          results: testResults,
-          note: 'Implementasikan fetch test jika diperlukan'
-        });
+//         return NextResponse.json({
+//           message: 'Test hasil URL gambar',
+//           results: testResults,
+//           note: 'Implementasikan fetch test jika diperlukan'
+//         });
 
-      default:
-        return NextResponse.json({
-          message: 'API Koreksi Jawaban Matematika',
-          endpoints: {
-            'POST /': 'Koreksi jawaban mahasiswa',
-            'GET /?action=preview': 'Preview data koreksi',
-            'GET /?action=test-images': 'Test URL gambar'
-          },
-          dataKoreksi: {
-            soal: `${koreksiData.soal.length} gambar`,
-            matriksPenilaian: `${koreksiData.matriksPenilaian.length} gambar`,
-            jawabanMahasiswa: `${koreksiData.jawabanMahasiswa.length} gambar`
-          }
-        });
-    }
+//       default:
+//         return NextResponse.json({
+//           message: 'API Koreksi Jawaban Matematika',
+//           endpoints: {
+//             'POST /': 'Koreksi jawaban mahasiswa',
+//             'GET /?action=preview': 'Preview data koreksi',
+//             'GET /?action=test-images': 'Test URL gambar'
+//           },
+//           dataKoreksi: {
+//             soal: `${koreksiData.soal.length} gambar`,
+//             matriksPenilaian: `${koreksiData.matriksPenilaian.length} gambar`,
+//             jawabanMahasiswa: `${koreksiData.jawabanMahasiswa.length} gambar`
+//           }
+//         });
+//     }
 
-  } catch (error) {
-    console.error('GET Error:', error);
-    return NextResponse.json(
-      { error: 'Internal server error' },
-      { status: 500 }
-    );
-  }
-}
+//   } catch (error) {
+//     console.error('GET Error:', error);
+//     return NextResponse.json(
+//       { error: 'Internal server error' },
+//       { status: 500 }
+//     );
+//   }
+// }
 
 // Handle OPTIONS for CORS
 export async function OPTIONS(request: NextRequest) {

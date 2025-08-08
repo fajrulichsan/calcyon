@@ -22,6 +22,6 @@
       "@/*": ["./*"]
     }
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "app/api/convert/route.js"],
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "app/api/convert/route.js", "app/auto-scoring/page.jsx", "app/table-auto-scoring/component/StudentAnswerColumns.jsx"],
   "exclude": ["node_modules"]
 }

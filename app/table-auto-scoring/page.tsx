@@ -15,8 +15,7 @@ import {
 } from 'antd';
 import {
   PlusOutlined,
-  SearchOutlined,
-  CheckCircleOutlined
+  SearchOutlined
 } from '@ant-design/icons';
 
 import { UploadFile, UploadProps, RcFile } from 'antd/es/upload';
@@ -26,7 +25,6 @@ import StatisticsCards from './component/StatisticsCards';
 import AnswerFormModal from './component/AnswerFormModal';
 import { getStudentAnswerColumns } from './component/StudentAnswerColumns';
 import ImagePreviewModal from './component/ImagePreviewModal';
-import { Loader } from 'lucide-react';
 
 const { Title, Text } = Typography;
 
@@ -40,6 +38,7 @@ interface StudentAnswer {
   score: number;
   submittedAt: string;
   subject: string;
+  soal?: string; 
 }
 
 interface FormValues {
@@ -94,12 +93,10 @@ const StudentAnswersTable: React.FC = () => {
   const [uploadedImageUrls, setUploadedImageUrls] = useState<string[]>([]); // Changed to array
   const [uploading, setUploading] = useState<boolean>(false);
   const [fileList, setFileList] = useState<UploadFile[]>([]);
+  const [currentCorrection, setCurrentCorrection] = useState<StudentAnswer | null>(null);
+
 
   const [correctionModalOpen, setCorrectionModalOpen] = useState(false);
-  const [correctionResponse, setCorrectionResponse] = useState('');
-  const [correctionLoading, setCorrectionLoading] = useState(false);
-  const [correctionError, setCorrectionError] = useState('');
-  const [currentCorrection, setCurrentCorrection] = useState<StudentAnswer | null>(null);
 
   useEffect(() => {
     loadAnswers();
@@ -229,7 +226,7 @@ const customUpload = async (file: RcFile): Promise<string> => {
       const score: Record<string, number> = {};
       Object.keys(values).forEach(key => {
         if (key.startsWith('score')) {
-          score[key.replace('score', '')] = Number(values[key]);
+          score[key.replace('score', '')] = Number((values as any)[key]);
         }
       });
   
@@ -240,8 +237,7 @@ const customUpload = async (file: RcFile): Promise<string> => {
         imageUrls,
         score,
         submittedAt: new Date().toISOString(),
-        // kelas: values.kelas,        // kalau ada di form, tambahkan
-        // subject: values.subject,    // kalau ada di form, tambahkan
+
       };
   
       if (editingRecord) {
@@ -286,55 +282,8 @@ const customUpload = async (file: RcFile): Promise<string> => {
   };
 
   const handleCorrection = async (record: StudentAnswer) => {
-    setCurrentCorrection(record);
-    setCorrectionResponse('');
-    setCorrectionError('');
     setCorrectionModalOpen(true);
-    setCorrectionLoading(true);
-  
-    try {
-      // Kirim ke API /api/auto-scoring
-      const res = await fetch('/api/auto-scoring', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        // body: JSON.stringify({
-        //   mahasiswaInfo: {
-        //     nama: 'Ahmad Rizki',
-        //     nim: '123456789',
-        //     kelas: 'MTK-A'
-        //   },
-        //   // imageJawaban: record.imageUrls,
-        // })
-      });
-  
-      // if (!res.ok) throw new Error('No response body from API');
-      // Stream response
-      const reader = res.body ? res.body.getReader() : null;
-      const decoder = new TextDecoder();
-      let fullText = '';
-  
-      while (reader) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        const chunk = decoder.decode(value);
-        const lines = chunk.split('\n');
-        for (const line of lines) {
-          if (line.startsWith('data: ') && line !== 'data: [DONE]') {
-            try {
-              const data = JSON.parse(line.slice(6));
-              const content = data.choices?.[0]?.delta?.content || '';
-              if (content) {
-                fullText += content;
-                setCorrectionResponse(fullText); // update state for live streaming effect
-              }
-            } catch (e) { }
-          }
-        }
-      }
-    } catch (err: any) {
-      setCorrectionError(err.message);
-    }
-    setCorrectionLoading(false);
+    setCurrentCorrection(record);
   };
   
 
@@ -343,7 +292,7 @@ const uploadProps: UploadProps = {
     name: 'file',
     listType: 'picture-card',
     multiple: true,
-    maxCount: 10, // Allow max 10 images
+    maxCount: 4, // Allow max 10 images
     fileList: fileList,
     showUploadList: {
       showPreviewIcon: true,
@@ -362,7 +311,7 @@ const uploadProps: UploadProps = {
         return false;
       }
       if (fileList.length >= 10) {
-        message.error('Maksimal 10 gambar yang dapat diupload!');
+        message.error('Maksimal 4 gambar yang dapat diupload!');
         return false;
       }
       // Upload ke S3
@@ -545,10 +494,12 @@ const uploadProps: UploadProps = {
         footer={null}
         width="90%"
         style={{ top: 24, maxWidth: '1200px' }}
-        bodyStyle={{ padding: 0, height: '90vh', overflow: 'hidden' }}
+        bodyStyle={{ padding: 0, height: '100vh', overflow: 'hidden' }}
         destroyOnClose
       >
-        <CorrectionResponsePage />
+        <CorrectionResponsePage
+          answerUrl={currentCorrection?.imageUrls[0]} soalIndex={currentCorrection?.soal}
+        />
       </Modal>
 
     </div>

@@ -1,7 +1,9 @@
 import React from 'react';
-import { Tag, Tooltip, Button, Space, Avatar, Popconfirm, Image, Typography } from 'antd';
+import { Tooltip, Button, Space, Avatar, Popconfirm, Image, Typography } from 'antd';
 import { UserOutlined, CheckCircleOutlined, EyeOutlined, EditOutlined, DeleteOutlined } from '@ant-design/icons';
-import { ColumnsType } from 'antd/es/table';
+import type { ColumnsType } from 'antd/es/table';
+
+
 
 const { Text } = Typography;
 
@@ -14,26 +16,8 @@ interface StudentAnswer {
   score: number;
   submittedAt: string;
   subject: string;
+  soal: string;
 }
-
-interface ScoreTag {
-  color: 'success' | 'warning' | 'processing' | 'error';
-  text: string;
-}
-
-// --- Function: getScoreColor & getScoreTag, boleh dipindah juga ke sini ---
-const getScoreColor = (score: number) => {
-  if (score >= 90) return '#52c41a';
-  if (score >= 80) return '#faad14';
-  if (score >= 70) return '#fa8c16';
-  return '#f5222d';
-};
-const getScoreTag = (score: number): ScoreTag => {
-  if (score >= 90) return { color: 'success', text: 'Excellent' };
-  if (score >= 80) return { color: 'warning', text: 'Good' };
-  if (score >= 70) return { color: 'processing', text: 'Fair' };
-  return { color: 'error', text: 'Need Improvement' };
-};
 
 type Props = {
   setPreviewImages: (images: string[]) => void;
@@ -80,78 +64,85 @@ export function getStudentAnswerColumns({
           </div>
         </div>
       ),
-    },
-    {
-      title: 'Jawaban',
-      dataIndex: 'jawaban',
-      key: 'jawaban',
-      width: 250,
-      render: (text: string) => (
-        <Tooltip title={text}>
-          <Text ellipsis style={{ maxWidth: 230, display: 'block' }}>
-            {text}
-          </Text>
-        </Tooltip>
-      ),
-    },
-    {
-      title: 'Gambar',
-      key: 'images',
-      width: 150,
-      render: (_: any, record: StudentAnswer) => (
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
-          {record.imageUrls.slice(0, 3).map((url, index) => (
-            <Image
-              key={index}
-              width={45}
-              height={45}
-              src={url}
-              style={{
-                objectFit: 'cover',
-                borderRadius: 6,
-                border: '2px solid #f0f0f0',
-              }}
-              preview={false}
-              onClick={() => {
-                setPreviewImages(record.imageUrls);
-                setPreviewIndex(index);
-                setPreviewVisible(true);
-              }}
-            />
-          ))}
-          {record.imageUrls.length > 3 && (
-            <div
-              style={{
-                width: 45,
-                height: 45,
-                borderRadius: 6,
-                border: '2px solid #f0f0f0',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                backgroundColor: '#f5f5f5',
-                fontSize: 12,
-                fontWeight: 'bold',
-                color: '#666',
-                cursor: 'pointer',
-              }}
-              onClick={() => {
-                setPreviewImages(record.imageUrls);
-                setPreviewIndex(3);
-                setPreviewVisible(true);
-              }}
-            >
-              +{record.imageUrls.length - 3}
-            </div>
-          )}
-        </div>
-      ),
-    },
+    },   
+    ...['Soal 1', 'Soal 2', 'Soal 3', 'Soal 4'].map((label, idx) => ({
+      title: label,
+      key: `soal${idx + 1}`,
+      width: 100,
+      render: (_: any, record: StudentAnswer) => {
+        const url = record.imageUrls?.[idx];
+    
+        return (
+          <div style={{ textAlign: 'center' }}>
+            {url ? (
+              <>
+                <Image
+                  src={url}
+                  width={45}
+                  height={45}
+                  style={{
+                    objectFit: 'cover',
+                    borderRadius: 6,
+                    border: '2px solid #f0f0f0',
+                    cursor: 'pointer'
+                  }}
+                  preview={false}
+                  onClick={() => {
+                    setPreviewImages(record.imageUrls);
+                    setPreviewIndex(idx);
+                    setPreviewVisible(true);
+                  }}
+                />
+                <div style={{ marginTop: 4 }}>
+                  <Tooltip title={`Koreksi Soal ${idx + 1}`}>
+                    <Button
+                      shape="circle"
+                      icon={<CheckCircleOutlined />}
+                      size="small"
+                      onClick={() =>
+                        handleCorrection(
+                          {
+                            ...record,
+                            imageUrls: [url],
+                            soal: `${idx + 1}`,
+                          },
+                        )
+                      }
+                      style={{
+                        color: '#52c41a',
+                        borderColor: '#52c41a'
+                      }}
+                    />
+                  </Tooltip>
+                </div>
+              </>
+            ) : (
+              <div
+                style={{
+                  width: 45,
+                  height: 45,
+                  backgroundColor: '#fafafa',
+                  borderRadius: 6,
+                  border: '1px dashed #ccc',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontSize: 12,
+                  color: '#999'
+                }}
+              >
+                N/A
+              </div>
+            )}
+          </div>
+        );
+      }
+    })),    
     {
       title: 'Score',
       dataIndex: 'score',
       width: 100,
-      render: (score) => typeof score === 'object' ? JSON.stringify(score) : score
+      render: (score : any) => typeof score === 'object' ? JSON.stringify(score) : score
     },    
     {
       title: 'Waktu Submit',
@@ -202,14 +193,6 @@ export function getStudentAnswerColumns({
             >
               <Button type="text" icon={<DeleteOutlined />} style={{ color: '#ff4d4f' }} />
             </Popconfirm>
-          </Tooltip>
-          <Tooltip title="Koreksi AI">
-            <Button
-              type="text"
-              icon={<CheckCircleOutlined />}
-              style={{ color: '#52c41a' }}
-              onClick={() => handleCorrection(record)}
-            />
           </Tooltip>
         </Space>
       ),
