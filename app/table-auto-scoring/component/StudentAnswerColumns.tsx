@@ -93,28 +93,6 @@ export function getStudentAnswerColumns({
                     setPreviewVisible(true);
                   }}
                 />
-                <div style={{ marginTop: 4 }}>
-                  <Tooltip title={`Koreksi Soal ${idx + 1}`}>
-                    <Button
-                      shape="circle"
-                      icon={<CheckCircleOutlined />}
-                      size="small"
-                      onClick={() =>
-                        handleCorrection(
-                          {
-                            ...record,
-                            imageUrls: [url],
-                            soal: `${idx + 1}`,
-                          },
-                        )
-                      }
-                      style={{
-                        color: '#52c41a',
-                        borderColor: '#52c41a'
-                      }}
-                    />
-                  </Tooltip>
-                </div>
               </>
             ) : (
               <div
@@ -193,6 +171,20 @@ export function getStudentAnswerColumns({
             >
               <Button type="text" icon={<DeleteOutlined />} style={{ color: '#ff4d4f' }} />
             </Popconfirm>
+          </Tooltip>
+          <Tooltip title="Koreksi AI">
+            <Button
+              type="text"
+              icon={<CheckCircleOutlined />} // pakai ikon AI/koreksi
+              onClick={() =>
+                record.imageUrls.forEach(() => {
+                  handleCorrection({
+                    ...record,
+                  });
+                })
+              }
+              style={{ color: '#52c41a' }}
+            />
           </Tooltip>
         </Space>
       ),

@@ -5,7 +5,7 @@ import { Send, BookOpen, Loader } from 'lucide-react';
 
 
 
-const CorrectionResponsePage = ({ answerUrl, soalIndex }) => {
+const CorrectionResponsePage = (record) => {
   const [response, setResponse] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [streamStatus, setStreamStatus] = useState('idle');
@@ -52,6 +52,8 @@ const CorrectionResponsePage = ({ answerUrl, soalIndex }) => {
     setResponse('');
     setStreamStatus('connecting');
 
+    console.log(record)
+
     try {
       const response = await fetch('/api/auto-scoring', {
         method: 'POST',
@@ -59,13 +61,12 @@ const CorrectionResponsePage = ({ answerUrl, soalIndex }) => {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          answerUrl: answerUrl || '',
-          soalIndex: soalIndex || 0
+          record: record,
         })
       });
 
       if (!response.ok) {
-        throw new Error(`HTTP error! status: ${Json.stringify(response)}`);
+        throw new Error(`HTTP error! status: ${JSON.stringify(response)}`);
       }
 
       setStreamStatus('streaming');

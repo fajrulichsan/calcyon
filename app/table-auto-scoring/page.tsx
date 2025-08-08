@@ -25,6 +25,7 @@ import StatisticsCards from './component/StatisticsCards';
 import AnswerFormModal from './component/AnswerFormModal';
 import { getStudentAnswerColumns } from './component/StudentAnswerColumns';
 import ImagePreviewModal from './component/ImagePreviewModal';
+import { uploadToSupabase } from '../../lib/uploadToSupabase'; 
 
 const { Title, Text } = Typography;
 
@@ -138,25 +139,10 @@ const customUpload = async (file: RcFile): Promise<string> => {
     try {
       setUploading(true);
   
-      // Convert file to base64 (tanpa prefix)
-      const base64 = await fileToBase64(file);
-  
-      // Upload ke API Next.js (bukan langsung ke S3)
-      const response = await fetch('/api/upload-image', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          base64,
-          contentType: file.type,
-        }),
-      });
-  
-      if (!response.ok) throw new Error('Upload failed');
-  
-      const data = await response.json();
-      const imageUrl = data.url;
-  
+      const imageUrl = await uploadToSupabase(file, "calcyon", 'koreksi'); 
+
       setUploadedImageUrls(prev => [...prev, imageUrl]);
+  
       message.success(`Gambar ${file.name} berhasil diupload ke S3!`);
       return imageUrl;
     } catch (error) {
@@ -354,32 +340,6 @@ const uploadProps: UploadProps = {
     handleCorrection
   });
 
-  const renderMarkdown = (text : any) => {
-    if (!text) return '';
-    
-    // Simple markdown to HTML conversion
-    let html = text
-      // Headers
-      .replace(/^### (.*$)/gim, '<h3 class="text-lg font-semibold text-blue-600 mt-4 mb-2">$1</h3>')
-      .replace(/^## (.*$)/gim, '<h2 class="text-xl font-bold text-blue-800 mt-6 mb-3">$1</h2>')
-      .replace(/^# (.*$)/gim, '<h1 class="text-2xl font-bold text-blue-900 mt-8 mb-4">$1</h1>')
-      // Bold
-      .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-gray-800">$1</strong>')
-      // Lists
-      .replace(/^- (.*$)/gim, '<li class="ml-4 mb-1">• $1</li>')
-      // Line breaks
-      .replace(/\n/g, '<br>');
-
-    // Basic LaTeX rendering (simplified)
-    html = html
-      .replace(/\$\$(.*?)\$\$/g, '<div class="math-block bg-blue-50 p-3 my-2 rounded border-l-4 border-blue-400 font-mono text-blue-800">$1</div>')
-      .replace(/\$(.*?)\$/g, '<span class="math-inline bg-blue-100 px-1 rounded font-mono text-blue-700">$1</span>');
-
-    return html;
-  };
-
-  
-
   return (
     <div style={{ padding: 24, background: '#f5f5f5', minHeight: '100vh' }}>
       <div style={{ marginBottom: 24 }}>
@@ -498,7 +458,7 @@ const uploadProps: UploadProps = {
         destroyOnClose
       >
         <CorrectionResponsePage
-          answerUrl={currentCorrection?.imageUrls[0]} soalIndex={currentCorrection?.soal}
+          record={currentCorrection}
         />
       </Modal>
 

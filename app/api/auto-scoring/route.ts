@@ -6,14 +6,6 @@ const openai = new OpenAI({
   apiKey: apiKey // Gunakan environment variable untuk keamanan
 });
 
-// Data koreksi yang akan dianalisis
-// const soal = [
-//     "https://is3.cloudhost.id/calcyon/auto-scoring/soal-koreksi-1.webp", 
-//     "https://is3.cloudhost.id/calcyon/auto-scoring/soal-koreksi-2.webp",
-//     "https://is3.cloudhost.id/calcyon/auto-scoring/soal-koreksi-3.webp",
-//     "https://is3.cloudhost.id/calcyon/auto-scoring/soal-koreksi-4.webp"
-//   ];
-
   const soal = [
     "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/soal%20koreksi%201.webp", 
     "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/soal%20koreksi%202.webp",
@@ -21,25 +13,15 @@ const openai = new OpenAI({
     "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/soal-koreksi-4.webp"
   ];
 
-  const jawabanMahasiswa = [
-    "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/jawaban-1.webp",
-    "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/jawaban-2.webp",
-    "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/jawaban-3.webp",
-    "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/jawaban-4.webp"
-  ];
+type RequestBody = { answerUrls: string[] };
 
-interface RequestBody {
-  answerUrl: string; 
-  soalIndex: number; 
-}
 
 export async function POST(request: NextRequest) {
   try {
 
     const body = await request.json(); // ✅ menangkap semua isi body
-    console.log('📥 Request body:', body); // opsional, untuk debug
-    
-    const { answerUrl, soalIndex }: RequestBody = body;
+    let answerUrls: string[] = body.record?.record?.imageUrls || []; // ✅ menangkap URL jawaban mahasiswa
+      
 
 
     // Siapkan system message yang komprehensif
@@ -104,23 +86,24 @@ Mari mulai analisis!`;
     ];
 
     // Tambahkan gambar soal
-    if (soalIndex != null && soalIndex != undefined) {
+    if (soal != null && soal != undefined) {
       const soalContent: any[] = [
-        { type: "text", text: "SOAL YANG HARUS DIKERJAKAN:" }
+        { type: "text", text: "SOAL YANG HARUS DIKERJAKAN: Dan digambar ini suda ada kunci jawabannya" }
       ];
 
-      var urlsoal = soal[soalIndex-1];
+      soal.forEach((url, i) => {
         soalContent.push({
           type: 'image_url',
           image_url: {
-            url: urlsoal, 
+            url: url, 
             detail: 'low'
           }
         });
         soalContent.push({
           type: "text", 
-          text: `*Gambar Soal ${soalIndex}*`
+          text: `*Gambar Soal ${i + 1}*`
         });
+      })
 
       openaiMessages.push({
         role: 'user',
@@ -129,32 +112,35 @@ Mari mulai analisis!`;
     }
 
     // Tambahkan jawaban mahasiswa
-    if (answerUrl != null && answerUrl != undefined) {
+    if (answerUrls != null && answerUrls != undefined) {
       const jawabanContent: any[] = [
         { 
           type: "text", 
-          text: `JAWABAN MAHASISWA:` 
+          text: `JAWABAN MAHASISWA: compare dengan kunci jawaban yang ada di gambar soal di atas.` 
         }
       ];
 
+      answerUrls.forEach((url, i) => {
+        console.log(`📥 Jawaban URL ${i + 1}:`, url); // opsional, untuk debug
         jawabanContent.push({
           type: 'image_url',
           image_url: {
-            url: answerUrl,
+            url: url,
             detail: 'low'
           }
         });
         jawabanContent.push({
           type: "text",
-          text: `*Halaman Jawaban ${soalIndex}*`
+          text: `*Halaman Jawaban ${i + 1}*`
         });
+      })
 
       openaiMessages.push({
         role: 'user',
         content: jawabanContent
       });
     }
-
+    
     openaiMessages.push({
         role: 'user',
         content: `EVALUASI BERDASARKAN MATRIKS PENILAIAN BERPIKIR STATISTIS:
@@ -184,7 +170,7 @@ Mari mulai analisis!`;
   
     // Kirim ke OpenAI dengan streaming
     const stream = await openai.chat.completions.create({
-      model: 'gpt-4o-mini', 
+      model: 'gpt-4o', 
       messages: openaiMessages,
       stream: true,
       max_tokens: 10000, 
