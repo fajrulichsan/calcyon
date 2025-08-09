@@ -73,7 +73,7 @@ export function getStudentAnswerColumns({
         const url = record.imageUrls?.[idx];
     
         return (
-          <div style={{ textAlign: 'center' }}>
+          <div className='flex justify-center'>
             {url ? (
               <>
                 <Image
@@ -120,7 +120,7 @@ export function getStudentAnswerColumns({
       title: 'Score',
       dataIndex: 'score',
       width: 100,
-      render: (score : any) => typeof score === 'object' ? JSON.stringify(score) : score
+      render: (score : any) => typeof score === 'object' ? JSON.stringify(score.averageScore) : score.averageScore
     },    
     {
       title: 'Waktu Submit',

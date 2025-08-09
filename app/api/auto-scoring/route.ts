@@ -67,7 +67,7 @@ Analisis lengkap jawaban mahasiswa berdasarkan soal dan matriks penilaian yang d
 
 ## 📋 RINGKASAN HASIL
 - Kode Siswa: Siswa01
-- Total Score: (total score)/(total max score)
+- Total Score: (total score wot + wou)/(total max score wot + wou)
 - Average Score: 76.5
 - Level: Quantitative
 - Analisis Capaian: Siswa telah mencapai penguasaan sebagian besar konsep, namun masih perlu pendalaman pada bagian analisis data (4c).
@@ -96,7 +96,7 @@ Mari mulai analisis!`;
           type: 'image_url',
           image_url: {
             url: url, 
-            detail: 'low'
+            detail: 'high'
           }
         });
         soalContent.push({
@@ -116,7 +116,7 @@ Mari mulai analisis!`;
       const jawabanContent: any[] = [
         { 
           type: "text", 
-          text: `JAWABAN MAHASISWA: compare dengan kunci jawaban yang ada di gambar soal di atas.` 
+          text: `JAWABAN MAHASISWA: ` 
         }
       ];
 
@@ -126,7 +126,7 @@ Mari mulai analisis!`;
           type: 'image_url',
           image_url: {
             url: url,
-            detail: 'low'
+            detail: 'high'
           }
         });
         jawabanContent.push({
@@ -170,7 +170,7 @@ Mari mulai analisis!`;
   
     // Kirim ke OpenAI dengan streaming
     const stream = await openai.chat.completions.create({
-      model: 'gpt-4o', 
+      model: 'gpt-4o-mini', 
       messages: openaiMessages,
       stream: true,
       max_tokens: 10000, 

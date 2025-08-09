@@ -2,10 +2,13 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { Send, BookOpen, Loader } from 'lucide-react';
+import { studentAnswerService } from '../../lib/crudAutoScoring';
+import { message } from 'antd';
 
 
 
-const CorrectionResponsePage = (record) => {
+
+const CorrectionResponsePage = ({record, onClose}) => {
   const [response, setResponse] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [streamStatus, setStreamStatus] = useState('idle');
@@ -109,28 +112,100 @@ const CorrectionResponsePage = (record) => {
     }
   };
 
-  // Fungsi untuk test preview data
-  const handleSubmitCorrection = () => {
-    // Ambil konten dari response (string HTML)
-    const parser = new DOMParser();
-    const doc = parser.parseFromString(response, 'text/html');
-  
-    const rows = [...doc.querySelectorAll('table')][0]?.rows || [];
-    const scores = [];
-  
-    for (let i = 1; i < rows.length; i++) {
-      const cols = rows[i].children;
-      scores.push({
-        subSoal: cols[0]?.textContent?.trim(),
-        wot: parseInt(cols[1]?.textContent),
-        wou: parseInt(cols[2]?.textContent),
-        keterangan: cols[3]?.textContent?.trim()
-      });
+  const buildScorePayloadFromResponse = () => {
+    if (!response || typeof response !== 'string') {
+      console.warn('Tidak ada response untuk diparse.');
+      return;
     }
   
-    console.log('📊 Skor yang akan disubmit:', scores);
+    const rowRegex = /^\|\s*([^\|\n]+?)\s*\|\s*([+-]?(?:\d+(?:\.\d+)?))\s*\|\s*([+-]?(?:\d+(?:\.\d+)?))\s*\|/gm;
+    const items = [];
+    let m;
+    while ((m = rowRegex.exec(response)) !== null) {
+      const subSoal = m[1].trim();
+      const wot = parseFloat(String(m[2]).replace(',', '.'));
+      const wou = parseFloat(String(m[3]).replace(',', '.'));
+      if (Number.isFinite(wot) && Number.isFinite(wou)) {
+        items.push({ subSoal, wot, wou });
+      }
+    }
   
+    const totalWoT = items.reduce((s, r) => s + r.wot, 0);
+    const totalWoU = items.reduce((s, r) => s + r.wou, 0);
+  
+    const lineGrab = (label) => {
+      const rx = new RegExp(
+        String.raw`^[\s•\-]*${label}\s*:\s*(.+)$`,
+        'gmi'
+      );
+      const match = rx.exec(response);
+      return match ? match[1].trim() : null;
+    };
+  
+    // Total Score: "123/900" -> ambil numerator & max
+    const totalScoreRaw = lineGrab('Total\\s*Score');
+    let totalScore = null, maxScore = null;
+    if (totalScoreRaw) {
+      const mTS = totalScoreRaw.match(/([+-]?\d+(?:\.\d+)?)\s*\/\s*(\d+)/);
+      if (mTS) {
+        totalScore = parseFloat(mTS[1]);
+        maxScore = parseInt(mTS[2], 10);
+      }
+    }
+  
+    // Average Score
+    const averageScoreRaw = lineGrab('Average\\s*Score');
+    const averageScore = averageScoreRaw ? parseFloat(averageScoreRaw.replace(',', '.')) : null;
+  
+    // Level
+    const level = lineGrab('Level');
+  
+    // Analisis
+    const analisisCapaian = lineGrab('Analisis\\s*Capaian');
+    const analisisWoT = lineGrab('Analisis\\s*WoT');
+    const analisisWoU = lineGrab('Analisis\\s*WoU');
+  
+    // ========= 3) Build payload skor komplit =========
+    return {
+      items,        // [{ subSoal, wot, wou }, ...]
+      totalScore: Number.isFinite(totalScore) ? totalScore : null,
+      maxScore: Number.isFinite(maxScore) ? maxScore : null,
+      averageScore: Number.isFinite(averageScore) ? averageScore : null,
+      level: level || null,
+      analisisCapaian: analisisCapaian || null,
+      analisisWoT: analisisWoT || null,
+      analisisWoU: analisisWoU || null,
+    };
+  }
+
+  
+  const handleSubmitCorrection = async () => {
+    if (!response) return;
+  
+    const scorePayload =  buildScorePayloadFromResponse(response);
+    console.log(scorePayload)
+  
+    const updatedData = {
+      score: scorePayload,                      
+      submittedAt: new Date().toISOString(),
+    };
+
+    console.log(record)
+  
+    try {
+      const { data, error } = await studentAnswerService.updateAnswer(record.id, updatedData);
+      if (error) {
+        console.error('Gagal submit:', error);
+        // tampilkan toast/notif jika perlu
+        return;
+      }
+      onClose?.(); 
+    } catch (e) {
+      console.error('Exception submit:', e);
+    }
   };
+  
+
   
 
   return (
@@ -146,19 +221,6 @@ const CorrectionResponsePage = (record) => {
                 <h2 className="text-lg font-semibold text-gray-800">
                   Hasil Analisis & Penilaian
                 </h2>
-
-                  {/* <button
-                    onClick={handleStartCorrection}
-                    disabled={isLoading}
-                    className="w-44 bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center space-x-2"
-                  >
-                    {isLoading ? (
-                      <Loader className="w-4 h-4 animate-spin" />
-                    ) : (
-                      <Send className="w-4 h-4" />
-                    )}
-                    <span>{isLoading ? 'Menganalisis...' : 'Mulai Koreksi'}</span>
-                  </button> */}
 
                   <button
                       onClick={isCorrectionFinished ? handleSubmitCorrection : handleStartCorrection}

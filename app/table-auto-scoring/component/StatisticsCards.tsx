@@ -17,7 +17,7 @@ export default function StatisticsCards({ stats }: StatisticsProps) {
         <Card>
           <Statistic
             title="Total Siswa"
-            value={stats.totalStudents}
+            value={0}
             prefix={<UserOutlined style={{ color: '#1890ff' }} />}
             valueStyle={{ color: '#1890ff' }}
           />
@@ -27,7 +27,7 @@ export default function StatisticsCards({ stats }: StatisticsProps) {
         <Card>
           <Statistic
             title="Rata-rata Nilai"
-            value={stats.averageScore}
+            value={0}
             suffix="/100"
             prefix={<TrophyOutlined style={{ color: '#52c41a' }} />}
             valueStyle={{ color: '#52c41a' }}
@@ -38,7 +38,7 @@ export default function StatisticsCards({ stats }: StatisticsProps) {
         <Card>
           <Statistic
             title="Nilai Tertinggi"
-            value={stats.highestScore}
+            value={0}
             suffix="/100"
             prefix={<TrophyOutlined style={{ color: '#faad14' }} />}
             valueStyle={{ color: '#faad14' }}
