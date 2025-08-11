@@ -100,7 +100,7 @@ const CalcyonLearningChatbot: React.FC = () => {
       {/* Header */}
       <CalcyonHeader
         title="Calcyon AI"
-        subtitle="Pembelajaran Kalkulus: Maksimum dan Minimum"
+        subtitle="Pembelajaran Kalkulus: Ekstrim Local dan Ekstrim Interval "
       />
 
       {/* Chat Messages */}

@@ -458,7 +458,9 @@ const learningContent: LearningContent[] = [
         correctionData: {
             soal: "Tentukan titik ekstrim lokal dari $f(x) = \\frac{1}{4}x^4 - x^2 + 4$",
             tahap: "Uraikan terlebih dahulu permasalahan di atas! Apa saja komponen yang diketahui? Silahkan pilih (checklist box)",
-            kunciJawabanFile: "https://is3.cloudhost.id/calcyon/jawaban-ektrim-1.1.png"
+            kunciJawabanFile: "https://is3.cloudhost.id/calcyon/jawaban-ektrim-1.1.png",
+            materi : "Ekstrim Local dan Ekstrim Interval | Latihan 1",
+            no : 1
         }
     },
     {
@@ -471,7 +473,9 @@ const learningContent: LearningContent[] = [
         correctionData: {
             soal: "Tentukan titik ekstrim lokal dari $f(x) = \\frac{1}{4}x^4 - x^2 + 4$",
             tahap: "Tentukan pola umum dalam mencari ekstrim lokal! Sampaikan informasi penting dan tidak penting dari soal tersebut!",
-            kunciJawabanFile: "https://is3.cloudhost.id/calcyon/jawaban-ektrim-1.2.png"
+            kunciJawabanFile: "https://is3.cloudhost.id/calcyon/jawaban-ektrim-1.2.png",
+            materi : "Ekstrim Local dan Ekstrim Interval | Latihan 1",
+            no : 2
         }
     },
     {
@@ -484,7 +488,9 @@ const learningContent: LearningContent[] = [
         correctionData: {
             soal: "Tentukan titik ekstrim lokal dari $f(x) = \\frac{1}{4}x^4 - x^2 + 4$",
             tahap: "Tentukan langkah-langkah untuk menyelesaikan soal dan tentukan titik ekstrim lokal! Buatlah langkah algoritma untuk menyelesaikan soal dan tentukan titik ekstrim lokal!",
-            kunciJawabanFile: "https://is3.cloudhost.id/calcyon/jawaban-ektrim-1.3.png"
+            kunciJawabanFile: "https://is3.cloudhost.id/calcyon/jawaban-ektrim-1.3.png",
+            materi : "Ekstrim Local dan Ekstrim Interval | Latihan 1",
+            no : 3
         }
     },
     {
@@ -497,7 +503,9 @@ const learningContent: LearningContent[] = [
         correctionData: {
             soal: "Tentukan titik ekstrim lokal dari $f(x) = \\frac{1}{4}x^4 - x^2 + 4$",
             tahap: "Buatlah langkah algoritma untuk menyelesaikan soal dan tentukan titik ekstrim lokal!",
-            kunciJawabanFile: "https://is3.cloudhost.id/calcyon/jawaban-ektrim-1.4.png"
+            kunciJawabanFile: "https://is3.cloudhost.id/calcyon/jawaban-ektrim-1.4.png",
+            materi : "Ekstrim Local dan Ekstrim Interval | Latihan 1",
+            no : 4
         }
     },
     {
@@ -537,7 +545,9 @@ const learningContent: LearningContent[] = [
       correctionData: {
           soal: "Tentukan ekstrim lokal dari $f(x) = x^3 - 3x + 1$",
           tahap: "Apa saja langkah-langkah yang perlu dilakukan untuk menentukan titik ekstrim lokal dari fungsi ini?",
-          kunciJawabanFile: "https://is3.cloudhost.id/calcyon/jawaban-ektrim-2.1.png"
+          kunciJawabanFile: "https://is3.cloudhost.id/calcyon/jawaban-ektrim-2.1.png",
+          materi : "Ekstrim Local dan Ekstrim Interval | Latihan 2",
+          no : 1
       }
   },
   {
@@ -550,7 +560,9 @@ const learningContent: LearningContent[] = [
       correctionData: {
           soal: "Tentukan ekstrim lokal dari $f(x) = x^3 - 3x + 1$",
           tahap: "Analisis pola dari fungsi berikut! Polinomial ini memiliki derajat 3. Berapa banyak titik ekstrim lokal maksimum yang mungkin dimiliki?",
-          kunciJawabanFile: "https://is3.cloudhost.id/calcyon/jawaban-ektrim-2.2.png"
+          kunciJawabanFile: "https://is3.cloudhost.id/calcyon/jawaban-ektrim-2.2.png",
+          materi : "Ekstrim Local dan Ekstrim Interval | Latihan 2",
+          no : 2
       }
   },
   {
@@ -563,7 +575,9 @@ const learningContent: LearningContent[] = [
       correctionData: {
           soal: "Tentukan ekstrim lokal dari $f(x) = x^3 - 3x + 1$",
           tahap: "Abaikan hal yang tidak perlu untuk fokus pada proses pencarian titik ekstrim. Manakah informasi berikut ini yang penting untuk menemukan ekstrim lokal?",
-          kunciJawabanFile: "https://is3.cloudhost.id/calcyon/jawaban-ektrim-2.3.png"
+          kunciJawabanFile: "https://is3.cloudhost.id/calcyon/jawaban-ektrim-2.3.png",
+          materi : "Ekstrim Local dan Ekstrim Interval | Latihan 2",
+          no : 3
       }
   },
   {
@@ -576,7 +590,9 @@ const learningContent: LearningContent[] = [
       correctionData: {
           soal: "Tentukan ekstrim lokal dari $f(x) = x^3 - 3x + 1$",
           tahap: "Susun langkah-langkah algoritma untuk menyelesaikan soal dan tentukan hasil akhirnya!",
-          kunciJawabanFile: "https://is3.cloudhost.id/calcyon/jawaban-ektrim-2.4.png"
+          kunciJawabanFile: "https://is3.cloudhost.id/calcyon/jawaban-ektrim-2.4.png",
+          materi : "Ekstrim Local dan Ekstrim Interval | Latihan 2",
+          no : 4
       }
   }
 ];

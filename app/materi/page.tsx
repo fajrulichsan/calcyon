@@ -69,7 +69,8 @@ const CalcyonMaterialSelection: React.FC = () => {
       progress: 0,
       isCompleted: false,
       icon: Activity,
-      color: 'bg-gradient-to-br from-purple-400 to-indigo-500'
+      color: 'bg-gradient-to-br from-purple-400 to-indigo-500',
+      link : '/chatbot/extrim'
     },
     {
       id: 'grafik-kalkulus',
