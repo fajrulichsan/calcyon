@@ -168,6 +168,14 @@ const StudentAnswersTable: React.FC = () => {
         </Badge.Ribbon>
       </Card>
 
+      <div className="w-full flex justify-center">
+
+        <p className="text-xs text-gray-500 mt-2">
+          © {new Date().getFullYear()} Lussy Midani Rizki. All rights reserved.
+        </p>
+      </div>
+
+
       <AnswerFormModal
         visible={modalVisible}
         loading={loading}

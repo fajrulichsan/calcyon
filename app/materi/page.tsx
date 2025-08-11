@@ -57,7 +57,8 @@ const CalcyonMaterialSelection: React.FC = () => {
       progress: 0,
       isCompleted: false,
       icon: TrendingDown,
-      color: 'bg-gradient-to-br from-blue-400 to-cyan-500'
+      color: 'bg-gradient-to-br from-blue-400 to-cyan-500',
+      link : '/chatbot/monoton'
     },
     {
       id: 'ekstrim-lokal',
@@ -89,9 +90,7 @@ const CalcyonMaterialSelection: React.FC = () => {
     
     setTimeout(() => {
       setIsAnimating(false);
-      if (materialId === 'chatbot') {
-          window.location.href = `${link}`;
-      }
+      window.location.href = `${link}`;
     }, 300);
   };
 
@@ -147,11 +146,9 @@ const CalcyonMaterialSelection: React.FC = () => {
                   <Calculator className="w-6 h-6 text-white" />
                 </div>
                 <div className="flex-1">
-                  <p className="text-white font-semibold">Progress Belajar</p>
-                  <p className="text-green-100 text-xs">1 dari 4 materi selesai</p>
+                  <p className="text-white font-semibold">Materi Belajar</p>
                 </div>
                 <div className="text-right">
-                  <p className="text-white font-bold text-lg">25%</p>
                 </div>
               </div>
             </div>
@@ -195,25 +192,8 @@ const CalcyonMaterialSelection: React.FC = () => {
                         <span className={`px-2 py-1 rounded-full text-xs font-medium border ${getDifficultyColor(item.difficulty)}`}>
                           {item.difficulty}
                         </span>
-                        <div className="flex items-center text-gray-500">
-                          <Clock className="w-4 h-4 mr-1" />
-                          <span className="text-xs">{item.duration}</span>
-                        </div>
                       </div>
-                      
-                      {/* Progress Bar */}
-                      {/* <div className="mb-3">
-                        <div className="flex items-center justify-between mb-1">
-                          <span className="text-xs text-gray-500">Progress</span>
-                          <span className="text-xs font-medium text-gray-700">{item.progress}%</span>
-                        </div>
-                        <div className="w-full bg-gray-200 rounded-full h-2">
-                          <div 
-                            className="bg-gradient-to-r from-green-400 to-teal-500 h-2 rounded-full transition-all duration-300"
-                            style={{ width: `${item.progress}%` }}
-                          ></div>
-                        </div>
-                      </div> */}
+                    
                       
                       {/* Action Button */}
                       <button

@@ -1,5 +1,5 @@
 
-export const SUBSOALS = ['1a','1b','2a','2b','3a','3b','4a','4b'] as const;
+export const SUBSOALS = ['1a','1b','2a','2b','3a','3b','4a','4b', '4c'] as const;
 
 export function extractSubScoresWotWou(record: any) {
   const items = record?.score?.items ?? [];

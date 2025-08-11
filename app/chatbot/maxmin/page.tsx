@@ -12,8 +12,7 @@ import BottomActionBar from "../component/BottomActionBar";
 import learningContent from '../data/learningContent';
 
 import {
-  CheckCircle,
-  Lightbulb
+  CheckCircle
 } from "lucide-react";
 import CorrectionAnswer from '../component/CorrectionAnswer';
 
@@ -32,6 +31,7 @@ interface LearningContent {
     soal: string;
     tahap: string;
     kunciJawabanFile: string;
+    materi:string;
   }
 }
 
@@ -82,6 +82,8 @@ const CalcyonLearningChatbot: React.FC = () => {
     if (currentStep < learningContent.length - 1) {
       setCurrentStep(currentStep + 1);
       setShowNextButton(false);
+    }else{
+      window.location.href = '/materi'
     }
   };
 

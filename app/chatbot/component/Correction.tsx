@@ -369,7 +369,7 @@ export default function ChatPage({ correctionData, onClose }: ChatComponentProps
       };
 
       const score = extractScoreFromMarkdown(assistantMsg?.content || '');
-  
+      
   
       await fetch('/api/exercise-submit', {
         method: 'POST',
@@ -384,6 +384,7 @@ export default function ChatPage({ correctionData, onClose }: ChatComponentProps
       });
   
       setSubmitStatus('success');
+      onClose?.();
     } catch (error) {
       console.error('Error final submit:', error);
       setSubmitStatus('idle');
@@ -548,48 +549,37 @@ export default function ChatPage({ correctionData, onClose }: ChatComponentProps
       <div className="border-t border-gray-200 bg-white">
         <div className="max-w-4xl mx-auto px-4 py-3">
           {showSubmitFinal ? (
-            // Show final submit button after AI has responded
             <div className="text-center">
-              {/* <button
+              <button
                 onClick={handleFinalSubmit}
-                className="bg-green-500 text-white px-8 py-3 rounded-lg hover:bg-green-600 transition-colors font-medium"
+                disabled={submitStatus !== 'idle'}
+                className={`px-8 py-3 rounded-lg font-medium transition-colors ${
+                  submitStatus === 'success'
+                    ? 'bg-green-600 text-white cursor-default'
+                    : submitStatus === 'loading'
+                    ? 'bg-green-500 text-white opacity-60 cursor-not-allowed'
+                    : 'bg-green-500 text-white hover:bg-green-600'
+                }`}
               >
-                Submit
-              </button> */}
-
-<button
-  onClick={handleFinalSubmit}
-  disabled={submitStatus !== 'idle'}
-  className={`px-8 py-3 rounded-lg font-medium transition-colors ${
-    submitStatus === 'success'
-      ? 'bg-green-600 text-white cursor-default'
-      : submitStatus === 'loading'
-      ? 'bg-green-500 text-white opacity-60 cursor-not-allowed'
-      : 'bg-green-500 text-white hover:bg-green-600'
-  }`}
->
-  {submitStatus === 'loading' ? (
-    <div className="flex items-center justify-center space-x-2">
-      <svg className="animate-spin h-5 w-5 text-white" viewBox="0 0 24 24">
-        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
-        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
-      </svg>
-      <span>Mengirim...</span>
-    </div>
-  ) : submitStatus === 'success' ? (
-    <div className="flex items-center justify-center space-x-2">
-      <CheckCircle className="w-5 h-5 text-white" />
-      <span>Berhasil</span>
-    </div>
-  ) : (
-    'Submit'
-  )}
-</button>
-
-
+                {submitStatus === 'loading' ? (
+                  <div className="flex items-center justify-center space-x-2">
+                    <svg className="animate-spin h-5 w-5 text-white" viewBox="0 0 24 24">
+                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
+                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
+                    </svg>
+                    <span>Mengirim...</span>
+                  </div>
+                ) : submitStatus === 'success' ? (
+                  <div className="flex items-center justify-center space-x-2">
+                    <CheckCircle className="w-5 h-5 text-white" />
+                    <span>Berhasil</span>
+                  </div>
+                ) : (
+                  'Submit'
+                )}
+              </button>
             </div>
           ) : (
-            // Show normal input if AI hasn't responded yet
             <>
               {/* Image preview */}
               {images.length > 0 && (

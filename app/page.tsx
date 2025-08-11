@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect} from 'react';
 import { Eye, EyeOff, User, Lock, Bot, BookOpen, Calculator, AlertCircle } from 'lucide-react';
 import { userService } from '../lib/supabase';
 
@@ -13,6 +13,13 @@ const CalcyonLogin = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
+
+  useEffect(() => {
+    const storedUser = localStorage.getItem('user');
+    if (storedUser) {
+      window.location.href = '/menu';
+    }
+  }, []);
 
   const handleInputChange = (e : any) => {
     const { name, value } = e.target;

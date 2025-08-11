@@ -9,6 +9,8 @@ const CorrectionAnswer = ({ onClose, correctionData }: {
       soal: string;
       tahap: string;
       kunciJawabanFile: string;
+      materi: string;
+      no: number
     }
   }) => (
   <div className="fixed inset-0 z-50 bg-gray-400 flex items-center justify-center">
