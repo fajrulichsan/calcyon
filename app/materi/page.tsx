@@ -62,7 +62,7 @@ const CalcyonMaterialSelection: React.FC = () => {
     },
     {
       id: 'ekstrim-lokal',
-      title: 'Ekstrim Lokal & Global',
+      title: 'Ekstrim Lokal & Ekstrim Pada Interval',
       description: 'Konsep ekstrim lokal dan global serta cara menentukannya',
       difficulty: 'Menengah',
       duration: '50 menit',
@@ -74,14 +74,15 @@ const CalcyonMaterialSelection: React.FC = () => {
     },
     {
       id: 'grafik-kalkulus',
-      title: 'Penggambaran Grafik dengan Kalkulus',
-      description: 'Teknik menggambar grafik fungsi menggunakan informasi turunan',
+      title: 'Aplikasi Soal Praktis',
+      description: 'Implementasi teori untuk menjawab permasalahan soal praktis',
       difficulty: 'Lanjutan',
       duration: '75 menit',
       progress: 0,
       isCompleted: false,
       icon: Globe,
-      color: 'bg-gradient-to-br from-orange-400 to-red-500'
+      color: 'bg-gradient-to-br from-orange-400 to-red-500',
+      link : '/chatbot/soal-praktis'
     }
   ];
 

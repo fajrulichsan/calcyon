@@ -81,6 +81,8 @@ const CalcyonLearningChatbot: React.FC = () => {
     if (currentStep < learningContent.length - 1) {
       setCurrentStep(currentStep + 1);
       setShowNextButton(false);
+    }else{
+      window.location.href = '/materi'
     }
   };
 
@@ -97,7 +99,7 @@ const CalcyonLearningChatbot: React.FC = () => {
       {/* Header */}
       <CalcyonHeader
         title="Calcyon AI"
-        subtitle="Pembelajaran Kalkulus: Maksimum dan Minimum"
+        subtitle="Pembelajaran Kalkulus: Soal Praktis"
       />
 
       {/* Chat Messages */}
