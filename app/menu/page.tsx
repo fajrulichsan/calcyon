@@ -83,7 +83,8 @@ const CalcyonChatbotMenu: React.FC = () => {
       subtitle: 'Evaluasi Pemahaman',
       icon: HelpCircle,
       color: 'bg-gradient-to-br from-orange-400 to-red-500',
-      description: 'Uji pemahaman dengan kuis interaktif'
+      description: 'Uji pemahaman dengan kuis interaktif',
+      directLink: 'kuis'
     },
     {
       id: 'simulasi',

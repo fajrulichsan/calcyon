@@ -64,32 +64,35 @@ const CalcyonPracticeSelection: React.FC = () => {
       isCompleted: false,
       icon: TrendingDown,
       color: 'bg-gradient-to-br from-blue-400 to-cyan-500',
+      link: '/latihan/monoton',
       questionsCount: 20,
       bestScore: 72
     },
     {
       id: 'practice-ekstrim',
-      title: 'Latihan Ekstrim Lokal & Global',
-      description: 'Berlatih menentukan titik ekstrim lokal dan global',
+      title: 'Latihan Ekstrim Lokal & Ekstrim Pada Interval',
+      description: 'Berlatih menentukan titik ekstrim lokal dan ekstrim pada interval',
       difficulty: 'Menengah',
       duration: '40 menit',
       progress: 60,
       isCompleted: false,
       icon: Activity,
       color: 'bg-gradient-to-br from-purple-400 to-indigo-500',
+      link: '/latihan/extrim',
       questionsCount: 18,
       bestScore: 90
     },
     {
       id: 'practice-grafik',
-      title: 'Latihan Penggambaran Grafik',
-      description: 'Soal menggambar dan menganalisis grafik fungsi dengan kalkulus',
+      title: 'Aplikasi Soal Praktis',
+      description: 'Implementasi teori untuk menjawab permasalahan soal praktis',
       difficulty: 'Lanjutan',
       duration: '60 menit',
       progress: 20,
       isCompleted: false,
       icon: Globe,
       color: 'bg-gradient-to-br from-orange-400 to-red-500',
+      link: '/latihan/soal-praktis',
       questionsCount: 12,
       bestScore: 65
     }
@@ -101,9 +104,7 @@ const CalcyonPracticeSelection: React.FC = () => {
     
     setTimeout(() => {
       setIsAnimating(false);
-      if (practiceId === 'practice-maxmin') {
-          window.location.href = `${link}`;
-      }
+      window.location.href = `${link}`;
     }, 300);
   };
 
@@ -210,7 +211,7 @@ const CalcyonPracticeSelection: React.FC = () => {
                       </p>
                       
                       {/* Tags */}
-                      <div className="flex items-center gap-2 mb-3">
+                      {/* <div className="flex items-center gap-2 mb-3">
                         <span className={`px-2 py-1 rounded-full text-xs font-medium border ${getDifficultyColor(item.difficulty)}`}>
                           {item.difficulty}
                         </span>
@@ -222,10 +223,10 @@ const CalcyonPracticeSelection: React.FC = () => {
                           <BookOpen className="w-4 h-4 mr-1" />
                           <span className="text-xs">{item.questionsCount} soal</span>
                         </div>
-                      </div>
+                      </div> */}
 
                       {/* Score and Progress */}
-                      <div className="flex items-center justify-between mb-3">
+                      {/* <div className="flex items-center justify-between mb-3">
                         <div className="flex items-center">
                           <Star className="w-4 h-4 text-yellow-500 mr-1" />
                           <span className={`text-sm font-semibold ${getScoreColor(item.bestScore || 0)}`}>
@@ -233,17 +234,17 @@ const CalcyonPracticeSelection: React.FC = () => {
                           </span>
                         </div>
                         <span className="text-xs font-medium text-gray-700">{item.progress}% selesai</span>
-                      </div>
+                      </div> */}
                       
                       {/* Progress Bar */}
-                      <div className="mb-3">
+                      {/* <div className="mb-3">
                         <div className="w-full bg-gray-200 rounded-full h-2">
                           <div 
                             className="bg-gradient-to-r from-green-400 to-teal-500 h-2 rounded-full transition-all duration-300"
                             style={{ width: `${item.progress}%` }}
                           ></div>
                         </div>
-                      </div>
+                      </div> */}
                       
                       {/* Action Button */}
                       <button
@@ -251,7 +252,7 @@ const CalcyonPracticeSelection: React.FC = () => {
                         className="w-full bg-gradient-to-r from-green-500 to-teal-500 text-white py-2.5 rounded-xl font-semibold text-sm shadow-lg hover:shadow-xl transform hover:scale-[1.02] transition-all duration-200 flex items-center justify-center"
                       >
                         <Play className="w-4 h-4 mr-2" />
-                        {item.progress === 0 ? 'Mulai Latihan' : item.progress === 100 ? 'Ulangi Latihan' : 'Lanjutkan Latihan'}
+                        {item.progress === 0 ? 'Mulai Latihan' : item.progress === 100 ? 'Mulai Latihan' : 'Mulai Latihan'}
                       </button>
                     </div>
                   </div>
