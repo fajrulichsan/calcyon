@@ -32,7 +32,7 @@ const learningContent: LearningContent[] = [
     {
         type: "bot",
         message: 
-            "Sekarang saatnya **KUIS**! 📝✨ Mari kita praktikkan konsep model matematika dan laju penularan dengan soal berikut:",
+            "Sekarang saatnya **KUIS**! 📝✨ Mari kita praktikkan konsep model matematika dengan soal berikut:",
         icon: Bot,
         delay: 1500,
     },

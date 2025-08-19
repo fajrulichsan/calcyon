@@ -14,6 +14,10 @@ import {
   Drawer,
   Grid,
   Divider,
+  Select,
+  message,
+  Row,
+  Col,
 } from 'antd';
 import { 
   FileTextOutlined, 
@@ -22,14 +26,18 @@ import {
   TrophyOutlined,
   UserOutlined,
   BookOutlined,
+  DownloadOutlined,
+  FilterOutlined,
 } from '@ant-design/icons';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import type { ColumnsType } from 'antd/es/table';
+import * as XLSX from 'xlsx';
 
 const { Header, Sider, Content } = Layout;
 const { Title, Text } = Typography;
 const { Search } = Input;
+const { Option } = Select;
 const { useBreakpoint } = Grid;
 
 interface UserAnswer {
@@ -65,17 +73,29 @@ const ReportPage = () => {
   const [rawData, setRawData] = useState<RawExerciseData[]>([]);
   const [filtered, setFiltered] = useState<PivotedData[]>([]);
   const [search, setSearch] = useState('');
+  const [selectedMateri, setSelectedMateri] = useState<string>('');
   const [drawerVisible, setDrawerVisible] = useState(false);
+  const [loading, setLoading] = useState(false);
   const screens = useBreakpoint();
 
   const isMobile = !screens.md;
 
   useEffect(() => {
+    setLoading(true);
     fetch('/api/report')
       .then(res => res.json())
-      .then(setRawData)
-      .catch(err => console.error('Failed to fetch report data', err));
+      .then(data => {
+        setRawData(data);
+        setLoading(false);
+      })
+      .catch(err => {
+        console.error('Failed to fetch report data', err);
+        setLoading(false);
+      });
   }, []);
+
+  // Get unique materials for filter dropdown
+  const uniqueMateri = Array.from(new Set(rawData.map(item => item.materi_name))).sort();
 
   useEffect(() => {
     // Group and pivot
@@ -95,16 +115,20 @@ const ReportPage = () => {
       (grouped[key] as any)[`point_${item.no}`] = item.point;
     });
 
-    const pivoted = Object.values(grouped);
+    let pivoted = Object.values(grouped);
 
-    const term = search.toLowerCase();
-    const filteredData = pivoted.filter(item =>
-      item.user_name.toLowerCase().includes(term) ||
-      item.materi_name.toLowerCase().includes(term)
-    );
+    // Apply filters
+    const searchTerm = search.toLowerCase();
+    pivoted = pivoted.filter(item => {
+      const matchesSearch = item.user_name.toLowerCase().includes(searchTerm) ||
+                           item.materi_name.toLowerCase().includes(searchTerm);
+      const matchesMateri = !selectedMateri || item.materi_name === selectedMateri;
+      
+      return matchesSearch && matchesMateri;
+    });
 
-    setFiltered(filteredData);
-  }, [rawData, search]);
+    setFiltered(pivoted);
+  }, [rawData, search, selectedMateri]);
 
   const getTotalPoints = (record: PivotedData) => {
     return (record.point_1 || 0) + (record.point_2 || 0) + (record.point_3 || 0) + (record.point_4 || 0);
@@ -114,6 +138,74 @@ const ReportPage = () => {
     if (point >= 80) return '#52c41a';
     if (point >= 60) return '#faad14';
     return '#ff4d4f';
+  };
+
+  const exportToExcel = () => {
+    try {
+      // Prepare data for Excel export
+      const excelData = filtered.map((record, index) => ({
+        'No': index + 1,
+        'User ID': record.user_id,
+        'Nama User': record.user_name,
+        'Materi': record.materi_name,
+        'Jawaban Soal 1': record.soal_1?.message || 'Tidak dijawab',
+        'Poin Soal 1': record.point_1 || 0,
+        'Jawaban Soal 2': record.soal_2?.message || 'Tidak dijawab',
+        'Poin Soal 2': record.point_2 || 0,
+        'Jawaban Soal 3': record.soal_3?.message || 'Tidak dijawab',
+        'Poin Soal 3': record.point_3 || 0,
+        'Jawaban Soal 4': record.soal_4?.message || 'Tidak dijawab',
+        'Poin Soal 4': record.point_4 || 0,
+        'Total Poin': getTotalPoints(record),
+        'Status': getTotalPoints(record) >= 80 ? 'Excellent' : 
+                 getTotalPoints(record) >= 60 ? 'Good' : 'Needs Improvement'
+      }));
+
+      // Create workbook and worksheet
+      const wb = XLSX.utils.book_new();
+      const ws = XLSX.utils.json_to_sheet(excelData);
+
+      // Set column widths
+      const colWidths = [
+        { wch: 5 },   // No
+        { wch: 10 },  // User ID
+        { wch: 20 },  // Nama User
+        { wch: 25 },  // Materi
+        { wch: 40 },  // Jawaban Soal 1
+        { wch: 12 },  // Poin Soal 1
+        { wch: 40 },  // Jawaban Soal 2
+        { wch: 12 },  // Poin Soal 2
+        { wch: 40 },  // Jawaban Soal 3
+        { wch: 12 },  // Poin Soal 3
+        { wch: 40 },  // Jawaban Soal 4
+        { wch: 12 },  // Poin Soal 4
+        { wch: 12 },  // Total Poin
+        { wch: 18 },  // Status
+      ];
+      ws['!cols'] = colWidths;
+
+      // Add worksheet to workbook
+      XLSX.utils.book_append_sheet(wb, ws, 'Laporan Latihan');
+
+      // Generate filename with timestamp
+      const now = new Date();
+      const timestamp = now.toISOString().slice(0, 19).replace(/[:-]/g, '').replace('T', '_');
+      const filename = `laporan_latihan_${timestamp}.xlsx`;
+
+      // Save file
+      XLSX.writeFile(wb, filename);
+      
+      message.success('File Excel berhasil diunduh!');
+    } catch (error) {
+      console.error('Error exporting to Excel:', error);
+      message.error('Gagal mengekspor ke Excel');
+    }
+  };
+
+  const clearFilters = () => {
+    setSearch('');
+    setSelectedMateri('');
+    message.info('Filter telah dibersihkan');
   };
 
   const renderJawaban = (jawaban?: UserAnswer, point?: number) => {
@@ -347,7 +439,7 @@ const ReportPage = () => {
             borderRadius: 12,
             boxShadow: '0 2px 8px rgba(0,0,0,0.1)'
           }}>
-            <Space direction="vertical" style={{ width: '100%' }}>
+            <Space direction="vertical" style={{ width: '100%' }} size="large">
               <Title level={3} style={{ 
                 margin: 0,
                 fontSize: isMobile ? '20px' : '24px',
@@ -358,16 +450,65 @@ const ReportPage = () => {
               }}>
                 📈 Laporan Hasil Latihan
               </Title>
-              <Search
-                placeholder="🔍 Cari user atau materi..."
-                allowClear
-                onChange={(e) => setSearch(e.target.value)}
-                style={{ maxWidth: 400 }}
-                size={isMobile ? 'middle' : 'large'}
-                prefix={<SearchOutlined />}
-              />
+              
+              {/* Filter and Export Section */}
+              <Row gutter={[16, 16]} align="middle">
+                <Col xs={24} sm={12} md={8}>
+                  <Search
+                    placeholder="🔍 Cari user atau materi..."
+                    allowClear
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    size={isMobile ? 'middle' : 'large'}
+                    prefix={<SearchOutlined />}
+                  />
+                </Col>
+                
+                <Col xs={24} sm={12} md={6}>
+                  <Select
+                    placeholder="Filter by Materi"
+                    allowClear
+                    value={selectedMateri || undefined}
+                    onChange={setSelectedMateri}
+                    style={{ width: '100%' }}
+                    size={isMobile ? 'middle' : 'large'}
+                    suffixIcon={<FilterOutlined />}
+                  >
+                    {uniqueMateri.map(materi => (
+                      <Option key={materi} value={materi}>
+                        {materi}
+                      </Option>
+                    ))}
+                  </Select>
+                </Col>
+                
+                <Col xs={24} sm={24} md={10}>
+                  <Space wrap>
+                    <Button
+                      type="primary"
+                      icon={<DownloadOutlined />}
+                      onClick={exportToExcel}
+                      size={isMobile ? 'middle' : 'large'}
+                      disabled={filtered.length === 0}
+                    >
+                      Export Excel
+                    </Button>
+                    
+                    <Button
+                      onClick={clearFilters}
+                      size={isMobile ? 'middle' : 'large'}
+                      disabled={!search && !selectedMateri}
+                    >
+                      Clear Filters
+                    </Button>
+                  </Space>
+                </Col>
+              </Row>
+              
               <Text type="secondary">
                 Menampilkan {filtered.length} dari {rawData.length} data latihan
+                {selectedMateri && ` • Filter: ${selectedMateri}`}
+                {search && ` • Pencarian: "${search}"`}
               </Text>
             </Space>
           </Card>
@@ -386,6 +527,7 @@ const ReportPage = () => {
                 columns={columns}
                 rowKey={(record) => `${record.user_id}-${record.materi_name}`}
                 bordered
+                loading={loading}
                 scroll={{ x: 1200 }}
                 pagination={{ 
                   pageSize: 10, 
