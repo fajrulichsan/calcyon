@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { Eye, EyeOff, User, Lock, Bot, Calculator, Mail, CheckCircle, BookOpen, AlertCircle } from 'lucide-react';
 import { userService } from '../../lib/supabase';
+import Copyright from '../chatbot/component/Copyright';
 
 // Define TypeScript interfaces
 interface FormData {
@@ -172,6 +173,7 @@ const CalcyonSignUp = () => {
   const passwordsMatch: boolean = Boolean(formData.password && formData.confirmPassword && formData.password === formData.confirmPassword);
 
   return (
+    <div>
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-cyan-50 flex items-center justify-center p-4">
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-5">
@@ -393,6 +395,8 @@ const CalcyonSignUp = () => {
           </p>
         </div>
       </div>
+    </div>
+      <Copyright/>
     </div>
   );
 };

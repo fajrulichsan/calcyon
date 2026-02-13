@@ -73,7 +73,7 @@ export function getStudentAnswerColumns({
         const url = record.imageUrls?.[idx];
     
         return (
-          <div className='flex justify-center'>
+          <div className='flex flex-col items-center justify-center'>
             {url ? (
               <>
                 <Image
@@ -93,6 +93,28 @@ export function getStudentAnswerColumns({
                     setPreviewVisible(true);
                   }}
                 />
+                 <div style={{ marginTop: 4 }}>
+                  <Tooltip title={`Koreksi Soal ${idx + 1}`}>
+                    <Button
+                      shape="circle"
+                      icon={<CheckCircleOutlined />}
+                      size="small"
+                      onClick={() =>
+                        handleCorrection(
+                          {
+                            ...record,
+                            imageUrls: [url],
+                            soal: `${idx + 1}`,
+                          },
+                        )
+                      }
+                      style={{
+                        color: '#52c41a',
+                        borderColor: '#52c41a'
+                      }}
+                    />
+                  </Tooltip>
+                </div>
               </>
             ) : (
               <div
@@ -172,7 +194,7 @@ export function getStudentAnswerColumns({
               <Button type="text" icon={<DeleteOutlined />} style={{ color: '#ff4d4f' }} />
             </Popconfirm>
           </Tooltip>
-          <Tooltip title="Koreksi AI">
+          {/* <Tooltip title="Koreksi AI">
             <Button
               type="text"
               icon={<CheckCircleOutlined />} // pakai ikon AI/koreksi
@@ -185,7 +207,7 @@ export function getStudentAnswerColumns({
               }
               style={{ color: '#52c41a' }}
             />
-          </Tooltip>
+          </Tooltip> */}
         </Space>
       ),
     },

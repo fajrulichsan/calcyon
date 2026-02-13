@@ -1,10 +1,10 @@
 'use client';
 
 import React, { useState } from 'react';
-import { 
-  BookOpen, 
-  TrendingUp, 
-  TrendingDown, 
+import {
+  BookOpen,
+  TrendingUp,
+  TrendingDown,
   Activity,
   Globe,
   ArrowLeft,
@@ -19,6 +19,8 @@ import {
   Target,
   Trophy
 } from 'lucide-react';
+import { useAuth } from '../hooks/useAuth';
+import Copyright from '../chatbot/component/Copyright';
 
 interface PracticeItem {
   id: string;
@@ -36,6 +38,7 @@ interface PracticeItem {
 }
 
 const CalcyonPracticeSelection: React.FC = () => {
+  useAuth(); // Protect this page - redirect to login if not authenticated
   const [selectedPractice, setSelectedPractice] = useState<string | null>(null);
   const [isAnimating, setIsAnimating] = useState<boolean>(false);
 
@@ -283,6 +286,7 @@ const CalcyonPracticeSelection: React.FC = () => {
               <User className="w-6 h-6 text-white" />
             </button>
           </div>
+          <Copyright/>
         </div>
 
         {/* Spacing for fixed bottom nav */}

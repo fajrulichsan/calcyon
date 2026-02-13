@@ -214,9 +214,13 @@ const StudentAnswersTable: React.FC = () => {
         bodyStyle={{ padding: 0, height: '100vh', overflow: 'hidden' }}
         destroyOnClose
       >
-        <CorrectionResponsePage
+        {/* <CorrectionResponsePage
           record={currentCorrection}
           onClose={() => { setCorrectionModalOpen(false); refresh(); }}
+          
+        /> */}
+         <CorrectionResponsePage
+          answerUrl={currentCorrection?.imageUrls[0]} soalIndex={currentCorrection?.soal}
         />
       </Modal>
     </div>

@@ -1,16 +1,17 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
+import { useAuth } from '../hooks/useAuth';
 import ChatComponent from '../chat/page'; // Ganti sesuai path file kamu
 import maxmin1 from '../../public/max-min-1.jpg'; // Ganti dengan path gambar kamu
 
-import { 
-  Bot, 
-  User, 
-  ChevronRight, 
-  ArrowUp, 
-  BookOpen, 
-  Lightbulb, 
+import {
+  Bot,
+  User,
+  ChevronRight,
+  ArrowUp,
+  BookOpen,
+  Lightbulb,
   CheckCircle,
   Calculator,
   TrendingUp,
@@ -33,6 +34,7 @@ interface LearningContent {
 }
 
 const CalcyonLearningChatbot: React.FC = () => {
+  useAuth(); // Protect this page - redirect to login if not authenticated
   const [currentStep, setCurrentStep] = useState<number>(0);
   const [isTyping, setIsTyping] = useState<boolean>(false);
   const [showNextButton, setShowNextButton] = useState<boolean>(false);

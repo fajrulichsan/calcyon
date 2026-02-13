@@ -1,10 +1,10 @@
 'use client';
 
 import React, { useState } from 'react';
-import { 
-  BookOpen, 
-  TrendingUp, 
-  TrendingDown, 
+import {
+  BookOpen,
+  TrendingUp,
+  TrendingDown,
   Activity,
   Globe,
   ArrowLeft,
@@ -17,6 +17,8 @@ import {
   Home,
   User
 } from 'lucide-react';
+import { useAuth } from '../hooks/useAuth';
+import Copyright from '../chatbot/component/Copyright';
 
 interface MaterialItem {
   id: string;
@@ -32,6 +34,7 @@ interface MaterialItem {
 }
 
 const CalcyonMaterialSelection: React.FC = () => {
+  useAuth(); // Protect this page - redirect to login if not authenticated
   const [selectedMaterial, setSelectedMaterial] = useState<string | null>(null);
   const [isAnimating, setIsAnimating] = useState<boolean>(false);
 
@@ -233,12 +236,16 @@ const CalcyonMaterialSelection: React.FC = () => {
             <button className="flex items-center justify-center w-12 h-12 bg-gradient-to-r from-green-500 to-teal-500 rounded-2xl hover:from-green-600 hover:to-teal-600 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105">
               <User className="w-6 h-6 text-white" />
             </button>
+
           </div>
+          <Copyright/>
+
         </div>
 
         {/* Spacing for fixed bottom nav */}
         <div className="h-20"></div>
       </div>
+
     </div>
   );
 };

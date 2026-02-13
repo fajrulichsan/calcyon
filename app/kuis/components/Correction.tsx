@@ -31,7 +31,7 @@ interface ChatComponentProps {
 }
 
 export default function ChatPage({ correctionData, onClose }: ChatComponentProps) {
-  const { user, setUser } = useUser();
+  const { user } = useUser();
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [images, setImages] = useState<ImageFile[]>([]);
@@ -134,7 +134,7 @@ export default function ChatPage({ correctionData, onClose }: ChatComponentProps
         const newImage: ImageFile = {
           file,
           preview: event.target?.result as string,
-          id: Date.now().toString() + Math.random().toString(36).substr(2, 9)
+          id: Date.now().toString() + Math.random().toString(36).substring(2, 11)
         };
         setImages(prev => [...prev, newImage]);
       };
@@ -320,10 +320,10 @@ export default function ChatPage({ correctionData, onClose }: ChatComponentProps
     }
   };
 
-  const handleKeyPress = (e: React.KeyboardEvent) => {
+  const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter' && !e.shiftKey && !hasAnswered) {
       e.preventDefault();
-      handleSubmit(e);
+      handleSubmit(e as any);
     }
   };
 
@@ -340,53 +340,87 @@ export default function ChatPage({ correctionData, onClose }: ChatComponentProps
   const handleFinalSubmit = async () => {
     setSubmitStatus('loading');
     try {
-      const userMsg = messages[messages.length - 2]; 
+      const userMsg = messages[messages.length - 2];
       const assistantMsg = messages[messages.length - 1];
-  
-      const uploadedUrls = await Promise.all(
-        userMsg?.images?.map(async (img) => {
-          const base64 = await fileToBase64(img.file);
-  
-          const response = await fetch('/api/upload-image', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              base64,
-              contentType: img.file.type,
-            }),
-          });
-  
-          if (!response.ok) throw new Error('Upload failed');
-  
-          const data = await response.json();
-          return data.url;
-        }) || []
-      );
-  
+
+      console.log('Starting final submit...');
+      console.log('User message images:', userMsg?.images?.length || 0);
+
+      let uploadedUrls: string[] = [];
+
+      if (userMsg?.images && userMsg.images.length > 0) {
+        console.log('Uploading images...');
+        uploadedUrls = await Promise.all(
+          userMsg.images.map(async (img, index) => {
+            try {
+              console.log(`Uploading image ${index + 1}/${userMsg.images!.length}...`);
+              const base64 = await fileToBase64(img.file);
+              console.log(`Image ${index + 1} base64 length:`, base64.length);
+
+              const response = await fetch('/api/upload-image', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  base64,
+                  contentType: img.file.type,
+                }),
+              });
+
+              if (!response.ok) {
+                const errorData = await response.json();
+                console.error(`Upload failed for image ${index + 1}:`, errorData);
+                throw new Error(`Upload failed: ${errorData.details || errorData.error || 'Unknown error'}`);
+              }
+
+              const data = await response.json();
+              console.log(`Image ${index + 1} uploaded successfully:`, data.url);
+              return data.url;
+            } catch (uploadError: any) {
+              console.error(`Error uploading image ${index + 1}:`, uploadError);
+              throw new Error(`Failed to upload image ${index + 1}: ${uploadError.message}`);
+            }
+          })
+        );
+        console.log('All images uploaded successfully:', uploadedUrls);
+      }
+
       const finalAnswer = {
         image: uploadedUrls,
         message: userMsg?.content || '',
       };
 
       const score = extractScoreFromMarkdown(assistantMsg?.content || '');
-      
-  
-      await fetch('/api/exercise-submit', {
+      console.log('Extracted score:', score);
+
+      console.log('Submitting exercise data...');
+      const submitResponse = await fetch('/api/exercise-submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          userId: user?.id, 
+          userId: user?.id,
           materiName: correctionData?.materi || 'Materi Umum',
           no: correctionData?.no || 1,
           userAnswer: finalAnswer,
-          point: score || 0, 
+          point: score || 0,
         }),
       });
-  
+
+      if (!submitResponse.ok) {
+        const submitError = await submitResponse.json();
+        console.error('Exercise submit failed:', submitError);
+        throw new Error(`Submit failed: ${submitError.error || 'Unknown error'}`);
+      }
+
+      console.log('Exercise submitted successfully');
       setSubmitStatus('success');
-      onClose?.();
-    } catch (error) {
+
+      // Close modal after short delay
+      setTimeout(() => {
+        onClose?.();
+      }, 1000);
+    } catch (error: any) {
       console.error('Error final submit:', error);
+      alert(`Terjadi kesalahan saat submit: ${error.message || 'Unknown error'}`);
       setSubmitStatus('idle');
     }
   };
@@ -627,11 +661,11 @@ export default function ChatPage({ correctionData, onClose }: ChatComponentProps
                     ref={textareaRef}
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
-                    onKeyPress={handleKeyPress}
+                    onKeyDown={handleKeyDown}
                     placeholder={hasAnswered ? "AI sudah merespons. Silakan submit." : "Ketik pesan Anda di sini..."}
                     className={`w-full px-4 py-3 border rounded-lg focus:outline-none resize-none max-h-32 ${
-                      hasAnswered 
-                        ? 'border-gray-200 bg-gray-50 text-gray-400 cursor-not-allowed' 
+                      hasAnswered
+                        ? 'border-gray-200 bg-gray-50 text-gray-400 cursor-not-allowed'
                         : 'border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent'
                     }`}
                     rows={1}

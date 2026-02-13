@@ -202,7 +202,7 @@ const CalcyonLogin = () => {
       {/* Footer */}
       <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2">
         <p className="text-xs text-gray-400">
-          © 2024 Calcyon. All rights reserved.
+          © 2025 Lussy Midani Rizki. All rights reserved.
         </p>
       </div>
     </div>

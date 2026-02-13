@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import ChatWithGPTModal from '../component/ChatWithGPTModal'; 
+import { useAuth } from '../../hooks/useAuth';
+import ChatWithGPTModal from '../component/ChatWithGPTModal';
 import GeoGebraModal from '../component/GeoGebraModal';
 import TypingIndicator from '../component/TypingIndicator';
 import PopoverModal from "../component/PopoverModal";
@@ -15,6 +16,7 @@ import {
   CheckCircle
 } from "lucide-react";
 import CorrectionAnswer from '../component/CorrectionAnswer';
+import Copyright from '../component/Copyright';
 
 
 interface LearningContent {
@@ -36,6 +38,7 @@ interface LearningContent {
 }
 
 const CalcyonLearningChatbot: React.FC = () => {
+  useAuth(); // Protect this page - redirect to login if not authenticated
   const [currentStep, setCurrentStep] = useState<number>(0);
   const [isTyping, setIsTyping] = useState<boolean>(false);
   const [showNextButton, setShowNextButton] = useState<boolean>(false);
@@ -213,7 +216,7 @@ const CalcyonLearningChatbot: React.FC = () => {
       />
     )}
 
-
+    <Copyright/>
     </div>
 
     

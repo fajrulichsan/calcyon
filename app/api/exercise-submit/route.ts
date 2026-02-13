@@ -9,7 +9,20 @@ const supabase = createClient(supabaseUrl, supabaseKey);
 export async function POST(req: NextRequest) {
     try {
       const { userId, materiName, no, userAnswer, point } = await req.json();
-  
+
+      console.log('Exercise submit request:', {
+        userId,
+        materiName,
+        no,
+        point,
+        hasImages: userAnswer?.image?.length || 0
+      });
+
+      if (!userId) {
+        console.error('Missing userId');
+        return NextResponse.json({ error: 'User ID is required' }, { status: 400 });
+      }
+
       const { data: existingData, error: checkError } = await supabase
         .from('exercise')
         .select('id')
@@ -19,26 +32,30 @@ export async function POST(req: NextRequest) {
         .eq('is_delete', false)
         .limit(1)
         .maybeSingle();
-  
+
       if (checkError) {
         console.error('Error checking existing:', checkError);
-        return NextResponse.json({ error: 'Check failed' }, { status: 500 });
+        return NextResponse.json({ error: 'Check failed', details: checkError.message }, { status: 500 });
       }
-  
+
       if (existingData) {
         // UPDATE
+        console.log('Updating existing exercise:', existingData.id);
         const { error: updateError } = await supabase
           .from('exercise')
           .update({ user_answer: userAnswer, point })
           .eq('id', existingData.id);
-  
+
         if (updateError) {
-          return NextResponse.json({ error: 'Update failed' }, { status: 500 });
+          console.error('Update error:', updateError);
+          return NextResponse.json({ error: 'Update failed', details: updateError.message }, { status: 500 });
         }
-  
+
+        console.log('Exercise updated successfully');
         return NextResponse.json({ success: 'updated' });
       } else {
         // INSERT
+        console.log('Inserting new exercise');
         const { error: insertError } = await supabase
           .from('exercise')
           .insert([
@@ -51,16 +68,21 @@ export async function POST(req: NextRequest) {
               is_delete: false,
             },
           ]);
-  
+
         if (insertError) {
-          return NextResponse.json({ error: 'Insert failed' }, { status: 500 });
+          console.error('Insert error:', insertError);
+          return NextResponse.json({ error: 'Insert failed', details: insertError.message }, { status: 500 });
         }
-  
+
+        console.log('Exercise inserted successfully');
         return NextResponse.json({ success: 'inserted' });
       }
-    } catch (err) {
-      console.error('Unexpected error:', err);
-      return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+    } catch (err: any) {
+      console.error('Unexpected error:', {
+        message: err?.message,
+        stack: err?.stack
+      });
+      return NextResponse.json({ error: 'Internal Server Error', details: err?.message }, { status: 500 });
     }
   }
   

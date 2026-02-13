@@ -33,6 +33,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import type { ColumnsType } from 'antd/es/table';
 import * as XLSX from 'xlsx';
+import Copyright from '../chatbot/component/Copyright';
 
 const { Header, Sider, Content } = Layout;
 const { Title, Text } = Typography;
@@ -85,6 +86,7 @@ const ReportPage = () => {
     fetch('/api/report')
       .then(res => res.json())
       .then(data => {
+        console.log(data)
         setRawData(data);
         setLoading(false);
       })
@@ -142,65 +144,129 @@ const ReportPage = () => {
 
   const exportToExcel = () => {
     try {
-      // Prepare data for Excel export
+      // 1) Siapkan data sheet utama (ringkasan)
       const excelData = filtered.map((record, index) => ({
         'No': index + 1,
         'User ID': record.user_id,
         'Nama User': record.user_name,
         'Materi': record.materi_name,
+  
         'Jawaban Soal 1': record.soal_1?.message || 'Tidak dijawab',
         'Poin Soal 1': record.point_1 || 0,
+        'Link Gambar S1': (record.soal_1?.image?.length ? record.soal_1.image.join('\n') : '-'),
+  
         'Jawaban Soal 2': record.soal_2?.message || 'Tidak dijawab',
         'Poin Soal 2': record.point_2 || 0,
+        'Link Gambar S2': (record.soal_2?.image?.length ? record.soal_2.image.join('\n') : '-'),
+  
         'Jawaban Soal 3': record.soal_3?.message || 'Tidak dijawab',
         'Poin Soal 3': record.point_3 || 0,
+        'Link Gambar S3': (record.soal_3?.image?.length ? record.soal_3.image.join('\n') : '-'),
+  
         'Jawaban Soal 4': record.soal_4?.message || 'Tidak dijawab',
         'Poin Soal 4': record.point_4 || 0,
+        'Link Gambar S4': (record.soal_4?.image?.length ? record.soal_4.image.join('\n') : '-'),
+  
         'Total Poin': getTotalPoints(record),
-        'Status': getTotalPoints(record) >= 80 ? 'Excellent' : 
-                 getTotalPoints(record) >= 60 ? 'Good' : 'Needs Improvement'
+        'Status':
+          getTotalPoints(record) >= 80 ? 'Excellent' :
+          getTotalPoints(record) >= 60 ? 'Good' : 'Needs Improvement',
       }));
-
-      // Create workbook and worksheet
+  
       const wb = XLSX.utils.book_new();
+  
+      // Sheet 1: Ringkasan
       const ws = XLSX.utils.json_to_sheet(excelData);
-
-      // Set column widths
-      const colWidths = [
+      ws['!cols'] = [
         { wch: 5 },   // No
         { wch: 10 },  // User ID
-        { wch: 20 },  // Nama User
-        { wch: 25 },  // Materi
-        { wch: 40 },  // Jawaban Soal 1
-        { wch: 12 },  // Poin Soal 1
-        { wch: 40 },  // Jawaban Soal 2
-        { wch: 12 },  // Poin Soal 2
-        { wch: 40 },  // Jawaban Soal 3
-        { wch: 12 },  // Poin Soal 3
-        { wch: 40 },  // Jawaban Soal 4
-        { wch: 12 },  // Poin Soal 4
-        { wch: 12 },  // Total Poin
+        { wch: 22 },  // Nama User
+        { wch: 26 },  // Materi
+  
+        { wch: 40 },  // Jawaban S1
+        { wch: 12 },  // Poin S1
+        { wch: 50 },  // Link Gambar S1
+  
+        { wch: 40 },  // Jawaban S2
+        { wch: 12 },  // Poin S2
+        { wch: 50 },  // Link Gambar S2
+  
+        { wch: 40 },  // Jawaban S3
+        { wch: 12 },  // Poin S3
+        { wch: 50 },  // Link Gambar S3
+  
+        { wch: 40 },  // Jawaban S4
+        { wch: 12 },  // Poin S4
+        { wch: 50 },  // Link Gambar S4
+  
+        { wch: 12 },  // Total
         { wch: 18 },  // Status
       ];
-      ws['!cols'] = colWidths;
-
-      // Add worksheet to workbook
       XLSX.utils.book_append_sheet(wb, ws, 'Laporan Latihan');
-
-      // Generate filename with timestamp
+  
+      // 2) Sheet 2: Daftar link gambar (klikable per baris)
+      const linkHeader = ['No', 'User ID', 'Nama User', 'Materi', 'Soal', 'Index Gambar', 'URL'];
+      const linkRows: (string | number)[][] = [linkHeader];
+  
+      let counter = 1;
+      filtered.forEach((record) => {
+        [1, 2, 3, 4].forEach((num) => {
+          const ans = (record as any)[`soal_${num}`] as UserAnswer | undefined;
+          if (ans?.image?.length) {
+            ans.image.forEach((url, idx) => {
+              linkRows.push([
+                counter++,
+                record.user_id,
+                record.user_name,
+                record.materi_name,
+                num,
+                idx + 1,
+                url,
+              ]);
+            });
+          }
+        });
+      });
+  
+      const wsLinks = XLSX.utils.aoa_to_sheet(linkRows);
+  
+      // Tambahkan hyperlink ke kolom URL (kolom index 6 = kolom G / ke-7)
+      // Baris 0 adalah header, mulai dari baris 1 untuk data
+      for (let r = 1; r < linkRows.length; r++) {
+        const cellAddr = XLSX.utils.encode_cell({ r, c: 6 });
+        const cell: any = (wsLinks as any)[cellAddr];
+        if (cell && typeof cell.v === 'string' && cell.v.startsWith('http')) {
+          cell.l = { Target: cell.v }; // jadikan klikable
+          // opsional: tampilkan teks pendek
+          // cell.v = 'Buka Gambar';
+        }
+      }
+  
+      wsLinks['!cols'] = [
+        { wch: 6 },   // No
+        { wch: 10 },  // User ID
+        { wch: 22 },  // Nama User
+        { wch: 26 },  // Materi
+        { wch: 6 },   // Soal
+        { wch: 12 },  // Index Gambar
+        { wch: 70 },  // URL
+      ];
+  
+      XLSX.utils.book_append_sheet(wb, wsLinks, 'Link Gambar');
+  
+      // 3) Simpan workbook
       const now = new Date();
       const timestamp = now.toISOString().slice(0, 19).replace(/[:-]/g, '').replace('T', '_');
       const filename = `laporan_latihan_${timestamp}.xlsx`;
-
-      // Save file
       XLSX.writeFile(wb, filename);
-      
+  
       message.success('File Excel berhasil diunduh!');
     } catch (error) {
       console.error('Error exporting to Excel:', error);
       message.error('Gagal mengekspor ke Excel');
     }
   };
+  
 
   const clearFilters = () => {
     setSearch('');
@@ -378,6 +444,8 @@ const ReportPage = () => {
   );
 
   return (
+    <div>
+
     <Layout style={{ minHeight: '100vh', backgroundColor: '#f5f5f5' }}>
       <Header style={{ 
         background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
@@ -546,6 +614,9 @@ const ReportPage = () => {
         </Content>
       </Layout>
     </Layout>
+    <Copyright/>
+    </div>
+
   );
 };
 

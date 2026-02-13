@@ -1,10 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import OpenAI from 'openai';
-import { uploadToS3 } from '@/lib/s3Uploader';
 
 
 const openai = new OpenAI({
-  apiKey: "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",
+  apiKey: process.env.OPENAI_API_KEY
 });
 
 export async function POST(request: NextRequest) {
@@ -46,8 +45,8 @@ export async function POST(request: NextRequest) {
           ### Tugas Anda:
 
           - Cocokkan **jawaban mahasiswa di setiap tahap** dengan langkah-langkah pada kunci jawaban.
-          - Berikan penilaian dalam **skala 1–10** untuk **setiap langkah**.
-          - Jika mahasiswa menjawab **jauh dari konteks soal**, tetap beri **skor (0–2)** dan jelaskan kenapa itu tidak sesuai.
+          - Berikan penilaian dalam **skala 0–4** untuk **setiap langkah**.
+          - Jika mahasiswa menjawab **jauh dari konteks soal**, tetap beri **skor (0)** dan jelaskan kenapa itu tidak sesuai.
           - Berikan versi **jawaban ideal untuk langkah tersebut**, agar mahasiswa dapat belajar dari kesalahan.
           - Berikan umpan balik yang **jelas, edukatif, dan mendukung perkembangan berpikir matematis**.
 
@@ -56,8 +55,8 @@ export async function POST(request: NextRequest) {
           ### Format Output (Gunakan format markdown):
 
           - **Tahap:** (ini yang di tulis di respon AI lagi) Apa saja komponen penting dari fungsi yang harus dianalisis? Informasi apa yang kamu perlukan dari turunan fungsi?
-          **Skor:** 0/10  
-          - **Skor:** x/10
+          **Skor:** 0/4 
+          - **Skor:** x/4
           - **Komentar Penilaian:** Penjelasan tentang kekuatan/kelemahan atau kesalahan langkah ini.
           - **Jawaban Mahasiswa (Versi AI):** [versi benar dari langkah ini jika perlu]
           - **Penjelasan:** Jelaskan secara ringkas namun tepat.
@@ -76,7 +75,7 @@ export async function POST(request: NextRequest) {
 
           ### Contoh Output (untuk jawaban melenceng):
           **Tahap:** Apa saja komponen penting dari fungsi yang harus dianalisis? Informasi apa yang kamu perlukan dari turunan fungsi?
-          **Skor:** 0/10  
+          **Skor:** 0/4  
           **Komentar Penilaian:** Jawaban mahasiswa tidak relevan dengan pertanyaan. Mahasiswa membahas integral, padahal yang diminta adalah turunan.  
           **Jawaban Mahasiswa (Versi AI):**  
           $$f'(x) = 2x - 4$$  

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import { useAuth } from '../hooks/useAuth';
 import GeoGebraModal from '../chatbot/component/GeoGebraModal';
 import { 
   MessageCircle, 
@@ -17,8 +18,10 @@ import {
   Calculator,
   Brain,
   User,
-  LogOut
+  LogOut,
+  CheckCircle
 } from 'lucide-react';
+import Copyright from '../chatbot/component/Copyright';
 
 interface MenuItem {
   id: string;
@@ -38,7 +41,8 @@ type UserData = {
 };
 
 const CalcyonChatbotMenu: React.FC = () => {
-  const router = useRouter(); 
+  useAuth(); // Protect this page - redirect to login if not authenticated
+  const router = useRouter();
   const [selectedMenu, setSelectedMenu] = useState<string | null>(null);
   const [isAnimating, setIsAnimating] = useState<boolean>(false);
   const [showGeoGebraModal, setShowGeoGebraModal] = useState(false);
@@ -77,15 +81,15 @@ const CalcyonChatbotMenu: React.FC = () => {
       description: 'Kumpulan soal latihan dengan pembahasan detail',
       directLink: 'latihan'
     },
-    {
-      id: 'kuis',
-      title: 'Kuis',
-      subtitle: 'Evaluasi Pemahaman',
-      icon: HelpCircle,
-      color: 'bg-gradient-to-br from-orange-400 to-red-500',
-      description: 'Uji pemahaman dengan kuis interaktif',
-      directLink: 'kuis'
-    },
+    // {
+    //   id: 'kuis',
+    //   title: 'Kuis',
+    //   subtitle: 'Evaluasi Pemahaman',
+    //   icon: HelpCircle,
+    //   color: 'bg-gradient-to-br from-orange-400 to-red-500',
+    //   description: 'Uji pemahaman dengan kuis interaktif',
+    //   directLink: 'kuis'
+    // },
     {
       id: 'simulasi',
       title: 'Simulasi Grafik Interaktif',
@@ -102,6 +106,24 @@ const CalcyonChatbotMenu: React.FC = () => {
       color: 'bg-gradient-to-br from-indigo-400 to-purple-500',
       description: 'Diskusi langsung dengan asisten AI Calcyon',
       directLink: 'chat'
+    },
+    {
+      id: 'pretest',
+      title: 'Pretest',
+      subtitle: 'Penilaian Awal',
+      icon: FileText,
+      color: 'bg-gradient-to-br from-yellow-400 to-orange-500',
+      description: 'Tes awal untuk mengetahui tingkat pemahaman Anda sebelum mempelajari materi',
+      directLink: 'pretest'
+    },
+    {
+      id: 'postest',
+      title: 'Postest',
+      subtitle: 'Penilaian Akhir',
+      icon: CheckCircle,
+      color: 'bg-gradient-to-br from-emerald-400 to-green-500',
+      description: 'Tes akhir untuk mengukur peningkatan pemahaman Anda setelah mempelajari materi',
+      directLink: 'postest'
     }
   ];
 
@@ -132,6 +154,11 @@ const CalcyonChatbotMenu: React.FC = () => {
 
   const resetSelection = () => {
     setSelectedMenu(null);
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem('user');
+    router.push('/');
   };
 
   return (
@@ -189,7 +216,10 @@ const CalcyonChatbotMenu: React.FC = () => {
                   <p className="text-gray-500 text-xs">{user?.email || ''}</p>
                 </div>
               </div>
-              <button className="p-2 hover:bg-gray-200 rounded-full transition-colors">
+              <button
+                onClick={handleLogout}
+                className="p-2 hover:bg-gray-200 rounded-full transition-colors"
+              >
                 <LogOut className="w-4 h-4 text-gray-500" />
               </button>
             </div>
@@ -271,8 +301,10 @@ const CalcyonChatbotMenu: React.FC = () => {
               <MessageCircle className="w-6 h-6 text-white" />
             </button>
           </div>
-        </div>
+          <Copyright/>
 
+        </div>
+        
         {/* Spacing for fixed bottom nav */}
         <div className="h-20"></div>
       </div>
