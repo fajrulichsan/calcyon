@@ -72,14 +72,14 @@ const learningContent: LearningContent[] = [
     {
         type: "bot",
         message: 
-            "**a.** Tuliskan masalah utama pada permasalahan di atas! Tuliskan **langkah-langkah** untuk menyelesaikan masalah tersebut!\n\n💡 **Petunjuk:** Identifikasi apa yang diketahui, apa yang ditanyakan, dan langkah-langkah sistematis yang diperlukan.",
+            "**a.** Bagaimana cara mencari kapan jumlah penderita flu mencapai nilai maksimum dan minimum? Uraikan langkah-langkah kecil yang perlu dilakukan!\n\n💡 **Petunjuk:** Identifikasi apa yang diketahui, apa yang ditanyakan, dan langkah-langkah sistematis yang diperlukan.",
         icon: Bot,
         delay: 1500,
         hasAnswerButton: true,
         correctionData: {
-            soal: "Sebuah kota di Indonesia dilanda epidemi flu Asia yang berasal dari unggas dan influenza manusia. Virus ini berasal dari Singapura. Petugas kesehatan membuat model matematika untuk memperkirakan penyebaran penyakit tersebut. Model tersebut menyatakan bahwa banyaknya orang yang sakit flu pada t hari setelah mulainya epidemi diberikan oleh fungsi: $p(t) = 120t^2 - 2t^3$ dengan $0 ≤ t ≤ 40$. Petugas kesehatan ingin menentukan laju penularan flu pada waktu tertentu.",
-            tahap: "Tuliskan masalah utama pada permasalahan di atas! Tuliskan langkah-langkah untuk menyelesaikan masalah tersebut!",
-            kunciJawabanFile: "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/kuis/1755454346633-y2xpyq3vjkh.png",
+            soal: "Sebuah kota di Indonesia dilanda epidemi flu Asia yang berasal dari unggas dan influenza manusia. Virus ini berasal dari Singapura. Petugas kesehatan membuat model matematika untuk memperkirakan penyebaran penyakit tersebut. Model tersebut menyatakan bahwa banyaknya orang yang sakit flu pada t hari setelah mulainya epidemi diberikan oleh fungsi: $p(t) = 120t^2 - 2t^3$ dengan $0 ≤ t ≤ 40$. Petugas kesehatan ingin menentukan kapan jumlah penderita flu mencapai nilai maksimum dan minimum.",
+            tahap: "Bagaimana cara mencari kapan jumlah penderita flu mencapai nilai maksimum dan minimum? Uraikan langkah-langkah kecil yang perlu dilakukan!",
+            kunciJawabanFile: "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/Soal%20Pretest/Postest%20Baru/Screenshot%202026-04-15%20at%2022.28.45.png",
             materi: "PRETEST SOAL 1",
             no: 1,
             aspekRubrik: "Dekomposisi"
@@ -88,14 +88,14 @@ const learningContent: LearningContent[] = [
     {
         type: "bot",
         message: 
-            "**b.** Tuliskan konsep matematika yang relevan untuk menyelesaikan masalah ini! Jelaskan bagaimana konsep matematika tersebut dapat diterapkan dalam konteks ini!\n\n🔍 **Petunjuk:** Pikirkan tentang hubungan antara fungsi, turunan, dan laju perubahan.",
+            "**b.** Tuliskan konsep matematika yang relevan untuk menyelesaikan masalah ini! Jelaskan bagaimana konsep matematika tersebut dapat diterapkan dalam konteks ini!\n\n🔍 **Petunjuk:** Pikirkan tentang hubungan antara fungsi, turunan, dan nilai ekstrem (maksimum dan minimum).",
         icon: Bot,
         delay: 1500,
         hasAnswerButton: true,
         correctionData: {
-            soal: "Sebuah kota di Indonesia dilanda epidemi flu Asia yang berasal dari unggas dan influenza manusia. Virus ini berasal dari Singapura. Petugas kesehatan membuat model matematika untuk memperkirakan penyebaran penyakit tersebut. Model tersebut menyatakan bahwa banyaknya orang yang sakit flu pada t hari setelah mulainya epidemi diberikan oleh fungsi: $p(t) = 120t^2 - 2t^3$ dengan $0 ≤ t ≤ 40$. Petugas kesehatan ingin menentukan laju penularan flu pada waktu tertentu.",
+            soal: "Sebuah kota di Indonesia dilanda epidemi flu Asia yang berasal dari unggas dan influenza manusia. Virus ini berasal dari Singapura. Petugas kesehatan membuat model matematika untuk memperkirakan penyebaran penyakit tersebut. Model tersebut menyatakan bahwa banyaknya orang yang sakit flu pada t hari setelah mulainya epidemi diberikan oleh fungsi: $p(t) = 120t^2 - 2t^3$ dengan $0 ≤ t ≤ 40$. Petugas kesehatan ingin menentukan kapan jumlah penderita flu mencapai nilai maksimum dan minimum.",
             tahap: "Tuliskan konsep matematika yang relevan untuk menyelesaikan masalah ini! Jelaskan bagaimana konsep matematika tersebut dapat diterapkan dalam konteks ini!",
-            kunciJawabanFile: "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/kuis/1755454362365-jxojd6vjv9.png",
+            kunciJawabanFile: "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/Soal%20Pretest/Postest%20Baru/Screenshot%202026-04-15%20at%2022.28.52.png",
             materi: "PRETEST SOAL 1",
             no: 2,
             aspekRubrik: "Pengenalan Pola"
@@ -104,14 +104,14 @@ const learningContent: LearningContent[] = [
     {
         type: "bot",
         message: 
-            "**c.** Identifikasi informasi penting dan informasi yang tidak relevan dalam penyelesaian masalah di atas.\n\n📋 **Petunjuk:** Pisahkan data yang diperlukan untuk perhitungan dari informasi tambahan yang bersifat kontekstual.",
+            "**c.** Apa informasi yang diperlukan untuk menghitung nilai maksimum dan minimum dalam kasus ini, dan apa informasi yang tidak diperlukan?\n\n📋 **Petunjuk:** Pisahkan data yang diperlukan untuk perhitungan dari informasi tambahan yang bersifat kontekstual.",
         icon: Bot,
         delay: 1800,
         hasAnswerButton: true,
         correctionData: {
-            soal: "Sebuah kota di Indonesia dilanda epidemi flu Asia yang berasal dari unggas dan influenza manusia. Virus ini berasal dari Singapura. Petugas kesehatan membuat model matematika untuk memperkirakan penyebaran penyakit tersebut. Model tersebut menyatakan bahwa banyaknya orang yang sakit flu pada t hari setelah mulainya epidemi diberikan oleh fungsi: $p(t) = 120t^2 - 2t^3$ dengan $0 ≤ t ≤ 40$. Petugas kesehatan ingin menentukan laju penularan flu pada waktu tertentu.",
-            tahap: "Identifikasi informasi penting dan informasi yang tidak relevan dalam penyelesaian masalah di atas.",
-            kunciJawabanFile: "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/kuis/1755454375171-70050t3czdb.png",
+            soal: "Sebuah kota di Indonesia dilanda epidemi flu Asia yang berasal dari unggas dan influenza manusia. Virus ini berasal dari Singapura. Petugas kesehatan membuat model matematika untuk memperkirakan penyebaran penyakit tersebut. Model tersebut menyatakan bahwa banyaknya orang yang sakit flu pada t hari setelah mulainya epidemi diberikan oleh fungsi: $p(t) = 120t^2 - 2t^3$ dengan $0 ≤ t ≤ 40$. Petugas kesehatan ingin menentukan kapan jumlah penderita flu mencapai nilai maksimum dan minimum.",
+            tahap: "Apa informasi yang diperlukan untuk menghitung nilai maksimum dan minimum dalam kasus ini, dan apa informasi yang tidak diperlukan?",
+            kunciJawabanFile: "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/Soal%20Pretest/Postest%20Baru/Screenshot%202026-04-15%20at%2022.28.58.png",
             materi: "PRETEST SOAL 1",
             no: 3,
             aspekRubrik: "Abstraksi"
@@ -120,14 +120,14 @@ const learningContent: LearningContent[] = [
     {
         type: "bot",
         message: 
-            "**d.** Rancang sebuah algoritma untuk menghitung laju penularan flu pada saat **t = 10**, **t = 20**, dan **t = 40**. Hitung laju penularan flu pada saat tersebut berdasarkan algoritma yang telah Anda rancang!\n\n⚙️ **Petunjuk:** Buat langkah-langkah sistematis dan terapkan pada nilai t yang diminta.",
+            "**d.** Rancang sebuah algoritma (langkah-langkah terstruktur) untuk menghitung kapan jumlah penderita flu mencapai nilai maksimum dan minimum.\n\n⚙️ **Petunjuk:** Buat langkah-langkah sistematis dan terapkan pada masalah ini.",
         icon: Bot,
         delay: 2000,
         hasAnswerButton: true,
         correctionData: {
-            soal: "Sebuah kota di Indonesia dilanda epidemi flu Asia yang berasal dari unggas dan influenza manusia. Virus ini berasal dari Singapura. Petugas kesehatan membuat model matematika untuk memperkirakan penyebaran penyakit tersebut. Model tersebut menyatakan bahwa banyaknya orang yang sakit flu pada t hari setelah mulainya epidemi diberikan oleh fungsi: $p(t) = 120t^2 - 2t^3$ dengan $0 ≤ t ≤ 40$. Petugas kesehatan ingin menentukan laju penularan flu pada waktu tertentu.",
-            tahap: "Rancang sebuah algoritma untuk menghitung laju penularan flu pada saat t = 10, t = 20, dan t = 40. Hitung laju penularan flu pada saat tersebut berdasarkan algoritma yang telah Anda rancang!",
-            kunciJawabanFile: "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/kuis/1755454388655-9vcvtyj4occ.png",
+            soal: "Sebuah kota di Indonesia dilanda epidemi flu Asia yang berasal dari unggas dan influenza manusia. Virus ini berasal dari Singapura. Petugas kesehatan membuat model matematika untuk memperkirakan penyebaran penyakit tersebut. Model tersebut menyatakan bahwa banyaknya orang yang sakit flu pada t hari setelah mulainya epidemi diberikan oleh fungsi: $p(t) = 120t^2 - 2t^3$ dengan $0 ≤ t ≤ 40$. Petugas kesehatan ingin menentukan kapan jumlah penderita flu mencapai nilai maksimum dan minimum.",
+            tahap: "Rancang sebuah algoritma (langkah-langkah terstruktur) untuk menghitung kapan jumlah penderita flu mencapai nilai maksimum dan minimum.",
+            kunciJawabanFile: "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/Soal%20Pretest/Postest%20Baru/Screenshot%202026-04-15%20at%2022.29.05.png",
             materi: "PRETEST SOAL 1",
             no: 4,
             aspekRubrik: "Algoritma"
@@ -160,14 +160,14 @@ const learningContent: LearningContent[] = [
     {
         type: "bot",
         message: 
-            "**a.** Tuliskan masalah utama pada permasalahan di atas! Tuliskan **langkah-langkah** untuk menyelesaikan masalah tersebut!\n\n💡 **Petunjuk:** Identifikasi kendala (constraint) dan fungsi objektif yang akan dioptimasi.",
+            "**a.** Tuliskan masalah utama pada permasalahan di atas! Tuliskan langkah-langkah untuk menyelesaikan masalah tersebut dengan memperhatikan kemonotonan dan kecekungan fungsi luas terhadap panjang sisi kandang!\n\n💡 **Petunjuk:** Identifikasi kendala (constraint) dan fungsi objektif yang akan dioptimasi.",
         icon: Bot,
         delay: 1500,
         hasAnswerButton: true,
         correctionData: {
             soal: "Seorang peternak kerbau mempunyai 20 m pagar kawat duri berwarna silver yang direncanakan untuk mengajar kandang hewan yang berbentuk persegi panjang dengan satu sisinya merupakan dinding tembok gudang. Tentukan ukuran kandang yang akan memaksimumkan luas daerah kandang hewan tersebut! Luas $A = xy$",
-            tahap: "Tuliskan masalah utama pada permasalahan di atas! Tuliskan langkah-langkah untuk menyelesaikan masalah tersebut!",
-            kunciJawabanFile: "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/kuis/1755454632529-xkl9bp8mlh9.png",
+            tahap: "Tuliskan masalah utama pada permasalahan di atas! Tuliskan langkah-langkah untuk menyelesaikan masalah tersebut dengan memperhatikan kemonotonan dan kecekungan fungsi luas terhadap panjang sisi kandang!",
+            kunciJawabanFile: "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/Soal%20Pretest/Postest%20Baru/Screenshot%202026-04-15%20at%2022.45.04.png",
             materi: "PRETEST SOAL 2",
             no: 1,
             aspekRubrik: "Dekomposisi"
@@ -176,14 +176,14 @@ const learningContent: LearningContent[] = [
     {
         type: "bot",
         message: 
-            "**b.** Identifikasi pola atau hubungan matematika yang relevan dalam masalah ini. Rumuskan persamaan yang menggambarkan luas kandang dan batasan kawat duri yang tersedia.\n\n🔍 **Petunjuk:** Pikirkan tentang hubungan antara perimeter, luas, dan optimasi.",
+            "**b.** Tuliskan konsep matematika yang relevan untuk menyelesaikan masalah ini! Jelaskan bagaimana konsep matematika tersebut dapat diterapkan dalam konteks ini!\n\n🔍 **Petunjuk:** Pikirkan tentang hubungan antara perimeter, luas, dan optimasi.",
         icon: Bot,
         delay: 1500,
         hasAnswerButton: true,
         correctionData: {
             soal: "Seorang peternak kerbau mempunyai 20 m pagar kawat duri berwarna silver yang direncanakan untuk mengajar kandang hewan yang berbentuk persegi panjang dengan satu sisinya merupakan dinding tembok gudang. Tentukan ukuran kandang yang akan memaksimumkan luas daerah kandang hewan tersebut! Luas $A = xy$",
-            tahap: "Identifikasi pola atau hubungan matematika yang relevan dalam masalah ini. Rumuskan persamaan yang menggambarkan luas kandang dan batasan kawat duri yang tersedia.",
-            kunciJawabanFile: "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/kuis/1755454643475-a8zcfzl0w4.png",
+            tahap: "Tuliskan konsep matematika yang relevan untuk menyelesaikan masalah ini! Jelaskan bagaimana konsep matematika tersebut dapat diterapkan dalam konteks ini!",
+            kunciJawabanFile: "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/Soal%20Pretest/Postest%20Baru/Screenshot%202026-04-15%20at%2022.45.12.png",
             materi: "PRETEST SOAL 2",
             no: 2,
             aspekRubrik: "Pengenalan Pola"
@@ -192,14 +192,14 @@ const learningContent: LearningContent[] = [
     {
         type: "bot",
         message: 
-            "**c.** Identifikasi informasi penting dan detail yang tidak relevan dalam masalah ini. Jelaskan bagaimana Anda merepresentasikan masalah ini dalam bentuk model matematika.\n\n📋 **Petunjuk:** Fokus pada data numerik dan hubungan geometris yang diperlukan.",
+            "**c.** Tentukan informasi yang diperlukan untuk menghitung luas maksimum dan informasi mana yang tidak berpengaruh dalam proses optimasi!\n\n📋 **Petunjuk:** Fokus pada data numerik dan hubungan geometris yang diperlukan.",
         icon: Bot,
         delay: 1800,
         hasAnswerButton: true,
         correctionData: {
             soal: "Seorang peternak kerbau mempunyai 20 m pagar kawat duri berwarna silver yang direncanakan untuk mengajar kandang hewan yang berbentuk persegi panjang dengan satu sisinya merupakan dinding tembok gudang. Tentukan ukuran kandang yang akan memaksimumkan luas daerah kandang hewan tersebut! Luas $A = xy$",
-            tahap: "Identifikasi informasi penting dan detail yang tidak relevan dalam masalah ini. Jelaskan bagaimana Anda merepresentasikan masalah ini dalam bentuk model matematika.",
-            kunciJawabanFile: "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/kuis/1755454655029-tl2njexryhk.png",
+            tahap: "Tentukan informasi yang diperlukan untuk menghitung luas maksimum dan informasi mana yang tidak berpengaruh dalam proses optimasi!",
+            kunciJawabanFile: "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/Soal%20Pretest/Postest%20Baru/Screenshot%202026-04-15%20at%2022.45.18.png",
             materi: "PRETEST SOAL 2",
             no: 3,
             aspekRubrik: "Abstraksi"
@@ -208,14 +208,14 @@ const learningContent: LearningContent[] = [
     {
         type: "bot",
         message: 
-            "**d.** Rancang sebuah algoritma (langkah-langkah terstruktur) untuk menentukan ukuran kandang yang akan memaksimalkan luasnya. Algoritma ini dapat melibatkan metode optimasi (misalnya, mencari nilai maksimum fungsi). Gunakan algoritma yang telah Anda rancang untuk menghitung ukuran kandang (panjang dan lebar) yang memberikan luas maksimum.\n\n⚙️ **Petunjuk:** Gunakan konsep turunan untuk mencari nilai maksimum.",
+            "**d.** Rancang sebuah algoritma (langkah-langkah terstruktur) untuk menentukan ukuran kandang yang akan memaksimalkan luasnya!\n\n⚙️ **Petunjuk:** Gunakan konsep turunan untuk mencari nilai maksimum.",
         icon: Bot,
         delay: 2000,
         hasAnswerButton: true,
         correctionData: {
             soal: "Seorang peternak kerbau mempunyai 20 m pagar kawat duri berwarna silver yang direncanakan untuk mengajar kandang hewan yang berbentuk persegi panjang dengan satu sisinya merupakan dinding tembok gudang. Tentukan ukuran kandang yang akan memaksimumkan luas daerah kandang hewan tersebut! Luas $A = xy$",
-            tahap: "Rancang sebuah algoritma (langkah-langkah terstruktur) untuk menentukan ukuran kandang yang akan memaksimalkan luasnya. Algoritma ini dapat melibatkan metode optimasi (misalnya, mencari nilai maksimum fungsi). Gunakan algoritma yang telah Anda rancang untuk menghitung ukuran kandang (panjang dan lebar) yang memberikan luas maksimum.",
-            kunciJawabanFile: "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/kuis/1755454677192-hsel2s6iw16.png",
+            tahap: "Rancang sebuah algoritma (langkah-langkah terstruktur) untuk menentukan ukuran kandang yang akan memaksimalkan luasnya!",
+            kunciJawabanFile: "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/Soal%20Pretest/Postest%20Baru/Screenshot%202026-04-15%20at%2022.45.25.png",
             materi: "PRETEST SOAL 2",
             no: 4,
             aspekRubrik: "Algoritma"
@@ -247,14 +247,14 @@ const learningContent: LearningContent[] = [
     {
         type: "bot",
         message: 
-            "**a.** Apa saja informasi yang kamu ketahui dan ditanyakan pada soal? Identifikasi variabel-variabel yang terlibat (misalnya, ukuran persegi yang dipotong, panjang, lebar, dan tinggi kotak).\n\n💡 **Petunjuk:** Tentukan variabel bebas dan variabel terikat dalam masalah ini.",
+            "**a.** Tuliskan masalah utama pada permasalahan di atas! Tuliskan langkah-langkah untuk menyelesaikan masalah tersebut!\n\n💡 **Petunjuk:** Identifikasi apa yang diketahui, apa yang ditanyakan, dan langkah-langkah sistematis yang diperlukan.",
         icon: Bot,
         delay: 1500,
         hasAnswerButton: true,
         correctionData: {
             soal: "Sebuah perusahaan karton memproduksi kotak tanpa tutup dari lembaran karton persegi panjang berukuran 8 dm x 5 dm. Untuk membuat kotak, mereka memotong persegi identik dari keempat sudutnya, lalu melipat sisi-sisinya ke atas. Tentukan ukuran potongan yang memaksimumkan volume kotak!",
-            tahap: "Apa saja informasi yang kamu ketahui dan ditanyakan pada soal? Identifikasi variabel-variabel yang terlibat (misalnya, ukuran persegi yang dipotong, panjang, lebar, dan tinggi kotak).",
-            kunciJawabanFile: "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/kuis/1755454885959-i5r1fwq1ejj.png",
+            tahap: "Tuliskan masalah utama pada permasalahan di atas! Tuliskan langkah-langkah untuk menyelesaikan masalah tersebut!",
+            kunciJawabanFile: "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/Soal%20Pretest/Postest%20Baru/Screenshot%202026-04-15%20at%2022.49.09.png",
             materi: "PRETEST SOAL 3",
             no: 1,
             aspekRubrik: "Dekomposisi"
@@ -263,14 +263,14 @@ const learningContent: LearningContent[] = [
     {
         type: "bot",
         message: 
-            "**b.** Identifikasi pola atau hubungan matematika yang relevan dalam masalah ini. Rumuskan persamaan yang menggambarkan volume kotak sebagai fungsi dari ukuran persegi yang dipotong. Tuliskan juga batasan-batasan yang ada.\n\n🔍 **Petunjuk:** Pikirkan bagaimana ukuran potongan mempengaruhi dimensi kotak final.",
+            "**b.** Tuliskan konsep matematika yang relevan untuk menyelesaikan masalah ini! Jelaskan bagaimana konsep matematika tersebut dapat diterapkan dalam konteks ini!\n\n🔍 **Petunjuk:** Pikirkan tentang hubungan antara fungsi, turunan, dan nilai ekstrem (maksimum).",
         icon: Bot,
         delay: 1500,
         hasAnswerButton: true,
         correctionData: {
             soal: "Sebuah perusahaan karton memproduksi kotak tanpa tutup dari lembaran karton persegi panjang berukuran 8 dm x 5 dm. Untuk membuat kotak, mereka memotong persegi identik dari keempat sudutnya, lalu melipat sisi-sisinya ke atas. Tentukan ukuran potongan yang memaksimumkan volume kotak!",
-            tahap: "Identifikasi pola atau hubungan matematika yang relevan dalam masalah ini. Rumuskan persamaan yang menggambarkan volume kotak sebagai fungsi dari ukuran persegi yang dipotong. Tuliskan juga batasan-batasan yang ada.",
-            kunciJawabanFile: "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/kuis/1755454897349-kgoippq0jnf.png",
+            tahap: "Tuliskan konsep matematika yang relevan untuk menyelesaikan masalah ini! Jelaskan bagaimana konsep matematika tersebut dapat diterapkan dalam konteks ini!",
+            kunciJawabanFile: "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/Soal%20Pretest/Postest%20Baru/Screenshot%202026-04-15%20at%2022.49.15.png",
             materi: "PRETEST SOAL 3",
             no: 2,
             aspekRubrik: "Pengenalan Pola"
@@ -279,14 +279,14 @@ const learningContent: LearningContent[] = [
     {
         type: "bot",
         message: 
-            "**c.** Identifikasi informasi penting dan detail yang tidak relevan dalam masalah ini. Jelaskan bagaimana Anda merepresentasikan masalah ini dalam bentuk model matematika. Apa saja asumsi yang Anda buat?\n\n📋 **Petunjuk:** Fokus pada dimensi yang berubah dan yang tetap setelah pemotongan.",
+            "**c.** Identifikasi informasi penting dan informasi yang tidak relevan dalam penyelesaian masalah di atas.\n\n📋 **Petunjuk:** Pisahkan data yang diperlukan untuk perhitungan dari informasi tambahan yang bersifat kontekstual.",
         icon: Bot,
         delay: 1800,
         hasAnswerButton: true,
         correctionData: {
             soal: "Sebuah perusahaan karton memproduksi kotak tanpa tutup dari lembaran karton persegi panjang berukuran 8 dm x 5 dm. Untuk membuat kotak, mereka memotong persegi identik dari keempat sudutnya, lalu melipat sisi-sisinya ke atas. Tentukan ukuran potongan yang memaksimumkan volume kotak!",
-            tahap: "Identifikasi informasi penting dan detail yang tidak relevan dalam masalah ini. Jelaskan bagaimana Anda merepresentasikan masalah ini dalam bentuk model matematika. Apa saja asumsi yang Anda buat?",
-            kunciJawabanFile: "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/kuis/1755454908981-21njoottn8y.png",
+            tahap: "Identifikasi informasi penting dan informasi yang tidak relevan dalam penyelesaian masalah di atas.",
+            kunciJawabanFile: "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/Soal%20Pretest/Postest%20Baru/Screenshot%202026-04-15%20at%2022.49.20.png",
             materi: "PRETEST SOAL 3",
             no: 3,
             aspekRubrik: "Abstraksi"
@@ -295,14 +295,14 @@ const learningContent: LearningContent[] = [
     {
         type: "bot",
         message: 
-            "**d.** Rancang sebuah algoritma (langkah-langkah terstruktur) untuk menentukan ukuran persegi yang harus dipotong agar volume kotak maksimum. Algoritma ini dapat melibatkan metode optimasi (misalnya, mencari nilai maksimum fungsi). Gunakan algoritma yang telah Anda rancang untuk menghitung ukuran persegi dan volume kotak maksimum yang dapat dibuat.\n\n⚙️ **Petunjuk:** Gunakan konsep turunan untuk mencari nilai maksimum volume.",
+            "**d.** Rancang sebuah algoritma (langkah-langkah terstruktur) untuk menentukan ukuran persegi yang harus dipotong agar volume kotak maksimum. Algoritma ini dapat melibatkan metode optimasi (misalnya, mencari nilai maksimum fungsi). Gunakan algoritma yang telah Anda rancang untuk menghitung ukuran persegi dan volume kotak maksimum yang dapat dibuat.\n\n⚙️ **Petunjuk:** Gunakan konsep turunan untuk mencari nilai maksimum.",
         icon: Bot,
         delay: 2000,
         hasAnswerButton: true,
         correctionData: {
             soal: "Sebuah perusahaan karton memproduksi kotak tanpa tutup dari lembaran karton persegi panjang berukuran 8 dm x 5 dm. Untuk membuat kotak, mereka memotong persegi identik dari keempat sudutnya, lalu melipat sisi-sisinya ke atas. Tentukan ukuran potongan yang memaksimumkan volume kotak!",
             tahap: "Rancang sebuah algoritma (langkah-langkah terstruktur) untuk menentukan ukuran persegi yang harus dipotong agar volume kotak maksimum. Algoritma ini dapat melibatkan metode optimasi (misalnya, mencari nilai maksimum fungsi). Gunakan algoritma yang telah Anda rancang untuk menghitung ukuran persegi dan volume kotak maksimum yang dapat dibuat.",
-            kunciJawabanFile: "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/kuis/1755454923484-f4j7jug0x1h.png",
+            kunciJawabanFile: "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/Soal%20Pretest/Postest%20Baru/Screenshot%202026-04-15%20at%2022.49.26.png",
             materi: "PRETEST SOAL 3",
             no: 4,
             aspekRubrik: "Algoritma"
@@ -334,14 +334,14 @@ const learningContent: LearningContent[] = [
     {
         type: "bot",
         message: 
-            "**a.** Apa saja informasi yang kamu ketahui dan ditanyakan pada soal? Identifikasi variabel-variabel yang relevan (misalnya, posisi awal kapal A dan B, arah dan kecepatan, jarak antara kedua kapal sebagai fungsi waktu).\n\n💡 **Petunjuk:** Tentukan sistem koordinat dan variabel waktu sebagai parameter utama.",
+            "**a.** Tuliskan masalah utama pada permasalahan di atas! Tuliskan langkah-langkah untuk menyelesaikan masalah tersebut!\n\n💡 **Petunjuk:** Identifikasi apa yang diketahui, apa yang ditanyakan, dan langkah-langkah sistematis yang diperlukan.",
         icon: Bot,
         delay: 1500,
         hasAnswerButton: true,
         correctionData: {
             soal: "Pada pagi yang cerah dan angin sepoi-sepoi. Dua kapal, A dan B, memulai perjalanan mereka pada pukul 07.00. Pada saat itu, kapal A berada 60 mil tepat di sebelah timur kapal B. Kapal A berlayar lurus ke barat dengan kecepatan konstan 20 mil/jam. Kapal B berlayar ke arah tenggara dengan kecepatan konstan 30 mil/jam. Kapan jarak antara kedua kapal akan minimum?",
-            tahap: "Apa saja informasi yang kamu ketahui dan ditanyakan pada soal? Identifikasi variabel-variabel yang relevan (misalnya, posisi awal kapal A dan B, arah dan kecepatan, jarak antara kedua kapal sebagai fungsi waktu).",
-            kunciJawabanFile: "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/kuis/1755454937177-mf6k2rgj3ma.png",
+            tahap: "Tuliskan masalah utama pada permasalahan di atas! Tuliskan langkah-langkah untuk menyelesaikan masalah tersebut!",
+            kunciJawabanFile: "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/Soal%20Pretest/Postest%20Baru/Screenshot%202026-04-15%20at%2022.51.02.png",
             materi: "PRETEST SOAL 4",
             no: 1,
             aspekRubrik: "Dekomposisi"
@@ -350,14 +350,14 @@ const learningContent: LearningContent[] = [
     {
         type: "bot",
         message: 
-            "**b.** Apakah ada pola matematis atau geometris yang dapat membantu memodelkan pergerakan kapal? Dapatkah Anda mengidentifikasi hubungan antara kecepatan, arah, dan jarak?\n\n🔍 **Petunjuk:** Pikirkan tentang sistem koordinat Cartesian dan teorema Pythagoras.",
+            "**b.** Tuliskan konsep matematika yang relevan untuk menyelesaikan masalah ini! Jelaskan bagaimana konsep matematika tersebut dapat diterapkan dalam konteks ini!\n\n🔍 **Petunjuk:** Pikirkan tentang sistem koordinat Cartesian, vektor, dan nilai ekstrem (minimum).",
         icon: Bot,
         delay: 1500,
         hasAnswerButton: true,
         correctionData: {
             soal: "Pada pagi yang cerah dan angin sepoi-sepoi. Dua kapal, A dan B, memulai perjalanan mereka pada pukul 07.00. Pada saat itu, kapal A berada 60 mil tepat di sebelah timur kapal B. Kapal A berlayar lurus ke barat dengan kecepatan konstan 20 mil/jam. Kapal B berlayar ke arah tenggara dengan kecepatan konstan 30 mil/jam. Kapan jarak antara kedua kapal akan minimum?",
-            tahap: "Apakah ada pola matematis atau geometris yang dapat membantu memodelkan pergerakan kapal? Dapatkah Anda mengidentifikasi hubungan antara kecepatan, arah, dan jarak?",
-            kunciJawabanFile: "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/kuis/1755454949425-gcbwoht3e1.png",
+            tahap: "Tuliskan konsep matematika yang relevan untuk menyelesaikan masalah ini! Jelaskan bagaimana konsep matematika tersebut dapat diterapkan dalam konteks ini!",
+            kunciJawabanFile: "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/Soal%20Pretest/Postest%20Baru/Screenshot%202026-04-15%20at%2022.51.06.png",
             materi: "PRETEST SOAL 4",
             no: 2,
             aspekRubrik: "Pengenalan Pola"
@@ -366,14 +366,14 @@ const learningContent: LearningContent[] = [
     {
         type: "bot",
         message: 
-            "**c.** Buatlah representasi matematis yang menyederhanakan situasi. Misalnya, gunakan koordinat kartesius untuk merepresentasikan posisi kapal, dan abaikan persamaan yang menggambarkan pergerakan mereka. Abaikan faktor-faktor seperti arus laut atau perubahan kecepatan angin.\n\n📋 **Petunjuk:** Fokus pada komponen-komponen vektor kecepatan dan posisi.",
+            "**c.** Identifikasi informasi penting dan informasi yang tidak relevan dalam penyelesaian masalah di atas.\n\n📋 **Petunjuk:** Pisahkan data yang diperlukan untuk perhitungan dari informasi tambahan yang bersifat kontekstual.",
         icon: Bot,
         delay: 1800,
         hasAnswerButton: true,
         correctionData: {
             soal: "Pada pagi yang cerah dan angin sepoi-sepoi. Dua kapal, A dan B, memulai perjalanan mereka pada pukul 07.00. Pada saat itu, kapal A berada 60 mil tepat di sebelah timur kapal B. Kapal A berlayar lurus ke barat dengan kecepatan konstan 20 mil/jam. Kapal B berlayar ke arah tenggara dengan kecepatan konstan 30 mil/jam. Kapan jarak antara kedua kapal akan minimum?",
-            tahap: "Buatlah representasi matematis yang menyederhanakan situasi. Misalnya, gunakan koordinat kartesius untuk merepresentasikan posisi kapal, dan abaikan persamaan yang menggambarkan pergerakan mereka. Abaikan faktor-faktor seperti arus laut atau perubahan kecepatan angin.",
-            kunciJawabanFile: "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/kuis/1755454960549-qdabv24yy2.png",
+            tahap: "Identifikasi informasi penting dan informasi yang tidak relevan dalam penyelesaian masalah di atas.",
+            kunciJawabanFile: "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/Soal%20Pretest/Postest%20Baru/Screenshot%202026-04-15%20at%2022.51.11.png",
             materi: "PRETEST SOAL 4",
             no: 3,
             aspekRubrik: "Abstraksi"
@@ -382,14 +382,14 @@ const learningContent: LearningContent[] = [
     {
         type: "bot",
         message: 
-            "**d.** Rancang sebuah algoritma (langkah-langkah terstruktur) untuk menghitung jarak antara kedua kapal pada setiap waktu t. Gunakan algoritma tersebut untuk menentukan pada waktu t berapa jarak antara kedua kapal mencapai minimum. Anda mungkin perlu mencari cara untuk mengoptimalkan algoritma Anda agar lebih efisien.\n\n⚙️ **Petunjuk:** Gunakan kalkulus untuk mencari nilai minimum fungsi jarak.",
+            "**d.** Rancang sebuah algoritma (langkah-langkah terstruktur) untuk menghitung jarak antara kedua kapal pada setiap waktu. Gunakan algoritma tersebut untuk menentukan pada waktu berapa jarak antara kedua kapal mencapai minimum. Anda mungkin perlu mencari cara untuk mengoptimalkan algoritma Anda agar lebih efisien.\n\n⚙️ **Petunjuk:** Gunakan kalkulus untuk mencari nilai minimum fungsi jarak.",
         icon: Bot,
         delay: 2000,
         hasAnswerButton: true,
         correctionData: {
             soal: "Pada pagi yang cerah dan angin sepoi-sepoi. Dua kapal, A dan B, memulai perjalanan mereka pada pukul 07.00. Pada saat itu, kapal A berada 60 mil tepat di sebelah timur kapal B. Kapal A berlayar lurus ke barat dengan kecepatan konstan 20 mil/jam. Kapal B berlayar ke arah tenggara dengan kecepatan konstan 30 mil/jam. Kapan jarak antara kedua kapal akan minimum?",
-            tahap: "Rancang sebuah algoritma (langkah-langkah terstruktur) untuk menghitung jarak antara kedua kapal pada setiap waktu t. Gunakan algoritma tersebut untuk menentukan pada waktu t berapa jarak antara kedua kapal mencapai minimum. Anda mungkin perlu mencari cara untuk mengoptimalkan algoritma Anda agar lebih efisien.",
-            kunciJawabanFile: "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/kuis/1755454985863-424lkb9g5hm.png",
+            tahap: "Rancang sebuah algoritma (langkah-langkah terstruktur) untuk menghitung jarak antara kedua kapal pada setiap waktu. Gunakan algoritma tersebut untuk menentukan pada waktu berapa jarak antara kedua kapal mencapai minimum. Anda mungkin perlu mencari cara untuk mengoptimalkan algoritma Anda agar lebih efisien.",
+            kunciJawabanFile: "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/Soal%20Pretest/Postest%20Baru/Screenshot%202026-04-15%20at%2022.51.16.png",
             materi: "PRETEST SOAL 4",
             no: 4,
             aspekRubrik: "Algoritma"

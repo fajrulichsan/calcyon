@@ -63,7 +63,7 @@ import OpenAI from 'openai';
 import { NextResponse } from 'next/server';
 
 // Initialize OpenAI with API key from environment variables
-var apiKey = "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"
+var apiKey = process.env.OPENAI_API_KEY
 const openai = new OpenAI({
   apiKey: apiKey
  });
