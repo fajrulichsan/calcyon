@@ -1,4 +1,4 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 
 const supabaseUrl = 'https://ztxuemfkctluybbmkrzi.supabase.co';
@@ -20,6 +20,7 @@ export const GET = async () => {
             full_name
             )
         `)
+        .eq('is_delete', false)
         .order('user_id', { ascending: true })
         .order('no', { ascending: true });
   
@@ -41,3 +42,33 @@ export const GET = async () => {
   
     return NextResponse.json(formatted);
   };
+
+
+// Soft delete: tandai semua jawaban user untuk satu materi sebagai is_delete = true
+export const PATCH = async (req: NextRequest) => {
+  try {
+    const { user_id, materi_name } = await req.json();
+
+    if (!user_id || !materi_name) {
+      return NextResponse.json({ error: 'user_id dan materi_name wajib diisi' }, { status: 400 });
+    }
+
+    const { data, error } = await supabase
+      .from('exercise')
+      .update({ is_delete: true, updated_at: new Date().toISOString() })
+      .eq('user_id', user_id)
+      .eq('materi_name', materi_name)
+      .eq('is_delete', false)
+      .select('id');
+
+    if (error) {
+      console.error('Supabase soft delete error:', error);
+      return NextResponse.json({ error: 'Gagal menghapus data' }, { status: 500 });
+    }
+
+    return NextResponse.json({ deleted: data?.length || 0 });
+  } catch (err) {
+    console.error('Soft delete error:', err);
+    return NextResponse.json({ error: 'Invalid request' }, { status: 400 });
+  }
+};

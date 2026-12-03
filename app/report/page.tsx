@@ -16,6 +16,7 @@ import {
   Divider,
   Select,
   message,
+  Popconfirm,
   Row,
   Col,
 } from 'antd';
@@ -28,6 +29,7 @@ import {
   BookOutlined,
   DownloadOutlined,
   FilterOutlined,
+  DeleteOutlined,
 } from '@ant-design/icons';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
@@ -77,6 +79,7 @@ const ReportPage = () => {
   const [selectedMateri, setSelectedMateri] = useState<string>('');
   const [drawerVisible, setDrawerVisible] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [deletingKey, setDeletingKey] = useState<string | null>(null);
   const screens = useBreakpoint();
 
   const isMobile = !screens.md;
@@ -268,6 +271,51 @@ const ReportPage = () => {
   };
   
 
+  const handleSoftDelete = async (record: PivotedData) => {
+    const key = `${record.user_id}-${record.materi_name}`;
+    setDeletingKey(key);
+    try {
+      const res = await fetch('/api/report', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ user_id: record.user_id, materi_name: record.materi_name }),
+      });
+      const result = await res.json();
+      if (!res.ok) throw new Error(result.error || 'Gagal menghapus data');
+
+      // Hilangkan baris yang dihapus dari state tanpa reload
+      setRawData(prev =>
+        prev.filter(item => !(item.user_id === record.user_id && item.materi_name === record.materi_name))
+      );
+      message.success(`Data ${record.user_name} - ${record.materi_name} berhasil dihapus`);
+    } catch (error) {
+      console.error('Soft delete error:', error);
+      message.error('Gagal menghapus data');
+    } finally {
+      setDeletingKey(null);
+    }
+  };
+
+  const renderDeleteButton = (record: PivotedData) => (
+    <Popconfirm
+      title="Hapus data ini?"
+      description={`Semua jawaban ${record.user_name} untuk "${record.materi_name}" akan dihapus.`}
+      okText="Hapus"
+      cancelText="Batal"
+      okButtonProps={{ danger: true }}
+      onConfirm={() => handleSoftDelete(record)}
+    >
+      <Button
+        danger
+        size="small"
+        icon={<DeleteOutlined />}
+        loading={deletingKey === `${record.user_id}-${record.materi_name}`}
+      >
+        Hapus
+      </Button>
+    </Popconfirm>
+  );
+
   const clearFilters = () => {
     setSearch('');
     setSelectedMateri('');
@@ -342,6 +390,9 @@ const ReportPage = () => {
             Total: {getTotalPoints(record)} poin
           </Text>
         </div>
+        <div style={{ marginTop: 12 }}>
+          {renderDeleteButton(record)}
+        </div>
       </div>
       
       <Divider style={{ margin: '12px 0' }} />
@@ -415,6 +466,14 @@ const ReportPage = () => {
       key: 'soal_4',
       width: 250,
       render: (_: any, record: PivotedData) => renderJawaban(record.soal_4, record.point_4),
+    },
+    {
+      title: 'Aksi',
+      key: 'aksi',
+      fixed: 'right',
+      width: 110,
+      align: 'center',
+      render: (_: any, record: PivotedData) => renderDeleteButton(record),
     },
   ];
 
