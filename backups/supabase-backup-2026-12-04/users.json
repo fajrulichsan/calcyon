@@ -1,0 +1,569 @@
+[
+  {
+    "id": 1,
+    "full_name": "Khayfatul Nissa Ramadhany",
+    "email": "fajrul.ichsankamil@ai.astra.co.id",
+    "username": "isan",
+    "password": "123123",
+    "created_at": "2025-07-13T18:47:31.596+00:00",
+    "updated_at": "2025-07-13T18:47:32.588664+00:00"
+  },
+  {
+    "id": 2,
+    "full_name": "Daffa Safra",
+    "email": "agit2@gmail.com",
+    "username": "Kamil",
+    "password": "123123",
+    "created_at": "2025-07-13T18:49:33.327+00:00",
+    "updated_at": "2025-07-13T18:49:34.263439+00:00"
+  },
+  {
+    "id": 3,
+    "full_name": "Ega Marta",
+    "email": "agit@gmail.com",
+    "username": "Super Admin",
+    "password": "123123",
+    "created_at": "2025-07-13T18:55:33.466+00:00",
+    "updated_at": "2025-07-13T18:55:34.405575+00:00"
+  },
+  {
+    "id": 4,
+    "full_name": "Khayfatul Nissa Ramadhany",
+    "email": "fajrul@gmail.com",
+    "username": "budi@example.com",
+    "password": "123123",
+    "created_at": "2025-07-13T19:12:12.79+00:00",
+    "updated_at": "2025-07-13T19:12:13.726968+00:00"
+  },
+  {
+    "id": 5,
+    "full_name": "Fajrul",
+    "email": "isan@gmail.com",
+    "username": "Isan",
+    "password": "123123",
+    "created_at": "2025-07-13T19:16:00.272+00:00",
+    "updated_at": "2025-07-13T19:16:00.411046+00:00"
+  },
+  {
+    "id": 6,
+    "full_name": "Lussy Midani Rizki",
+    "email": "lussymidani@gmail.com",
+    "username": "lussy",
+    "password": "Lussy@2025",
+    "created_at": "2025-07-13T19:19:37.104+00:00",
+    "updated_at": "2025-07-13T19:19:37.369531+00:00"
+  },
+  {
+    "id": 7,
+    "full_name": "Fajrul",
+    "email": "fajrulichsan0208@gmail.com",
+    "username": "fajrulichsan0208@gmail.com",
+    "password": "123123",
+    "created_at": "2025-07-18T01:08:09.667+00:00",
+    "updated_at": "2025-07-18T01:08:09.774206+00:00"
+  },
+  {
+    "id": 8,
+    "full_name": "Kjl",
+    "email": "ikjlnaa@gmail.com",
+    "username": "ikjlnaa@gmail.com",
+    "password": "120701",
+    "created_at": "2025-07-27T14:50:00.339+00:00",
+    "updated_at": "2025-07-27T14:50:00.957136+00:00"
+  },
+  {
+    "id": 9,
+    "full_name": "Roy Hasanuddin",
+    "email": "barudo2014@gmail.com",
+    "username": "royhasanuddin",
+    "password": "Pekanbaru01",
+    "created_at": "2025-07-27T15:38:28.1+00:00",
+    "updated_at": "2025-07-27T15:38:29.145423+00:00"
+  },
+  {
+    "id": 10,
+    "full_name": "Lulusasn",
+    "email": "lulusasn.25@gmail.com",
+    "username": "firmansyah",
+    "password": "12345678",
+    "created_at": "2025-07-27T18:00:02.131+00:00",
+    "updated_at": "2025-07-27T18:00:02.652901+00:00"
+  },
+  {
+    "id": 11,
+    "full_name": "daffa safra",
+    "email": "silentroar77@gmail.com",
+    "username": "zanakkk",
+    "password": "Catur2013",
+    "created_at": "2025-07-27T18:00:31.081+00:00",
+    "updated_at": "2025-07-27T18:00:30.003444+00:00"
+  },
+  {
+    "id": 12,
+    "full_name": "Adinda Khairani Zulham",
+    "email": "khairanidinda15@gmail.com",
+    "username": "@adinda_15_",
+    "password": "adinda15",
+    "created_at": "2025-12-02T07:54:52.213+00:00",
+    "updated_at": "2025-12-02T07:54:54.023211+00:00"
+  },
+  {
+    "id": 13,
+    "full_name": "nahdi ihksan",
+    "email": "ihksanganteng22@gmail.com",
+    "username": "nahdi ihksan",
+    "password": "Sanz123",
+    "created_at": "2025-12-02T07:54:54.777+00:00",
+    "updated_at": "2025-12-02T07:54:55.538242+00:00"
+  },
+  {
+    "id": 14,
+    "full_name": "Hasnida Rahmawati",
+    "email": "hasnidarahmawati3@gmail.com",
+    "username": "Hasnida Rahmawati",
+    "password": "adnin12345",
+    "created_at": "2025-12-02T07:54:59.733+00:00",
+    "updated_at": "2025-12-02T07:55:00.335985+00:00"
+  },
+  {
+    "id": 15,
+    "full_name": "Suci Salsabila",
+    "email": "salsabilasuci208@gmail.com",
+    "username": "Salsabila",
+    "password": "salsabil13",
+    "created_at": "2025-12-02T07:56:26.266+00:00",
+    "updated_at": "2025-12-02T07:55:09.685983+00:00"
+  },
+  {
+    "id": 16,
+    "full_name": "chalisa",
+    "email": "chlsfkrth30@gmail.com",
+    "username": "chalisa",
+    "password": "301022",
+    "created_at": "2025-12-02T07:55:12.168+00:00",
+    "updated_at": "2025-12-02T07:55:12.770979+00:00"
+  },
+  {
+    "id": 17,
+    "full_name": "IRFANIA AMMARIYAH",
+    "email": "irfaniaammariyah@gmail.com",
+    "username": "Fania",
+    "password": "rklx9122",
+    "created_at": "2025-12-02T07:55:43.366+00:00",
+    "updated_at": "2025-12-02T07:55:43.585662+00:00"
+  },
+  {
+    "id": 18,
+    "full_name": "Riskha Amaliah",
+    "email": "amaliahriskha2@gmail.com",
+    "username": "amaliah",
+    "password": "11133302",
+    "created_at": "2025-12-02T07:55:51.854+00:00",
+    "updated_at": "2025-12-02T07:55:52.442006+00:00"
+  },
+  {
+    "id": 19,
+    "full_name": "nadine yudia fakhira",
+    "email": "nadineyudiafakhira@gmail.com",
+    "username": "nadineyf",
+    "password": "tentangadin",
+    "created_at": "2025-12-02T07:56:07.62+00:00",
+    "updated_at": "2025-12-02T07:56:07.770478+00:00"
+  },
+  {
+    "id": 20,
+    "full_name": "ANIS NATSYA",
+    "email": "tasyaaaaniss@gmail.com",
+    "username": "anisnatasya",
+    "password": "tasya23anis",
+    "created_at": "2025-12-02T07:56:28.483+00:00",
+    "updated_at": "2025-12-02T07:56:27.961805+00:00"
+  },
+  {
+    "id": 21,
+    "full_name": "ZAHRA MEYDIPA ILMINA",
+    "email": "zahranadine927@gmail.com",
+    "username": "jaraaa",
+    "password": "jaraa120925",
+    "created_at": "2025-12-02T07:56:31.527+00:00",
+    "updated_at": "2025-12-02T07:56:30.816782+00:00"
+  },
+  {
+    "id": 22,
+    "full_name": "Dwi fatimah zahra",
+    "email": "dwifatimahzahra@gmail.com",
+    "username": "Araa",
+    "password": "ara 12345",
+    "created_at": "2025-12-02T07:56:31.191+00:00",
+    "updated_at": "2025-12-02T07:56:32.070375+00:00"
+  },
+  {
+    "id": 23,
+    "full_name": "meiarsyykansaa",
+    "email": "annisameiarsyka@gmail.com",
+    "username": "meiarsyykansaa",
+    "password": "annisamei",
+    "created_at": "2025-12-02T07:56:36.963+00:00",
+    "updated_at": "2025-12-02T07:56:37.186587+00:00"
+  },
+  {
+    "id": 24,
+    "full_name": "Putri ramadhani",
+    "email": "putriramadhani6310@gmail.com",
+    "username": "Putri ramadhani",
+    "password": "031026",
+    "created_at": "2025-12-02T07:56:47.512+00:00",
+    "updated_at": "2025-12-02T07:56:49.216165+00:00"
+  },
+  {
+    "id": 25,
+    "full_name": "Nurfadilla",
+    "email": "nurfadillawavi@gmail.com",
+    "username": "Wavi",
+    "password": "dilla301006",
+    "created_at": "2025-12-02T07:56:50.767+00:00",
+    "updated_at": "2025-12-02T07:56:52.599676+00:00"
+  },
+  {
+    "id": 26,
+    "full_name": "Neliya",
+    "email": "mijakeenhy@gmail.com",
+    "username": "Naura",
+    "password": "18desember2006",
+    "created_at": "2025-12-02T07:56:56.774+00:00",
+    "updated_at": "2025-12-02T07:56:57.028896+00:00"
+  },
+  {
+    "id": 27,
+    "full_name": "Winda Ramadhani Syafitri",
+    "email": "windaramadhanisyafitri@gmail.com",
+    "username": "Syafitri",
+    "password": "winda@04",
+    "created_at": "2025-12-02T07:57:01.817+00:00",
+    "updated_at": "2025-12-02T07:57:02.056043+00:00"
+  },
+  {
+    "id": 28,
+    "full_name": "Sinta",
+    "email": "sintasinta7184@gmail.com",
+    "username": "Sinta lestari",
+    "password": "T3QSSn84Lp4cZDN",
+    "created_at": "2025-12-02T07:57:02.95+00:00",
+    "updated_at": "2025-12-02T07:57:04.211577+00:00"
+  },
+  {
+    "id": 29,
+    "full_name": "Putri Nurcahyanti",
+    "email": "putrinurcahyanti289@gmail.com",
+    "username": "Nurcahyanti",
+    "password": "puputt",
+    "created_at": "2025-12-02T07:57:04.638+00:00",
+    "updated_at": "2025-12-02T07:57:04.28894+00:00"
+  },
+  {
+    "id": 30,
+    "full_name": "Suci Yusrina",
+    "email": "suciyusrina985@gmail.com",
+    "username": "suciyusrina",
+    "password": "12510521138",
+    "created_at": "2025-12-02T07:57:07.269+00:00",
+    "updated_at": "2025-12-02T07:57:07.548647+00:00"
+  },
+  {
+    "id": 31,
+    "full_name": "Risky Suci Rahmadani",
+    "email": "riskysucirahmadani@gmail.com",
+    "username": "Risky Suci Rahmadani",
+    "password": "Pmtkiki21",
+    "created_at": "2025-12-02T07:57:07.996+00:00",
+    "updated_at": "2025-12-02T07:57:09.950844+00:00"
+  },
+  {
+    "id": 32,
+    "full_name": "NADIA",
+    "email": "nadianadin429@gmail.com",
+    "username": "Nadiaaa_",
+    "password": "anggur14purple",
+    "created_at": "2025-12-02T07:57:27.886+00:00",
+    "updated_at": "2025-12-02T07:57:28.994088+00:00"
+  },
+  {
+    "id": 33,
+    "full_name": "Khadafy Mahendra",
+    "email": "khadafymahendra837@gmail.com",
+    "username": "Khadafy Mahendra",
+    "password": "Ayampotong@123",
+    "created_at": "2025-12-02T07:58:18.789+00:00",
+    "updated_at": "2025-12-02T07:58:20.048024+00:00"
+  },
+  {
+    "id": 37,
+    "full_name": "Pramita Devi Putriani",
+    "email": "pramitaputri2903@gmail.com",
+    "username": "12510520168",
+    "password": "pramita29",
+    "created_at": "2025-12-03T05:01:16.394+00:00",
+    "updated_at": "2025-12-03T05:01:16.856667+00:00"
+  },
+  {
+    "id": 38,
+    "full_name": "Kazilla Elsy Yanda",
+    "email": "kazillaelsyyanda@gmail.com",
+    "username": "Kazilla Elsy Yanda",
+    "password": "Kazilla17",
+    "created_at": "2025-12-03T05:01:25.921+00:00",
+    "updated_at": "2025-12-03T05:01:27.012686+00:00"
+  },
+  {
+    "id": 39,
+    "full_name": "kaisyah hamdani putri",
+    "email": "kaisyahhamdaniputri@gmail.com",
+    "username": "putri",
+    "password": "kaisyah28",
+    "created_at": "2025-12-03T05:01:35.008+00:00",
+    "updated_at": "2025-12-03T05:01:35.469716+00:00"
+  },
+  {
+    "id": 40,
+    "full_name": "khairin azda",
+    "email": "azdakhairin@gmail.com",
+    "username": "khairinazda",
+    "password": "namakuririn0904",
+    "created_at": "2025-12-03T05:01:36.809+00:00",
+    "updated_at": "2025-12-03T05:01:37.167364+00:00"
+  },
+  {
+    "id": 41,
+    "full_name": "PRIZA JUNISTIA NINGSIH",
+    "email": "hpsl91907@gmail.con",
+    "username": "PRIZA JUNISTIA NINGSIH",
+    "password": "PrizaJN2828",
+    "created_at": "2025-12-03T04:58:45.631+00:00",
+    "updated_at": "2025-12-03T05:01:38.715887+00:00"
+  },
+  {
+    "id": 42,
+    "full_name": "Sovi Nurhasanah",
+    "email": "sofinurhasanah160@gmail.com",
+    "username": "Nurhasanah",
+    "password": "SOVI2627",
+    "created_at": "2025-12-03T05:01:37.012+00:00",
+    "updated_at": "2025-12-03T05:01:39.289237+00:00"
+  },
+  {
+    "id": 43,
+    "full_name": "M. Alqo Fikron Sapar",
+    "email": "m.alqofikron@gmail.com",
+    "username": "Alqo",
+    "password": "fritzyJKT48!",
+    "created_at": "2025-12-03T05:01:39.753+00:00",
+    "updated_at": "2025-12-03T05:01:40.921434+00:00"
+  },
+  {
+    "id": 44,
+    "full_name": "YUMNA KARIMA",
+    "email": "yumakarima8@gmail.com",
+    "username": "YUMNA KARIMA",
+    "password": "givano13",
+    "created_at": "2025-12-03T05:01:46.495+00:00",
+    "updated_at": "2025-12-03T05:01:46.50244+00:00"
+  },
+  {
+    "id": 45,
+    "full_name": "Elsa Armilda",
+    "email": "elsaarmilda6@gmail.com",
+    "username": "Elsa Armilda",
+    "password": "061212",
+    "created_at": "2025-12-03T05:01:51.465+00:00",
+    "updated_at": "2025-12-03T05:01:51.68853+00:00"
+  },
+  {
+    "id": 46,
+    "full_name": "Putri Salsabila",
+    "email": "pejuangosnastronomi@gmail.com",
+    "username": "Putri salsa",
+    "password": "123456",
+    "created_at": "2025-12-03T05:01:56.497+00:00",
+    "updated_at": "2025-12-03T05:01:57.865598+00:00"
+  },
+  {
+    "id": 47,
+    "full_name": "Niha Safitri",
+    "email": "nihasafitri17@gmail.com",
+    "username": "Nihasafitri",
+    "password": "niha1912",
+    "created_at": "2025-12-03T05:01:57.884+00:00",
+    "updated_at": "2025-12-03T05:01:59.413398+00:00"
+  },
+  {
+    "id": 48,
+    "full_name": "Muhammad Ridho Al-Masykuri",
+    "email": "ilahiridho2007@gmail.com",
+    "username": "Ridhoo.",
+    "password": "Ridho07*#",
+    "created_at": "2025-12-03T05:01:59.39+00:00",
+    "updated_at": "2025-12-03T05:01:59.648038+00:00"
+  },
+  {
+    "id": 49,
+    "full_name": "nayla Durratul hanifah",
+    "email": "12510521748@students.uin-suska.ac.id",
+    "username": "12510521748@students.uin-suska.ac.id",
+    "password": "jenong89",
+    "created_at": "2025-12-03T05:02:47.17+00:00",
+    "updated_at": "2025-12-03T05:02:47.322324+00:00"
+  },
+  {
+    "id": 50,
+    "full_name": "Nadia Amanda",
+    "email": "nadiaamanda1802@gmail.com",
+    "username": "Amanda",
+    "password": "nadia1105",
+    "created_at": "2025-12-03T05:02:47.909+00:00",
+    "updated_at": "2025-12-03T05:02:48.944096+00:00"
+  },
+  {
+    "id": 51,
+    "full_name": "Dinda Avrellia",
+    "email": "12510521689@students.uin-suska.ac.id",
+    "username": "Dinda Avrellia",
+    "password": "Avrellia200707",
+    "created_at": "2025-12-03T05:03:16.38+00:00",
+    "updated_at": "2025-12-03T05:03:15.115974+00:00"
+  },
+  {
+    "id": 52,
+    "full_name": "Khyra Najla Robbiha",
+    "email": "12510521639@students.uin-suska.ac.id",
+    "username": "kynaj16",
+    "password": "Syinajsya81",
+    "created_at": "2025-12-03T05:03:35.038+00:00",
+    "updated_at": "2025-12-03T05:03:34.993282+00:00"
+  },
+  {
+    "id": 53,
+    "full_name": "Annisa Azzahra r",
+    "email": "12510521955@students.uin-suska.ac.id",
+    "username": "Annisa Azzahra r",
+    "password": "annisaxreygan",
+    "created_at": "2025-12-03T05:03:47.061+00:00",
+    "updated_at": "2025-12-03T05:03:47.264129+00:00"
+  },
+  {
+    "id": 54,
+    "full_name": "Nur Anita",
+    "email": "nuranitacb24@gmail.com",
+    "username": "Nur Anita",
+    "password": "mandau24",
+    "created_at": "2025-12-03T05:03:56.89+00:00",
+    "updated_at": "2025-12-03T05:03:57.178966+00:00"
+  },
+  {
+    "id": 55,
+    "full_name": "fiskaajengdewipuspita@gmail.com",
+    "email": "fiskadewipuspita@gmail.com",
+    "username": "Fiska Ajeng",
+    "password": "sayacantik",
+    "created_at": "2025-12-03T05:04:18.988+00:00",
+    "updated_at": "2025-12-03T05:04:19.691196+00:00"
+  },
+  {
+    "id": 57,
+    "full_name": "Saldatang",
+    "email": "saldagirl6218@gmail.com",
+    "username": "Saldatang*123#",
+    "password": "saldatang*123#",
+    "created_at": "2025-12-03T05:04:59.888+00:00",
+    "updated_at": "2025-12-03T05:04:58.289787+00:00"
+  },
+  {
+    "id": 58,
+    "full_name": "Rodiatul",
+    "email": "rodiatulaulia0@gmail.com",
+    "username": "Aulia",
+    "password": "raffa winata",
+    "created_at": "2025-12-03T05:05:49.066+00:00",
+    "updated_at": "2025-12-03T05:05:48.495817+00:00"
+  },
+  {
+    "id": 59,
+    "full_name": "Izharotul Dini",
+    "email": "izharatuldini@gmail.com",
+    "username": "Izharotul Dini",
+    "password": "091106",
+    "created_at": "2025-12-03T05:06:22.07+00:00",
+    "updated_at": "2025-12-03T05:06:22.766573+00:00"
+  },
+  {
+    "id": 60,
+    "full_name": "Raka Ilham Sapta Pratama",
+    "email": "raka7999@gmail.com",
+    "username": "Raka",
+    "password": "raka@@",
+    "created_at": "2025-12-03T05:14:46.556+00:00",
+    "updated_at": "2025-12-03T05:14:47.258627+00:00"
+  },
+  {
+    "id": 61,
+    "full_name": "Aini Nazifahi",
+    "email": "aininazifah8@gmail.com",
+    "username": "Aini Nazifah",
+    "password": "ainipmt",
+    "created_at": "2025-12-09T08:13:07.541+00:00",
+    "updated_at": "2025-12-09T08:12:08.650641+00:00"
+  },
+  {
+    "id": 62,
+    "full_name": "AINI NAZIFAH",
+    "email": "aininazifah775@gmail.com",
+    "username": "AINI NAZIFAH",
+    "password": "ainipmt",
+    "created_at": "2025-12-09T08:20:59.385+00:00",
+    "updated_at": "2025-12-09T08:20:00.455267+00:00"
+  },
+  {
+    "id": 63,
+    "full_name": "Sekar Sheira Giva Faviandha",
+    "email": "sheirasekar3@gmail.com",
+    "username": "12510520179",
+    "password": "070607",
+    "created_at": "2025-12-10T03:03:50.003+00:00",
+    "updated_at": "2025-12-10T03:03:50.230163+00:00"
+  },
+  {
+    "id": 64,
+    "full_name": "Ladya Rista",
+    "email": "ladyarista625@gmail.com",
+    "username": "Rista",
+    "password": "laladd12",
+    "created_at": "2025-12-10T03:05:58.954+00:00",
+    "updated_at": "2025-12-10T03:06:00.227868+00:00"
+  },
+  {
+    "id": 65,
+    "full_name": "Nihasafitri",
+    "email": "nihasafitri@gmail.com",
+    "username": "12510521721",
+    "password": "niha1912",
+    "created_at": "2025-12-10T03:06:07.961+00:00",
+    "updated_at": "2025-12-10T03:06:09.012716+00:00"
+  },
+  {
+    "id": 66,
+    "full_name": "Molli Wahyuni",
+    "email": "whykpr@gmail.com",
+    "username": "molliwahyuni",
+    "password": "Mw214444",
+    "created_at": "2026-02-13T10:00:28.747+00:00",
+    "updated_at": "2026-02-13T10:00:29.685448+00:00"
+  },
+  {
+    "id": 67,
+    "full_name": "Zubaidah ida",
+    "email": "zubaidah.amir@uin-suska.ac.id",
+    "username": "zubaidah",
+    "password": "zubaidah81",
+    "created_at": "2026-02-22T06:49:40.854+00:00",
+    "updated_at": "2026-02-22T06:49:41.385281+00:00"
+  }
+]

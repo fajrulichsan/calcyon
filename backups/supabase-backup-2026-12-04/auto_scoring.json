@@ -1,0 +1,867 @@
+[
+  {
+    "id": 18,
+    "nama": "Malikul Mulki",
+    "jawaban": null,
+    "image_urls": [
+      "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/koreksi/1754817785574-46ju2w5vn3p.jpg",
+      "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/koreksi/1754817811404-xth5rpnchf8.jpg",
+      "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/koreksi/1754817829671-uyipyofwox.jpg"
+    ],
+    "score": {
+      "items": [
+        {
+          "wot": 95,
+          "wou": 90,
+          "subSoal": "1a"
+        },
+        {
+          "wot": 95,
+          "wou": 90,
+          "subSoal": "1b"
+        },
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "2a"
+        },
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "2b"
+        },
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "3a"
+        },
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "3b"
+        },
+        {
+          "wot": 85,
+          "wou": 80,
+          "subSoal": "4a"
+        },
+        {
+          "wot": 85,
+          "wou": 80,
+          "subSoal": "4b"
+        },
+        {
+          "wot": 80,
+          "wou": 75,
+          "subSoal": "4c"
+        }
+      ],
+      "level": "Quantitative",
+      "maxScore": null,
+      "totalScore": null,
+      "analisisWoT": "Penyajian data dan perhitungan umumnya tepat.",
+      "analisisWoU": "Pemahaman terhadap data dan penyebab umumnya baik, namun penjelasan bisa lebih mendalam.",
+      "averageScore": 86.5,
+      "analisisCapaian": "Siswa telah mencapai penguasaan sebagian besar konsep dengan baik, namun masih perlu pendalaman pada analisis perbandingan (4c)."
+    },
+    "submitted_at": "2025-08-10T18:55:17.925+00:00"
+  },
+  {
+    "id": 14,
+    "nama": "Taufan Rizkiyana",
+    "jawaban": null,
+    "image_urls": [
+      "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/koreksi/1754817251985-v15jgp6jpsd.jpg",
+      "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/koreksi/1754817266588-1atyb03n3hy.jpg",
+      "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/koreksi/1754817296109-m0wh3grbwaf.jpg"
+    ],
+    "score": {
+      "items": [
+        {
+          "wot": 95,
+          "wou": 90,
+          "subSoal": "1a"
+        },
+        {
+          "wot": 95,
+          "wou": 90,
+          "subSoal": "1b"
+        },
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "2a"
+        },
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "2b"
+        },
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "3a"
+        },
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "3b"
+        },
+        {
+          "wot": 85,
+          "wou": 80,
+          "subSoal": "4a"
+        },
+        {
+          "wot": 85,
+          "wou": 80,
+          "subSoal": "4b"
+        },
+        {
+          "wot": 80,
+          "wou": 75,
+          "subSoal": "4c"
+        }
+      ],
+      "level": "Analytical",
+      "maxScore": 900,
+      "totalScore": 855,
+      "analisisWoT": "Penyajian data dan informasi sangat baik, menunjukkan pemahaman yang mendalam.",
+      "analisisWoU": "Pemahaman terhadap makna data dan interpretasi sangat baik, dengan penjelasan yang jelas dan tepat.",
+      "averageScore": 95,
+      "analisisCapaian": "Siswa telah mencapai penguasaan yang sangat baik dalam mendeskripsikan dan menganalisis data statistik. Semua aspek dijawab dengan lengkap dan benar."
+    },
+    "submitted_at": "2025-08-10T18:54:39.87+00:00"
+  },
+  {
+    "id": 13,
+    "nama": "Gavin Praditya Datjie",
+    "jawaban": null,
+    "image_urls": [
+      "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/koreksi/1754817095718-90ggy3uf7km.jpg",
+      "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/koreksi/1754817110242-42topl0ggu4.jpg",
+      "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/koreksi/1754817128686-83rgf8wdd6s.jpg"
+    ],
+    "score": {
+      "items": [
+        {
+          "wot": 95,
+          "wou": 90,
+          "subSoal": "1a"
+        },
+        {
+          "wot": 95,
+          "wou": 90,
+          "subSoal": "1b"
+        },
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "2a"
+        },
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "2b"
+        },
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "3a"
+        },
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "3b"
+        },
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "4a"
+        },
+        {
+          "wot": 85,
+          "wou": 80,
+          "subSoal": "4b"
+        },
+        {
+          "wot": 85,
+          "wou": 80,
+          "subSoal": "4c"
+        }
+      ],
+      "level": "Quantitative",
+      "maxScore": null,
+      "totalScore": null,
+      "analisisWoT": "Penyajian data dan informasi sudah sangat baik, namun bisa lebih detail.",
+      "analisisWoU": "Pemahaman terhadap data dan penjelasan sudah baik, namun bisa lebih mendalam.",
+      "averageScore": 87.5,
+      "analisisCapaian": "Siswa telah mencapai penguasaan sebagian besar konsep dengan baik, namun penjelasan bisa lebih diperinci untuk mencapai level Analytical."
+    },
+    "submitted_at": "2025-08-10T18:56:47.019+00:00"
+  },
+  {
+    "id": 12,
+    "nama": "Adlan Faeyza Alkadipa",
+    "jawaban": null,
+    "image_urls": [
+      "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/koreksi/1754816011916-5uwvrlxipxv.jpg",
+      "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/koreksi/1754816029320-d532i325uw.jpg",
+      "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/koreksi/1754816047406-lvk6imnqkbn.jpg"
+    ],
+    "score": {
+      "items": [
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "1a"
+        },
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "1b"
+        },
+        {
+          "wot": 95,
+          "wou": 90,
+          "subSoal": "2a"
+        },
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "2b"
+        },
+        {
+          "wot": 85,
+          "wou": 80,
+          "subSoal": "3a"
+        },
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "3b"
+        },
+        {
+          "wot": 95,
+          "wou": 90,
+          "subSoal": "4a"
+        },
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "4b"
+        },
+        {
+          "wot": 85,
+          "wou": 80,
+          "subSoal": "4c"
+        }
+      ],
+      "level": "Quantitative",
+      "maxScore": 900,
+      "totalScore": 805,
+      "analisisWoT": "Penyajian data dan langkah-langkah umumnya tepat dan jelas.",
+      "analisisWoU": "Pemahaman terhadap data dan interpretasi umumnya baik, meskipun ada ruang untuk penjelasan lebih mendalam.",
+      "averageScore": 89.44,
+      "analisisCapaian": "Siswa telah mencapai penguasaan sebagian besar konsep dengan baik, namun ada beberapa penjelasan yang bisa lebih diperinci."
+    },
+    "submitted_at": "2025-08-10T18:54:15.673+00:00"
+  },
+  {
+    "id": 20,
+    "nama": "Ranin Ghiya Hidayah",
+    "jawaban": null,
+    "image_urls": [
+      "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/koreksi/1754818527197-1ytfffge3xjh.jpg",
+      "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/koreksi/1754818555610-l3bbfi0qwt.jpg",
+      "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/koreksi/1754818569949-w9r8xnifjxr.jpg",
+      "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/koreksi/1754818588791-5bcd5k2mlt6.jpg"
+    ],
+    "score": {
+      "items": [
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "1a"
+        },
+        {
+          "wot": 85,
+          "wou": 80,
+          "subSoal": "1b"
+        },
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "2a"
+        },
+        {
+          "wot": 80,
+          "wou": 75,
+          "subSoal": "2b"
+        },
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "3a"
+        },
+        {
+          "wot": 85,
+          "wou": 80,
+          "subSoal": "3b"
+        },
+        {
+          "wot": 85,
+          "wou": 80,
+          "subSoal": "4a"
+        },
+        {
+          "wot": 80,
+          "wou": 75,
+          "subSoal": "4b"
+        },
+        {
+          "wot": 75,
+          "wou": 70,
+          "subSoal": "4c"
+        }
+      ],
+      "level": "Quantitative",
+      "maxScore": null,
+      "totalScore": null,
+      "analisisWoT": "WoT cukup baik, sebagian besar penyajian data relevan dan sesuai.",
+      "analisisWoU": "WoU cukup baik, tetapi beberapa penjelasan kurang mendalam dan detail.",
+      "averageScore": 81.5,
+      "analisisCapaian": "Siswa telah mencapai penguasaan sebagian besar konsep, namun masih perlu pendalaman pada bagian analisis dan interpretasi data (4c)."
+    },
+    "submitted_at": "2025-08-10T15:50:01.596+00:00"
+  },
+  {
+    "id": 15,
+    "nama": "Khairul Barkah",
+    "jawaban": null,
+    "image_urls": [
+      "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/koreksi/1754817360150-c8ievclc1j.jpg",
+      "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/koreksi/1754817379883-o8qkcrj52ld.jpg"
+    ],
+    "score": {
+      "items": [
+        {
+          "wot": 85,
+          "wou": 80,
+          "subSoal": "1a"
+        },
+        {
+          "wot": 80,
+          "wou": 75,
+          "subSoal": "1b"
+        },
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "2a"
+        },
+        {
+          "wot": 85,
+          "wou": 80,
+          "subSoal": "2b"
+        },
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "3a"
+        },
+        {
+          "wot": 80,
+          "wou": 75,
+          "subSoal": "3b"
+        },
+        {
+          "wot": 85,
+          "wou": 80,
+          "subSoal": "4a"
+        },
+        {
+          "wot": 80,
+          "wou": 75,
+          "subSoal": "4b"
+        },
+        {
+          "wot": 75,
+          "wou": 70,
+          "subSoal": "4c"
+        }
+      ],
+      "level": "Quantitative",
+      "maxScore": null,
+      "totalScore": null,
+      "analisisWoT": "WoT cukup baik, tetapi ada beberapa bagian yang kurang detail.",
+      "analisisWoU": "WoU juga cukup baik, tetapi kurang menunjukkan pemahaman mendalam terhadap makna data.",
+      "averageScore": 83.33,
+      "analisisCapaian": "Siswa telah mencapai penguasaan sebagian besar konsep, namun masih perlu pendalaman pada bagian analisis penyebab dan interpretasi data."
+    },
+    "submitted_at": "2025-08-10T17:10:20.206+00:00"
+  },
+  {
+    "id": 19,
+    "nama": "Annisa Ulumna Anindya",
+    "jawaban": null,
+    "image_urls": [
+      "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/koreksi/1754818344485-8w7sly54x2k.jpg",
+      "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/koreksi/1754818386890-vn6idwqdjii.jpg",
+      "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/koreksi/1754818409798-05tx4grn4zlu.jpg"
+    ],
+    "score": {
+      "items": [
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "1a"
+        },
+        {
+          "wot": 85,
+          "wou": 80,
+          "subSoal": "1b"
+        },
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "2a"
+        },
+        {
+          "wot": 80,
+          "wou": 75,
+          "subSoal": "2b"
+        },
+        {
+          "wot": 90,
+          "wou": 90,
+          "subSoal": "3a"
+        },
+        {
+          "wot": 85,
+          "wou": 80,
+          "subSoal": "3b"
+        },
+        {
+          "wot": 85,
+          "wou": 80,
+          "subSoal": "4a"
+        },
+        {
+          "wot": 80,
+          "wou": 75,
+          "subSoal": "4b"
+        },
+        {
+          "wot": 75,
+          "wou": 70,
+          "subSoal": "4c"
+        }
+      ],
+      "level": "Quantitative",
+      "maxScore": null,
+      "totalScore": null,
+      "analisisWoT": "WoT cukup baik, sebagian besar penyajian data relevan dan tepat.",
+      "analisisWoU": "WoU baik, tetapi beberapa penjelasan kurang mendalam dan detail.",
+      "averageScore": 80.56,
+      "analisisCapaian": "Siswa telah mencapai penguasaan sebagian besar konsep, namun masih perlu pendalaman pada bagian analisis data (4c)."
+    },
+    "submitted_at": "2025-08-10T17:11:12.329+00:00"
+  },
+  {
+    "id": 21,
+    "nama": "Asifa",
+    "jawaban": null,
+    "image_urls": [
+      "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/koreksi/1754818656715-nafxaj857dm.jpg",
+      "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/koreksi/1754818680427-h25duc0vr9.jpg",
+      "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/koreksi/1754818707696-a84kplsxivc.jpg"
+    ],
+    "score": {
+      "items": [
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "1a"
+        },
+        {
+          "wot": 85,
+          "wou": 80,
+          "subSoal": "1b"
+        },
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "2a"
+        },
+        {
+          "wot": 80,
+          "wou": 75,
+          "subSoal": "2b"
+        },
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "3a"
+        },
+        {
+          "wot": 85,
+          "wou": 80,
+          "subSoal": "3b"
+        },
+        {
+          "wot": 85,
+          "wou": 80,
+          "subSoal": "4a"
+        },
+        {
+          "wot": 80,
+          "wou": 75,
+          "subSoal": "4b"
+        }
+      ],
+      "level": "Quantitative",
+      "maxScore": null,
+      "totalScore": null,
+      "analisisWoT": "WoT cukup baik, sebagian besar penyajian data relevan dan akurat.",
+      "analisisWoU": "WoU baik, tetapi beberapa penjelasan kurang mendalam dan detail.",
+      "averageScore": 83.5,
+      "analisisCapaian": "Siswa telah mencapai penguasaan sebagian besar konsep, tetapi masih perlu pendalaman pada bagian analisis dan penjelasan detail."
+    },
+    "submitted_at": "2025-08-10T18:43:47.671+00:00"
+  },
+  {
+    "id": 17,
+    "nama": "Radita Nurfallah",
+    "jawaban": null,
+    "image_urls": [
+      "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/koreksi/1754817672370-one8lgs38ei.jpg",
+      "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/koreksi/1754817693154-ysxmoyookv.jpg",
+      "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/koreksi/1754817718582-x9ylp0nfie.jpg"
+    ],
+    "score": {
+      "items": [
+        {
+          "wot": 95,
+          "wou": 90,
+          "subSoal": "1a"
+        },
+        {
+          "wot": 95,
+          "wou": 90,
+          "subSoal": "1b"
+        },
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "2a"
+        },
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "2b"
+        },
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "3a"
+        },
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "3b"
+        },
+        {
+          "wot": 85,
+          "wou": 80,
+          "subSoal": "4a"
+        },
+        {
+          "wot": 85,
+          "wou": 80,
+          "subSoal": "4b"
+        },
+        {
+          "wot": 80,
+          "wou": 75,
+          "subSoal": "4c"
+        }
+      ],
+      "level": "Quantitative",
+      "maxScore": 900,
+      "totalScore": 805,
+      "analisisWoT": "Penyajian data dan informasi sudah sangat baik, namun bisa ditingkatkan dengan lebih banyak detail.",
+      "analisisWoU": "Pemahaman terhadap data dan konteksnya sudah baik, namun penjelasan bisa lebih mendalam.",
+      "averageScore": 89.44,
+      "analisisCapaian": "Siswa telah mencapai penguasaan sebagian besar konsep dengan baik, namun ada beberapa bagian yang bisa diperjelas lebih lanjut."
+    },
+    "submitted_at": "2025-08-10T18:56:16.167+00:00"
+  },
+  {
+    "id": 16,
+    "nama": "Dzaky Akma P",
+    "jawaban": null,
+    "image_urls": [
+      "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/koreksi/1754817519105-agejd3d4bea.jpg",
+      "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/koreksi/1754817561171-0ezj6g0wnga.jpg",
+      "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/koreksi/1754817576761-evd8na6trmj.jpg"
+    ],
+    "score": {
+      "items": [
+        {
+          "wot": 95,
+          "wou": 90,
+          "subSoal": "1a"
+        },
+        {
+          "wot": 95,
+          "wou": 90,
+          "subSoal": "1b"
+        },
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "2a"
+        },
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "2b"
+        },
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "3a"
+        },
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "3b"
+        },
+        {
+          "wot": 85,
+          "wou": 80,
+          "subSoal": "4a"
+        },
+        {
+          "wot": 85,
+          "wou": 80,
+          "subSoal": "4b"
+        },
+        {
+          "wot": 80,
+          "wou": 75,
+          "subSoal": "4c"
+        }
+      ],
+      "level": "Analytical",
+      "maxScore": 900,
+      "totalScore": 855,
+      "analisisWoT": "Penyajian data dan informasi sangat baik, menunjukkan pemahaman yang mendalam.",
+      "analisisWoU": "Pemahaman terhadap makna data dan interpretasi sangat baik, dengan penjelasan yang jelas dan tepat.",
+      "averageScore": 95,
+      "analisisCapaian": "Siswa telah mencapai penguasaan yang sangat baik dalam menjelaskan dan menganalisis data statistik. Semua aspek dijawab dengan lengkap dan benar."
+    },
+    "submitted_at": "2025-08-10T18:56:28.67+00:00"
+  },
+  {
+    "id": 11,
+    "nama": "Ilham Maulana Muntaqi",
+    "jawaban": null,
+    "image_urls": [
+      "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/koreksi/1754815901942-xux5k9bos4.jpg",
+      "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/koreksi/1754815923859-awmrzjgqv9.jpg",
+      "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/koreksi/1754815942728-gjuioge83xd.jpg"
+    ],
+    "score": {
+      "items": [
+        {
+          "wot": 95,
+          "wou": 90,
+          "subSoal": "1a"
+        },
+        {
+          "wot": 95,
+          "wou": 90,
+          "subSoal": "1b"
+        },
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "2a"
+        },
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "2b"
+        },
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "3a"
+        },
+        {
+          "wot": 85,
+          "wou": 80,
+          "subSoal": "3b"
+        },
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "4a"
+        },
+        {
+          "wot": 85,
+          "wou": 80,
+          "subSoal": "4b"
+        },
+        {
+          "wot": 85,
+          "wou": 80,
+          "subSoal": "4c"
+        }
+      ],
+      "level": "Analytical",
+      "maxScore": 900,
+      "totalScore": 810,
+      "analisisWoT": "WoT sangat baik, semua data disajikan dengan tepat dan relevan.",
+      "analisisWoU": "WoU sangat baik, menunjukkan pemahaman yang mendalam terhadap data dan konteksnya.",
+      "averageScore": 90,
+      "analisisCapaian": "Siswa telah mencapai penguasaan yang sangat baik dalam mendeskripsikan, mengorganisasikan, dan merepresentasikan data statistik. Jawaban lengkap dan jelas."
+    },
+    "submitted_at": "2025-08-10T19:07:42.545+00:00"
+  },
+  {
+    "id": 10,
+    "nama": "Shakila Azzahra Nurfitriani",
+    "jawaban": null,
+    "image_urls": [
+      "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/koreksi/1754815355159-j3n151ocj78.jpg",
+      "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/koreksi/1754815379274-14hyrcv652vh.jpg",
+      "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/koreksi/1754815397075-hssiwgmwwmj.jpg",
+      "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/koreksi/1754854877964-3jjmwvt0dqo.png"
+    ],
+    "score": {
+      "items": [
+        {
+          "wot": 95,
+          "wou": 90,
+          "subSoal": "1a"
+        },
+        {
+          "wot": 95,
+          "wou": 90,
+          "subSoal": "1b"
+        },
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "2a"
+        },
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "2b"
+        },
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "3a"
+        },
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "3b"
+        },
+        {
+          "wot": 85,
+          "wou": 80,
+          "subSoal": "4a"
+        },
+        {
+          "wot": 85,
+          "wou": 80,
+          "subSoal": "4b"
+        },
+        {
+          "wot": 80,
+          "wou": 75,
+          "subSoal": "4c"
+        }
+      ],
+      "level": "Analytical",
+      "maxScore": 900,
+      "totalScore": 855,
+      "analisisWoT": "Penyajian data dan informasi sangat baik, dengan sedikit ruang untuk perbaikan dalam detail.",
+      "analisisWoU": "Pemahaman dan penjelasan konsep statistik sangat baik, dengan beberapa area yang bisa diperjelas lebih lanjut.",
+      "averageScore": 95,
+      "analisisCapaian": "Siswa telah mencapai penguasaan yang sangat baik dalam mendeskripsikan, mengorganisasikan, dan merepresentasikan data statistik. Penjelasan dan analisis yang diberikan sangat lengkap dan akurat."
+    },
+    "submitted_at": "2025-09-08T18:00:20.973+00:00"
+  },
+  {
+    "id": 8,
+    "nama": "Clasinta Madalika",
+    "jawaban": null,
+    "image_urls": [
+      "https://ztxuemfkctluybbmkrzi.supabase.co/storage/v1/object/public/calcyon/koreksi/1757353462054-vg4eiyqpec.png"
+    ],
+    "score": {
+      "items": [
+        {
+          "wot": 95,
+          "wou": 90,
+          "subSoal": "1a"
+        },
+        {
+          "wot": 95,
+          "wou": 90,
+          "subSoal": "1b"
+        },
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "2a"
+        },
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "2b"
+        },
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "3a"
+        },
+        {
+          "wot": 90,
+          "wou": 85,
+          "subSoal": "3b"
+        },
+        {
+          "wot": 85,
+          "wou": 80,
+          "subSoal": "4a"
+        },
+        {
+          "wot": 85,
+          "wou": 80,
+          "subSoal": "4b"
+        },
+        {
+          "wot": 80,
+          "wou": 75,
+          "subSoal": "4c"
+        }
+      ],
+      "level": null,
+      "maxScore": null,
+      "totalScore": null,
+      "analisisWoT": null,
+      "analisisWoU": null,
+      "averageScore": null,
+      "analisisCapaian": null
+    },
+    "submitted_at": "2025-09-08T18:03:25.276+00:00"
+  }
+]
