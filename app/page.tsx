@@ -75,7 +75,7 @@ const CalcyonLogin = () => {
   };
 
   return (
-    <div className="min-h-screen bg-red-600 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-cyan-50 flex items-center justify-center p-4">
       {/* Background Pattern */}
       <div className="absolute inset-0 opacity-5">
         <div className="absolute top-10 left-10 w-20 h-20 bg-blue-500 rounded-full animate-pulse"></div>
@@ -201,7 +201,7 @@ const CalcyonLogin = () => {
 
       {/* Footer */}
       <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2">
-        <p className="text-xs text-red-100">
+        <p className="text-xs text-gray-400">
           © 2025 Lussy Midani Rizki. All rights reserved.
         </p>
       </div>
